@@ -3,7 +3,7 @@
   "id": "Nigeria",
   "opisy": [
    {
-    "t": "To najludniejsze państwo kontynentu leży nad zatoką Oceanu Atlantyckiego, a językiem urzędowym jest tu angielski. Islam i chrześcijaństwo mają zbliżoną liczbę wyznawców. Ropa naftowa wydobywana w delcie dużej rzeki daje ponad 90% wartości eksportu.",
+    "t": "To najludniejsze państwo kontynentu leży nad zatoką Oceanu Atlantyckiego, a językiem urzędowym jest tu angielski. Islam i chrześcijaństwo mają zbliżoną liczbę wyznawców. Ropa naftowa i gaz ziemny z delty dużej rzeki oraz paliwa dają razem ponad 80% wartości eksportu.",
     "klucz": "Przesądza połączenie największej liczby ludności w Afryce z ropą naftową w delcie rzeki. Równowaga islamu i chrześcijaństwa wyklucza Egipt, w którym zdecydowanie przeważa islam."
    },
    {
@@ -19,7 +19,7 @@
    },
    {
     "k": "surowce",
-    "t": "Ropa naftowa daje ponad 90% wartości eksportu.",
+    "t": "Ropa naftowa, paliwa i gaz ziemny dają razem ponad 80% wartości eksportu.",
     "d": "Dochody państwa zależą od cen ropy na rynku światowym, więc ich spadek szybko pogarsza sytuację gospodarki."
    },
    {
@@ -51,13 +51,18 @@
     "k": "ludnosc",
     "t": "Islam i chrześcijaństwo mają zbliżoną liczbę wyznawców.",
     "d": "Taka struktura wyznaniowa odróżnia ten kraj od państw Afryki Północnej, w których zdecydowanie przeważa islam."
+   },
+   {
+    "k": "ludnosc",
+    "t": "Na północy przeważa islam, a na południu chrześcijaństwo.",
+    "d": "Różnice religijne i etniczne oraz spory pasterzy z rolnikami o ziemię prowadzą do konfliktów, zwłaszcza w środkowej części kraju."
    }
   ],
   "pf": [
    {
     "t": "Najwięcej dochodów z eksportu przynosi kakao, ponieważ warunki przyrodnicze sprzyjają uprawie kakaowca.",
     "p": false,
-    "w": "Ponad 90% wartości eksportu daje ropa naftowa. Kakao jest głównym towarem eksportowym Wybrzeża Kości Słoniowej."
+    "w": "Ponad 80% wartości eksportu dają ropa naftowa, paliwa i gaz ziemny. Kakao jest głównym towarem eksportowym Wybrzeża Kości Słoniowej."
    },
    {
     "t": "Angielski jest językiem urzędowym, choć mieszkańcy posługują się kilkuset językami miejscowymi.",
@@ -78,7 +83,9 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/nigeria/summaries",
    "https://www.cia.gov/the-world-factbook/static/6310ce1950f3092454836e945c7fc994/NI_Nigeria_atlas.pdf",
    "https://www.eia.gov/international/content/analysis/countries_long/Nigeria/Nigeria-2025.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf",
+   "https://nairametrics.com/2025/09/13/nigerias-trade-surplus-soars-44-in-q2-2025-as-non-oil-exports-surge/",
+   "https://www.pewresearch.org/short-reads/2025/11/11/5-facts-about-religion-in-nigeria/"
   ]
  },
  {
@@ -132,7 +139,7 @@
    {
     "k": "surowce",
     "t": "Kraj jest jednym z największych producentów gazu ziemnego w Afryce.",
-    "d": "Własny gaz zmniejsza potrzebę importu paliw przy rosnącym zużyciu energii."
+    "d": "Własny gaz pokrywa dużą część potrzeb, ale wydobycie spada, a zużycie energii rośnie, dlatego kraj musi też importować gaz."
    }
   ],
   "pf": [
@@ -160,7 +167,8 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2021/countries/egypt",
    "https://earthobservatory.nasa.gov/images/79807/city-lights-illuminate-the-nile",
    "https://www.eia.gov/international/content/analysis/countries_long/Egypt/pdf/Egypt.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2023/Geografia/MGEP-R0-100-2305-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2023/Geografia/MGEP-R0-100-2305-zasady.pdf",
+   "https://www.spglobal.com/energy/en/news-research/latest-news/lng/011426-egypts-2025-lng-imports-hit-record-high-as-energy-appetite-grows"
   ]
  },
  {
@@ -215,6 +223,11 @@
     "k": "ludnosc",
     "t": "Konstytucja uznaje kilkanaście języków urzędowych, między innymi zulu, xhosa, afrikaans i angielski.",
     "d": "Wielość języków odzwierciedla zróżnicowanie etniczne i kolonialną przeszłość kraju."
+   },
+   {
+    "k": "ludnosc",
+    "t": "Od 1948 roku do początku lat dziewięćdziesiątych XX wieku obowiązywała tu segregacja rasowa, czyli apartheid.",
+    "d": "Jej skutkiem są do dziś jedne z największych na świecie nierówności dochodów i ubogie dzielnice na obrzeżach miast."
    }
   ],
   "pf": [
@@ -242,7 +255,8 @@
    "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-south-africa.pdf",
    "https://www.statssa.gov.za/?p=4820",
    "https://www.gov.za/about-sa/geography-and-climate",
-   "https://www.daff.gov.za/doaDev/sideMenu/links/Digest1.htm"
+   "https://www.daff.gov.za/doaDev/sideMenu/links/Digest1.htm",
+   "https://documents1.worldbank.org/curated/en/099125003072240961/pdf/P1649270b73f1f0b5093fb0e644d33bc6f1.pdf"
   ]
  },
  {
@@ -434,7 +448,7 @@
    },
    {
     "k": "rolnictwo",
-    "t": "Większość ludności utrzymuje się z rolnictwa samozaopatrzeniowego, a dużą część żywności kraj importuje.",
+    "t": "Około połowy pracujących utrzymuje się z rolnictwa, głównie samozaopatrzeniowego, a dużą część żywności kraj importuje.",
     "d": "Długa wojna domowa zahamowała rozwój wsi, a dochody z ropy ułatwiają zakup żywności za granicą."
    },
    {
@@ -462,7 +476,7 @@
    {
     "t": "Duże wydobycie ropy naftowej sprawiło, że większość ludności pracuje w przemyśle wydobywczym.",
     "p": false,
-    "w": "Wydobycie ropy wymaga niewielu pracowników. Głównym źródłem utrzymania większości ludności jest rolnictwo samozaopatrzeniowe."
+    "w": "Wydobycie ropy wymaga niewielu pracowników. Najwięcej osób, około połowy pracujących, utrzymuje się z rolnictwa, głównie samozaopatrzeniowego."
    },
    {
     "t": "Kolonialna przeszłość wpłynęła na język urzędowy i strukturę wyznaniową tego kraju.",
@@ -478,7 +492,8 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/angola/",
    "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/angola",
    "https://www.trade.gov/country-commercial-guides/angola-market-overview",
-   "https://documents1.worldbank.org/curated/en/337691552357946557/pdf/angola-scd-03072019-636877656084587895.pdf"
+   "https://documents1.worldbank.org/curated/en/337691552357946557/pdf/angola-scd-03072019-636877656084587895.pdf",
+   "https://ceicdata.com/en/angola/employment-and-unemployment"
   ]
  },
  {
@@ -588,7 +603,7 @@
    },
    {
     "k": "surowce",
-    "t": "Kraj eksportuje diamenty, uran i miedź.",
+    "t": "Kraj eksportuje uran, złoto i diamenty.",
     "d": "Surowce dają duże wpływy z eksportu, ale uzależniają gospodarkę od cen światowych."
    },
    {
@@ -637,7 +652,8 @@
    "https://www.cia.gov/the-world-factbook/countries/namibia/",
    "https://www.nasa.gov/image-article/namibias-coastal-desert/",
    "https://whc.unesco.org/uploads/nominations/1430.pdf",
-   "https://documents1.worldbank.org/curated/en/743021468054592667/pdf/31307.pdf"
+   "https://documents1.worldbank.org/curated/en/743021468054592667/pdf/31307.pdf",
+   "https://www.we.com.na/mw-main/namibia-exports-n904bn-in-2025-NMH010913-3015-13012"
   ]
  },
  {
@@ -790,13 +806,14 @@
   ],
   "nie_myl": {
    "z": "Etiopia",
-   "czym": "Etiopia nie ma dostępu do morza, leży na wilgotniejszych wyżynach i eksportuje głównie kawę. Somalia ma długie wybrzeże, suchy klimat i eksportuje przede wszystkim zwierzęta."
+   "czym": "Etiopia nie ma dostępu do morza, leży na wilgotniejszych wyżynach i eksportuje głównie złoto i kawę. Somalia ma długie wybrzeże, suchy klimat i eksportuje przede wszystkim zwierzęta."
   },
   "zrodla": [
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/somalia/",
    "https://documents1.worldbank.org/curated/en/781281522164647812/pdf/124651-REVISED-Somalia-CEM-Agriculture-Report-Main-Report-Revised-July-2018.pdf",
    "https://openknowledge.fao.org/server/api/core/bitstreams/495a38b8-0fd0-435e-a7ee-18e8f3adf650/content",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf",
+   "https://capitalethiopia.com/2026/07/12/gold-and-coffee-deepen-dominance-as-ethiopias-export-basket-remains-narrow/"
   ]
  },
  {
@@ -851,6 +868,11 @@
     "k": "ludnosc",
     "t": "Językiem urzędowym jest francuski, a większość ludności wyznaje chrześcijaństwo.",
     "d": "Oba zjawiska wiążą się z kolonialną przeszłością kraju."
+   },
+   {
+    "k": "ludnosc",
+    "t": "Na wschodzie kraju od wielu lat walczą liczne grupy zbrojne.",
+    "d": "Złoża surowców, między innymi tantalu, pomagają finansować walki, a miliony ludzi musiały opuścić swoje domy."
    }
   ],
   "pf": [
@@ -878,14 +900,15 @@
    "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf",
    "https://pubs.usgs.gov/myb/vol3/2022/myb3-2022-congo-kinshasa.pdf",
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/congo-democratic-republic-of-the/",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf",
+   "https://africacenter.org/spotlight/drc-congo-conflict-drivers-beyond-m23/"
   ]
  },
  {
   "id": "Etiopia",
   "opisy": [
    {
-    "t": "To najludniejsze państwo świata bez dostępu do morza, a jego mieszkańcy skupiają się na wyżynach. Z tych wyżyn pochodzi kawa, która do dziś jest głównym towarem eksportowym. Energetyka opiera się na elektrowniach wodnych, a nowa zapora na wielkiej rzece wywołała spór z państwami położonymi w jej dolnym biegu.",
+    "t": "To najludniejsze państwo świata bez dostępu do morza, a jego mieszkańcy skupiają się na wyżynach. Z tych wyżyn pochodzi kawa, która do dziś jest najważniejszą rośliną uprawianą na eksport. Energetyka opiera się na elektrowniach wodnych, a nowa zapora na wielkiej rzece wywołała spór z państwami położonymi w jej dolnym biegu.",
     "klucz": "Przesądza kawa jako roślina pochodząca z miejscowych wyżyn i duża liczba ludności bez dostępu do morza. Spór dotyczy zapory na Nilu Błękitnym."
    },
    {
@@ -906,7 +929,7 @@
    },
    {
     "k": "rolnictwo",
-    "t": "Kawa jest głównym towarem eksportowym, a kawowiec pochodzi z tutejszych wyżyn.",
+    "t": "Kawa jest obok złota głównym towarem eksportowym, a kawowiec pochodzi z tutejszych wyżyn.",
     "d": "Sprzyjają mu ciepły klimat i odpowiednia wysokość nad poziomem morza, ale zależność od kawy naraża kraj na wahania jej cen."
    },
    {
@@ -960,7 +983,8 @@
    "https://www.cia.gov/the-world-factbook/countries/ethiopia/",
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/ethiopia/",
    "https://science.nasa.gov/earth/earth-observatory/a-grand-new-dam-on-the-nile-149691/",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf",
+   "https://capitalethiopia.com/2026/07/12/gold-and-coffee-deepen-dominance-as-ethiopias-export-basket-remains-narrow/"
   ]
  },
  {
@@ -1055,7 +1079,7 @@
   "cechy": [
    {
     "k": "przyroda",
-    "t": "Kraj nawiedzają silne trzęsienia ziemi, zwłaszcza na północy.",
+    "t": "Kraj nawiedzają silne trzęsienia ziemi, zwłaszcza na północy i południowym wschodzie.",
     "d": "Leży na granicy płyt litosfery, które przesuwają się względem siebie."
    },
    {
@@ -1092,6 +1116,11 @@
     "k": "ludnosc",
     "t": "Wielu emigrantów z tego kraju mieszka w Niemczech.",
     "d": "Migracje zarobkowe zaczęły się po II wojnie światowej, gdy niemiecka gospodarka potrzebowała pracowników."
+   },
+   {
+    "k": "ludnosc",
+    "t": "Największą mniejszością etniczną są Kurdowie, którzy mieszkają głównie na wschodzie i południowym wschodzie.",
+    "d": "Kurdowie nie mają własnego państwa i żyją także w Iraku, Iranie i Syrii, a spór o ich prawa wywołał wieloletni konflikt zbrojny."
    }
   ],
   "pf": [
@@ -1103,7 +1132,7 @@
    {
     "t": "Trzęsienia ziemi są tu rzadkie, ponieważ kraj leży w środku stabilnej płyty litosfery.",
     "p": false,
-    "w": "Kraj leży na granicy płyt litosfery, dlatego silne trzęsienia ziemi się powtarzają, zwłaszcza na północy."
+    "w": "Kraj leży na granicy płyt litosfery, dlatego silne trzęsienia ziemi się powtarzają, zwłaszcza na północy i południowym wschodzie."
    },
    {
     "t": "Trzoda chlewna ma duży udział w produkcji mięsa, ponieważ kraj uprawia dużo zbóż.",
@@ -1119,7 +1148,9 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/turkey-turkiye/",
    "https://www.usgs.gov/centers/national-minerals-information-center/turkey",
    "https://www.fas.usda.gov/data/gain-report/2025/09/Tree%20Nuts%20Annual_Ankara_Turkiye_TU2025-0052.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-2605-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-2605-zasady.pdf",
+   "https://www.usgs.gov/news/featured-story/magnitude-78-earthquake-nurdagi-turkey",
+   "https://minorityrights.org/communities/kurds-2/"
   ]
  },
  {
@@ -1208,7 +1239,7 @@
   "id": "Indonezja",
   "opisy": [
    {
-    "t": "Państwo tworzy kilkanaście tysięcy wysp położonych po obu stronach równika, na których znajduje się kilkadziesiąt czynnych wulkanów. Blisko 90% ludności to muzułmanie, a język dawnego europejskiego kolonizatora nie został tu językiem urzędowym. Ponad połowa mieszkańców skupia się na jednej wyspie.",
+    "t": "Państwo tworzy kilkanaście tysięcy wysp położonych po obu stronach równika, na których znajduje się ponad sto czynnych wulkanów. Blisko 90% ludności to muzułmanie, a język dawnego europejskiego kolonizatora nie został tu językiem urzędowym. Ponad połowa mieszkańców skupia się na jednej wyspie.",
     "klucz": "Przesądza połączenie ogromnego archipelagu na równiku z dominacją islamu. Filipiny też są archipelagiem, ale leżą w całości na północ od równika i przeważa tam katolicyzm."
    },
    {
@@ -1224,7 +1255,7 @@
    },
    {
     "k": "przyroda",
-    "t": "W strefie subdukcji działa tu kilkadziesiąt wulkanów.",
+    "t": "W strefie subdukcji leży tu ponad sto czynnych wulkanów.",
     "d": "Magma ogrzewa skały i wody podziemne, dlatego kraj rozwija energetykę geotermalną."
    },
    {
@@ -1239,7 +1270,7 @@
    },
    {
     "k": "surowce",
-    "t": "Około połowy światowego wydobycia niklu pochodzi z tego kraju.",
+    "t": "Ponad połowa światowego wydobycia niklu pochodzi z tego kraju.",
     "d": "Zakaz wywozu nieprzetworzonej rudy ma skłaniać firmy do budowy hut na miejscu i zwiększać wartość eksportu."
    },
    {
@@ -1283,7 +1314,9 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/indonesia/",
    "https://www.ifri.org/sites/default/files/atoms/files/ifri_michel_indonesia_nickel_boom_2024.pdf",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2022/Zasady_oceniania/EGEP-R0-100-2205-zasady.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2021/Zasady_Oceniania/EGEP-R0-100-2105-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2021/Zasady_Oceniania/EGEP-R0-100-2105-zasady.pdf",
+   "https://meltvalue.com/nickel-production-by-country",
+   "https://www.cnnindonesia.com/nasional/20251220091715-20-1308907/badan-geologi-127-gunung-berapi-di-indonesia-berstatus-aktif"
   ]
  },
  {
@@ -1338,6 +1371,11 @@
     "k": "ludnosc",
     "t": "Mieszkańcy mówią wieloma językami, między innymi pendżabskim, sindhi, paszto i urdu.",
     "d": "Zasięg języków nie pokrywa się z granicami państw, bo na przykład paszto używa się także w Afganistanie."
+   },
+   {
+    "k": "ludnosc",
+    "t": "Kraj od 1947 roku spiera się z Indiami o Kaszmir.",
+    "d": "Po podziale Indii Brytyjskich oba państwa uznały ten region za swój, a płyną przez niego także rzeki ważne dla nawadniania."
    }
   ],
   "pf": [
@@ -1365,7 +1403,8 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/pakistan/",
    "https://countrystudies.us/pakistan/49.htm",
    "https://web.mit.edu/selin/Public/HTEFramework/IndusBasin_IrrigationAndAgriculture_BriefingPaper_Nov6.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2015/formula_od_2015/odpowiedzi/MGE-R1-N.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2015/formula_od_2015/odpowiedzi/MGE-R1-N.pdf",
+   "https://www.ebsco.com/research-starters/diplomacy-and-international-relations/kashmir-conflict"
   ]
  },
  {
@@ -1408,7 +1447,7 @@
    },
    {
     "k": "gospodarka",
-    "t": "Większość pracujących utrzymuje się z rolnictwa, które wytwarza mniej niż jedną trzecią PKB.",
+    "t": "Większość pracujących utrzymuje się z rolnictwa, które wytwarza tylko około jednej trzeciej PKB.",
     "d": "Świadczy to o niskiej wydajności pracy w rolnictwie i słabym rozwoju przemysłu oraz usług."
    },
    {
@@ -1431,7 +1470,7 @@
    {
     "t": "Rolnictwo Afganistanu wytwarza większość PKB, ponieważ pracuje w nim większość ludności.",
     "p": false,
-    "w": "Większość ludności pracuje w rolnictwie, ale daje ono mniej niż jedną trzecią PKB, bo wydajność pracy jest niska."
+    "w": "Większość ludności pracuje w rolnictwie, ale daje ono tylko około jednej trzeciej PKB, bo wydajność pracy jest niska."
    },
    {
     "t": "Afganistan zakończył przejście demograficzne i ma niski przyrost naturalny.",
@@ -1447,7 +1486,8 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2021/countries/afghanistan",
    "https://www.unodc.org/unodc/en/press/releases/2026/October/new-unodc-survey_-afghanistan-opium-production-resumes-with-fivefold-year-on-year-increase.html",
    "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/afghanistan",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/zasady_oceniania/MGEP-R0-100-2505-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/zasady_oceniania/MGEP-R0-100-2505-zasady.pdf",
+   "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS?locations=AFG"
   ]
  },
  {
@@ -1518,7 +1558,7 @@
    {
     "t": "Jezioro Aralskie zmniejszyło się głównie dlatego, że nie dopływają do niego żadne rzeki.",
     "p": false,
-    "w": "Do jeziora uchodzą rzeki, na przykład Amu-daria, ale pobór wody na potrzeby gospodarki znacznie zmniejszył ich dopływ."
+    "w": "Do jeziora dopływa Syr-daria, a dawniej dużo wody przynosiła też Amu-daria. Pobór wody na potrzeby gospodarki znacznie zmniejszył dopływ z obu rzek."
    }
   ],
   "nie_myl": {
@@ -1529,7 +1569,8 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2024/countries/kazakhstan/",
    "https://world-nuclear.org/information-library/country-profiles/countries-g-n/kazakhstan",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2016/formula_od_2015/MGE-R1_1P-162.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-2605-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-2605-zasady.pdf",
+   "https://en.wikipedia.org/wiki/North_Aral_Sea"
   ]
  },
  {
@@ -1568,12 +1609,22 @@
    {
     "k": "rolnictwo",
     "t": "Na kraj przypada około połowy światowej produkcji wieprzowiny.",
-    "d": "Sprzyja temu duża liczba małych gospodarstw z chowem przyzagrodowym i brak religijnego zakazu jedzenia wieprzowiny."
+    "d": "Sprzyjają temu brak religijnego zakazu jedzenia wieprzowiny i tradycja chowu przyzagrodowego w wielu małych gospodarstwach. Dziś większość zwierząt pochodzi już jednak z wielkich ferm."
    },
    {
     "k": "surowce",
     "t": "Kraj wydobywa ropę naftową, ale mimo to musi ją importować.",
     "d": "Szybki rozwój przemysłu i transportu zwiększył popyt, którego krajowe wydobycie nie zaspokaja."
+   },
+   {
+    "k": "surowce",
+    "t": "Kraj wydobywa ponad połowę węgla na świecie.",
+    "d": "Węgiel jest podstawą energetyki i przemysłu, dlatego kraj emituje najwięcej dwutlenku węgla na świecie."
+   },
+   {
+    "k": "surowce",
+    "t": "Z tego kraju pochodzi około 70% światowego wydobycia metali ziem rzadkich.",
+    "d": "Są one potrzebne do produkcji elektroniki, silników elektrycznych i turbin wiatrowych, więc inne państwa zależą od dostaw z tego kraju."
    },
    {
     "k": "ludnosc",
@@ -1611,7 +1662,10 @@
    "https://documents1.worldbank.org/curated/en/498661468221674913/pdf/776250JRN020090UBLIC00Missing0Girls.pdf",
    "https://documents1.worldbank.org/curated/en/142661468762366534/txt/307770CHA0Loess0Plateau01see0also0307591.txt",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2018/formula_od_2015/Zasady_oceniania/MGE-R1_1P-182_zasady_oceniania.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2024/Geografia/MGEP-R0-100-2405-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2024/Geografia/MGEP-R0-100-2405-zasady.pdf",
+   "https://www.3tres3.com/en/print/21249",
+   "https://www.iea.org/reports/coal-2026/production",
+   "https://www.usgs.gov/centers/national-minerals-information-center/china"
   ]
  },
  {
@@ -1622,7 +1676,7 @@
     "klucz": "Przesądza katolicyzm, który w Azji rzadko jest religią większości. Tajfuny i energia geotermalna potwierdzają położenie na wulkanicznych wyspach zachodniego Pacyfiku."
    },
    {
-    "t": "Około jednej trzeciej eksportu tego wyspiarskiego państwa stanowią półprzewodniki, a kraj wywozi też dużo produktów z orzechów kokosowych. Własne zbiory ryżu nie wystarczają mieszkańcom, dlatego zboże to jest importowane. Cały obszar leży w strefie międzyzwrotnikowej na północ od równika, a w podłożu są duże złoża niklu.",
+    "t": "Około 40% eksportu tego wyspiarskiego państwa stanowią półprzewodniki, a kraj wywozi też dużo produktów z orzechów kokosowych. Własne zbiory ryżu nie wystarczają mieszkańcom, dlatego zboże to jest importowane. Cały obszar leży w strefie międzyzwrotnikowej na północ od równika, a w podłożu są duże złoża niklu.",
     "klucz": "Produkty kokosowe i nikiel pasują także do Indonezji, ale tamten archipelag leży po obu stronach równika. Położenie w całości na półkuli północnej i eksport półprzewodników wskazują na Filipiny."
    }
   ],
@@ -1659,13 +1713,18 @@
    },
    {
     "k": "gospodarka",
-    "t": "Około jednej trzeciej eksportu stanowią półprzewodniki.",
+    "t": "Około 40% eksportu stanowią półprzewodniki.",
     "d": "Tak duży udział jednej grupy towarów uzależnia gospodarkę od światowego popytu na elektronikę."
    },
    {
     "k": "ludnosc",
     "t": "Około 80% ludności to katolicy, a wielu mieszkańców pracuje za granicą.",
     "d": "Pieniądze przesyłane przez emigrantów zwiększają dochody rodzin i odpowiadają kilku procentom PKB."
+   },
+   {
+    "k": "ludnosc",
+    "t": "Kraj był przez ponad 300 lat kolonią hiszpańską.",
+    "d": "Hiszpanie upowszechnili katolicyzm, dlatego kraj różni się wyznaniem od muzułmańskiej Indonezji."
    }
   ],
   "pf": [
@@ -1693,7 +1752,9 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/philippines/summaries",
    "https://documents1.worldbank.org/curated/en/099615010042221424/pdf/P1752530d785e80520976104d47a92a36e3.pdf",
    "https://www.imf.org/-/media/files/publications/cr/2025/english/1phlea2025002-source-pdf.pdf.md",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2021/Zasady_Oceniania/EGEP-R0-100-2105-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2021/Zasady_Oceniania/EGEP-R0-100-2105-zasady.pdf",
+   "https://wealthinsights.metrobank.com.ph/assets/RMSD_December_Trade_Report_dcf981f57c.pdf",
+   "https://blogs.loc.gov/international-collections/2018/07/catholicism-in-the-philippines-during-the-spanish-colonial-period-1521-1898/"
   ]
  },
  {
@@ -1704,7 +1765,7 @@
     "klucz": "Przesądza ogromna gęstość zaludnienia w monsunowej delcie połączona z dominacją islamu. Juta potwierdza, że chodzi o ujście Gangesu i Brahmaputry."
    },
    {
-    "t": "Ponad 80% wartości eksportu tego kraju przynosi odzież, choć dawniej najważniejszym towarem eksportowym była juta. Około trzech czwartych powierzchni leży niżej niż 3 m nad poziomem morza, dlatego wybrzeżu zagrażają cyklony tropikalne. Wielu mieszkańców wyjeżdża do pracy do państw Zatoki Perskiej.",
+    "t": "Ponad 80% wartości eksportu tego kraju przynosi odzież, choć dawniej najważniejszym towarem eksportowym była juta. Około dwóch trzecich powierzchni leży niżej niż 5 m nad poziomem morza, dlatego wybrzeżu zagrażają cyklony tropikalne. Wielu mieszkańców wyjeżdża do pracy do państw Zatoki Perskiej.",
     "klucz": "Przesądza niezwykle duży udział odzieży w eksporcie bardzo nisko położonego kraju. Pakistan też eksportuje wyroby włókiennicze, ale jest w większości suchy, a na północy ma wysokie góry."
    }
   ],
@@ -1721,7 +1782,7 @@
    },
    {
     "k": "przyroda",
-    "t": "Około trzech czwartych powierzchni leży niżej niż 3 m nad poziomem morza.",
+    "t": "Około dwóch trzecich powierzchni leży niżej niż 5 m nad poziomem morza.",
     "d": "Wybrzeżu zagrażają cyklony tropikalne, a podnoszenie się poziomu oceanu zwiększa ryzyko zalania pól i osiedli."
    },
    {
@@ -1746,7 +1807,7 @@
    },
    {
     "k": "ludnosc",
-    "t": "Blisko 90% ludności wyznaje islam, a językiem urzędowym jest bengalski.",
+    "t": "Ponad 90% ludności wyznaje islam, a językiem urzędowym jest bengalski.",
     "d": "Językiem bengalskim mówi się także w sąsiedniej części Indii, więc granica dzieli jeden obszar językowy."
    }
   ],
@@ -1775,7 +1836,9 @@
    "https://en.banglapedia.org/index.php/Bangladesh",
    "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/bangladesh",
    "https://documents1.worldbank.org/curated/en/419531467998254867/pdf/690860ESW0P1050Climate0Change0Risks.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2018/formula_od_2015/geografia/MGE-R1_1P-182.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2018/formula_od_2015/geografia/MGE-R1_1P-182.pdf",
+   "https://www.worldbank.org/en/results/2016/10/07/bangladesh-building-resilience-to-climate-change",
+   "https://en.wikipedia.org/wiki/Religion_in_Bangladesh"
   ]
  },
  {
@@ -1868,14 +1931,14 @@
     "klucz": "Przesądza wielojęzyczność z angielskim jako językiem pomocniczym przy około 1,4 mld mieszkańców. Chiny są podobnie ludne, ale angielski nie jest tam językiem urzędowym."
    },
    {
-    "t": "Kraj ten zbiera ponad 20% światowej herbaty i ryżu, ale ma tylko około 1% pogłowia trzody chlewnej. Rolnictwo wytwarza tu kilkanaście procent PKB, a usługi około połowy. Wśród towarów eksportowych są produkty naftowe, diamenty i leki, choć sam kraj importuje dużo surowców energetycznych.",
+    "t": "Kraj ten zbiera ponad jedną czwartą światowego ryżu i prawie jedną piątą herbaty, ale ma tylko około 1% pogłowia trzody chlewnej. Rolnictwo wytwarza tu kilkanaście procent PKB, a usługi około połowy. Wśród towarów eksportowych są produkty naftowe, diamenty i leki, choć sam kraj importuje dużo surowców energetycznych.",
     "klucz": "Wielkie zbiory herbaty i ryżu pasują do Chin oraz Indii. Rozstrzyga znikomy udział w pogłowiu trzody chlewnej, której około połowa przypada na Chiny."
    }
   ],
   "cechy": [
    {
     "k": "przyroda",
-    "t": "Na południu panuje klimat zwrotnikowy monsunowy, a północ ma klimat umiarkowany.",
+    "t": "W większości kraju panuje klimat zwrotnikowy monsunowy, na północnym zachodzie suchy, a w Himalajach górski.",
     "d": "Latem wiatr znad oceanu przynosi obfite deszcze, a zimą znad lądu napływa suche powietrze."
    },
    {
@@ -1885,7 +1948,7 @@
    },
    {
     "k": "rolnictwo",
-    "t": "Kraj daje ponad 20% światowych zbiorów ryżu i herbaty.",
+    "t": "Kraj daje ponad jedną czwartą światowych zbiorów ryżu i prawie jedną piątą zbiorów herbaty.",
     "d": "Obie uprawy wymagają ciepła, dużej ilości wody i nakładu pracy ludzkiej."
    },
    {
@@ -1904,6 +1967,11 @@
     "d": "Udział rolnictwa jest znacznie wyższy niż w państwach wysoko rozwiniętych, na przykład w Japonii."
    },
    {
+    "k": "gospodarka",
+    "t": "Na południu kraju rozwinęły się usługi informatyczne, a ich głównym ośrodkiem jest Bangalur.",
+    "d": "Zagraniczne firmy zlecają tu prace, ponieważ płace są niższe, a wielu wykształconych pracowników zna język angielski."
+   },
+   {
     "k": "ludnosc",
     "t": "Żyje tu około 1,4 mld ludzi, podobnie jak w Chinach.",
     "d": "Liczba ludności nadal rośnie, ponieważ współczynnik urodzeń jest wyższy od współczynnika zgonów."
@@ -1912,6 +1980,11 @@
     "k": "ludnosc",
     "t": "Najwięcej osób mówi w hindi, ale urzędowo uznaje się ponad 20 innych języków.",
     "d": "Angielski, pozostałość po kolonizacji brytyjskiej, ułatwia porozumienie między regionami."
+   },
+   {
+    "k": "ludnosc",
+    "t": "Około 80% ludności wyznaje hinduizm, a najliczniejszą mniejszością religijną są muzułmanie.",
+    "d": "W hinduizmie krowa jest zwierzęciem świętym, dlatego bydło chowa się tu głównie dla mleka i do pracy w polu."
    }
   ],
   "pf": [
@@ -1939,7 +2012,11 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/india",
    "https://www.fao.org/giews/countrybrief/country/IND/pdf_archive/IND_Archive.pdf",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2018/formula_od_2015/geografia/MGE-R1_1P-182.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-A-2605-arkusz.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-A-2605-arkusz.pdf",
+   "https://zpe.gov.pl/a/indie---kontrasty-spoleczne-i-gospodarcze/D7nWft3jR",
+   "https://teaboard.gov.in/pdf/Global_Tea_Website_pdf2451.pdf",
+   "https://www.pewresearch.org/short-reads/2021/09/21/key-findings-about-the-religious-composition-of-india/",
+   "https://factly.in/karnataka-tamil-nadu-telangana-together-make-60-exports"
   ]
  },
  {
@@ -2050,7 +2127,7 @@
    {
     "k": "rolnictwo",
     "t": "Grunty orne zajmują około 15% powierzchni kraju.",
-    "d": "Kraj ma niewielkie nadwyżki żywności, dlatego towary rolne mają mały udział w eksporcie."
+    "d": "Kraj importuje dużo żywności i nie ma jej dużych nadwyżek, dlatego towary rolne mają mały udział w eksporcie."
    },
    {
     "k": "surowce",
@@ -2087,7 +2164,7 @@
    {
     "t": "Korea Południowa jest dużym eksporterem żywności, ponieważ większość jej powierzchni zajmują niziny.",
     "p": false,
-    "w": "Około 70% powierzchni zajmują góry i wzgórza, a grunty orne tylko około 15%, dlatego nadwyżki żywności są niewielkie."
+    "w": "Około 70% powierzchni zajmują góry i wzgórza, a grunty orne tylko około 15%, dlatego kraj nie ma dużych nadwyżek żywności i dużo jej importuje."
    },
    {
     "t": "Korea Południowa eksportuje głównie wyroby wysoko przetworzone, choć ma niewiele własnych surowców.",
@@ -2103,7 +2180,8 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/korea-south",
    "https://www.eia.gov/international/content/analysis/countries_long/South_Korea/south_korea.pdf",
    "https://www.oecd.org/en/publications/oecd-economic-surveys-korea-2026_6b87f585-en.html",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/zasady_oceniania/MGEP-R0-100-2505-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/zasady_oceniania/MGEP-R0-100-2505-zasady.pdf",
+   "https://biz.heraldcorp.com/article/10904526"
   ]
  },
  {
@@ -2212,6 +2290,11 @@
     "d": "Latem znad ciepłego oceanu napływa wilgotne powietrze, które przynosi obfite opady."
    },
    {
+    "k": "przyroda",
+    "t": "We wnętrzu kraju leży Wielki Basen Artezyjski, który zajmuje około jednej piątej kontynentu.",
+    "d": "Woda podziemna zawiera tam zwykle zbyt dużo sodu, aby nawadniać nią pola, ale nadaje się do pojenia owiec i bydła."
+   },
+   {
     "k": "rolnictwo",
     "t": "Pszenicę uprawia się ekstensywnie, a jej plony z hektara są niskie.",
     "d": "Przyczyną są niedobór wody i mało żyzne gleby, ale dzięki dużej powierzchni upraw kraj eksportuje zboże."
@@ -2235,6 +2318,11 @@
     "k": "ludnosc",
     "t": "Około 30% mieszkańców urodziło się za granicą.",
     "d": "Imigracja zwiększa liczbę ludności i liczbę pracowników oraz różnorodność kulturową społeczeństwa."
+   },
+   {
+    "k": "ludnosc",
+    "t": "Około 85% mieszkańców żyje nie dalej niż 50 km od wybrzeża, głównie na wschodzie i południowym wschodzie.",
+    "d": "Klimat jest tam łagodniejszy i wilgotniejszy, a wnętrze kraju jest zbyt suche dla gęstego osadnictwa."
    },
    {
     "k": "gospodarka",
@@ -2267,7 +2355,10 @@
    "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-australia.pdf",
    "https://www.ga.gov.au/aimr2024/introduction",
    "https://www.abs.gov.au/statistics/people/population/australias-population-country-birth/latest-release",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/zasady_oceniania/MGEP-R0-100-2505-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/zasady_oceniania/MGEP-R0-100-2505-zasady.pdf",
+   "https://link.springer.com/article/10.1007/s10040-019-02107-8",
+   "https://bioregionalassessments.gov.au/node/11571",
+   "https://www.abs.gov.au/ausstats/abs@.nsf/0/0ec9360424ea347eca256dea00053a70"
   ]
  },
  {
@@ -2425,13 +2516,14 @@
   ],
   "nie_myl": {
    "z": "Kanada",
-   "czym": "Kanada też ma ekstensywne rolnictwo na równinach, ale uprawia głównie pszenicę i rzepak, ma dwa języki urzędowe i prawie dziewięć razy mniej ludności. W Stanach Zjednoczonych uprawia się także kukurydzę na wielką skalę i bawełnę."
+   "czym": "Kanada też ma ekstensywne rolnictwo na równinach, ale uprawia głównie pszenicę i rzepak, ma dwa języki urzędowe i ponad osiem razy mniej ludności. W Stanach Zjednoczonych uprawia się także kukurydzę na wielką skalę i bawełnę."
   },
   "zrodla": [
    "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
    "https://ers.usda.gov/topics/crops/corn-and-other-feed-grains",
    "https://www.eia.gov/todayinenergy/detail.php?id=67844",
-   "https://webarchive.library.unt.edu/eot2008/20080916064926/http:/www.nssl.noaa.gov/primer/tornado/tor_climatology.html"
+   "https://webarchive.library.unt.edu/eot2008/20080916064926/http:/www.nssl.noaa.gov/primer/tornado/tor_climatology.html",
+   "https://www150.statcan.gc.ca/n1/daily-quotidien/260923/dq260923b-eng.htm"
   ]
  },
  {
@@ -2565,6 +2657,11 @@
     "d": "To skutek ponad 300 lat panowania Portugalii."
    },
    {
+    "k": "ludnosc",
+    "t": "Ponad 85% ludności mieszka w miastach, a ponad 16 mln osób w dzielnicach biedy, czyli fawelach.",
+    "d": "Ludność wiejska przenosiła się do wielkich miast szybciej, niż przybywało tam tanich mieszkań i miejsc pracy."
+   },
+   {
     "k": "gospodarka",
     "t": "Większość energii elektrycznej dostarczają elektrownie wodne.",
     "d": "Pozwalają na to wielkie, zasobne w wodę rzeki, ale długa susza może ograniczyć produkcję prądu."
@@ -2574,7 +2671,7 @@
    {
     "t": "Duży udział elektrowni wodnych sprawia, że długotrwała susza może ograniczyć produkcję prądu.",
     "p": true,
-    "w": "Elektrownie wodne dają około 60% energii elektrycznej, więc niski stan rzek zmniejsza produkcję."
+    "w": "Elektrownie wodne dają ponad połowę energii elektrycznej, więc niski stan rzek zmniejsza produkcję."
    },
    {
     "t": "Po wycięciu lasu równikowego gleba pozostaje żyzna przez dziesiątki lat, dlatego nie wymaga nawożenia.",
@@ -2595,7 +2692,9 @@
    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json",
    "https://zpe.gov.pl/a/brazylia---eksploatacja-lasow-amazonii-wielkie-miasta/DHLp6ZbRm",
    "https://apps.fas.usda.gov/psdonline/circulars/2026/07/coffee.pdf",
-   "https://www.worldwildlife.org/places/cerrado/"
+   "https://www.worldwildlife.org/places/cerrado/",
+   "https://ember-energy.org/countries-and-regions/brazil",
+   "https://agenciadenoticias.ibge.gov.br/en/agencia-news/2184-news-agency/news/41813-2022-census-16-4-million-persons-in-brazil-lived-in-favelas-and-urban-communities"
   ]
  },
  {
@@ -3217,7 +3316,7 @@
    {
     "k": "ludnosc",
     "t": "Wśród wierzących przeważają prawosławni, a drugą dużą grupą są muzułmanie.",
-    "d": "To skutek dołączania do państwa ziem zamieszkanych przez wiele narodów, między innymi Tatarów i Czeczenów."
+    "d": "To skutek podboju ziem zamieszkanych przez wiele narodów, między innymi Tatarów i Czeczenów."
    },
    {
     "k": "gospodarka",
@@ -3457,7 +3556,7 @@
    },
    {
     "k": "gospodarka",
-    "t": "Wiatr i Słońce dostarczają ponad jedną trzecią energii elektrycznej.",
+    "t": "Wiatr i Słońce dostarczają ponad 40% energii elektrycznej.",
     "d": "Kraj rozwija odnawialne źródła, aby zastąpić elektrownie jądrowe i ograniczyć spalanie węgla."
    },
    {
@@ -3496,14 +3595,15 @@
    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json",
    "https://ec.europa.eu/eurostat/statistics-explained/index.php/Production_of_lignite_in_the_EU_-_statistics",
    "https://www.osw.waw.pl/en/publikacje/analyses/2023-04-21/it-official-germany-abandons-nuclear-energy?page=0",
-   "https://www.auswaertiges-amt.de/en/aussenpolitik/recruitment-agreement-2493370"
+   "https://www.auswaertiges-amt.de/en/aussenpolitik/recruitment-agreement-2493370",
+   "https://www.ise.fraunhofer.de/en/press-media/press-releases/2026/german-public-electricity-generation-in-2025-wind-and-solar-power-take-the-lead.html"
   ]
  },
  {
   "id": "Rumunia",
   "opisy": [
    {
-    "t": "Język urzędowy należy tu do grupy romańskiej, choć większość mieszkańców wyznaje prawosławie. Kraj ma dostęp do Morza Czarnego, a u ujścia wielkiej rzeki rozciągają się rozległe trzcinowiska, ważne dla ptaków. Liczba ludności maleje, bo wiele osób wyjechało do pracy na zachód Europy.",
+    "t": "Język urzędowy należy tu do grupy romańskiej, choć większość mieszkańców wyznaje prawosławie. Kraj ma dostęp do Morza Czarnego, a u ujścia wielkiej rzeki rozciągają się rozległe trzcinowiska, ważne dla ptaków. Od 1990 roku liczba ludności bardzo się zmniejszyła, między innymi dlatego, że wiele osób wyjechało do pracy na zachód Europy.",
     "klucz": "Rozstrzyga rzadkie połączenie języka romańskiego z prawosławiem. Mołdawia ma podobną strukturę językową i religijną, ale nie leży nad Morzem Czarnym."
    },
    {
@@ -3539,8 +3639,8 @@
    },
    {
     "k": "ludnosc",
-    "t": "Liczba ludności szybko maleje.",
-    "d": "Przyczyną są emigracja zarobkowa, głównie do Włoch, Hiszpanii i Niemiec, oraz przewaga zgonów nad urodzeniami."
+    "t": "Od 1990 roku liczba ludności zmniejszyła się o około 4 mln.",
+    "d": "Przyczyną są emigracja zarobkowa, głównie do Włoch, Hiszpanii i Niemiec, oraz przewaga zgonów nad urodzeniami. Ostatnio spadek jest wolniejszy, ponieważ saldo migracji stało się dodatnie."
    },
    {
     "k": "ludnosc",
@@ -3578,7 +3678,8 @@
    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ro.json",
    "https://www.osw.waw.pl/en/publikacje/osw-commentary/2025-03-21/thirty-years-crisis-romanias-demographic-situation",
    "https://worldheritageoutlook.iucn.org/node/1054",
-   "https://agerpres.ro/english/2026/03/31/romania-ranks-1st-in-eu-for-sunflower-agricultural-crop-production-rises-across-all-crops-in-2025--1542760"
+   "https://agerpres.ro/english/2026/03/31/romania-ranks-1st-in-eu-for-sunflower-agricultural-crop-production-rises-across-all-crops-in-2025--1542760",
+   "https://www.romania-insider.com/romania-resident-population-ins-january-2026"
   ]
  },
  {
