@@ -15,7 +15,7 @@ export const DZIALY_OBLICZEN: { id: IdDzialu; n: string; ile: number; rodzaje: s
   ['slonce', 'Wysokość Słońca', ['rownonoc', 'przesilenie', 'zwrotniki', 'szerokosc']],
   ['czas', 'Czas słoneczny', ['poludnie', 'godzina', 'dlugosc']],
   ['spadek', 'Spadek', ['rzeka', 'teren']],
-  ['temperatura', 'Temperatura w górach', ['wgore', 'wdol']],
+  ['temperatura', 'Temperatura', ['wgore', 'wdol']],
 ] as [IdDzialu, string, string[]][]).map(([id, n, rodzaje]) => ({ id, n, ile: rodzaje.length, rodzaje }))
 
 export type Rysunek =
