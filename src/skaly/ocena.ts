@@ -1,7 +1,7 @@
 /* Ocena uzasadnienia bez internetu i bez czekania.
  *
  * Kryterium ma wzorce. Wzorzec to początki słów, które muszą paść w jednym zdaniu, np. "ziarn|krysztal widoczn|widac".
- *   a|b   dowolne z nich        !a   słowo zaprzeczone ("bez warstw", "nie reaguje")
+ *   a|b   dowolne z nich        !a   słowo zaprzeczone ("bez warstw", "nie reaguje")        =a   dokładnie to słowo
  * Ogonki, wielkość liter i pojedyncza literówka w dłuższym słowie nie przeszkadzają. */
 import { odleglosc, uprosc } from '../nauka/nazwy.ts'
 
@@ -36,6 +36,7 @@ function zdania(t: string): Slowo[][] {
   }).filter((z) => z.length)
 }
 function pasuje(slowo: string, rdzen: string) {
+  if (rdzen.startsWith('=')) return slowo === rdzen.slice(1)
   if (slowo.startsWith(rdzen)) return true
   if (rdzen.length < 6 || slowo.length < rdzen.length - 1) return false
   return [-1, 0, 1].some((d) => odleglosc(slowo.slice(0, rdzen.length + d), rdzen) <= 1)

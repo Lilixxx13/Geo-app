@@ -257,7 +257,8 @@ export default {
   "geneza": {
    "kryteria": [
     "Powstaje z lawy silnie nasyconej gazami podczas wybuchu wulkanu",
-    "Zastyga szybko, więc kryształy nie zdążyły urosnąć"
+    "Zastyga szybko, więc kryształy nie zdążyły urosnąć",
+    "Uchodzące gazy zostawiają pęcherzyki"
    ],
    "bledy": [
     "To skała wylewna, więc zastygała szybko, a nie powoli",
@@ -526,7 +527,8 @@ export default {
    "kryteria": [
     "Okruchy różnej wielkości są wymieszane, bez wysortowania",
     "W drobnym materiale tkwią kamienie i głazy",
-    "Nie widać warstw"
+    "Nie widać warstw",
+    "Po zwilżeniu jest plastyczna"
    ],
    "bledy": [
     "Glina lodowcowa jest niewysortowana"
@@ -589,7 +591,8 @@ export default {
    "kryteria": [
     "Biała barwa",
     "Miękka, brudzi palce",
-    "Burzy się pod wpływem kwasu solnego, bo zawiera węglan wapnia"
+    "Burzy się pod wpływem kwasu solnego, bo zawiera węglan wapnia",
+    "Drobnoziarnista: ziaren nie widać"
    ],
    "bledy": [
     "Ta skała burzy się z kwasem solnym"
@@ -713,6 +716,7 @@ export default {
   ],
   "cechy": {
    "kryteria": [
+    "Bezbarwna, biała lub różowa barwa",
     "Ma słony smak",
     "Łatwo rozpuszcza się w wodzie",
     "Pęka na sześciany"
@@ -744,6 +748,7 @@ export default {
   ],
   "cechy": {
    "kryteria": [
+    "Biała, bezbarwna lub miodowa barwa",
     "Twardość 2: rysuje go paznokieć",
     "Nie burzy się pod wpływem kwasu solnego",
     "Kryształy w kształcie jaskółczych ogonów"
@@ -933,7 +938,8 @@ export default {
    "kryteria": [
     "Jest bardzo twarda, rysuje szkło",
     "Składa się prawie z samego kwarcu",
-    "Nie burzy się pod wpływem kwasu solnego"
+    "Nie burzy się pod wpływem kwasu solnego",
+    "Zbita: ziarna są zrośnięte i trudno je odróżnić"
    ],
    "bledy": [
     "Kwas solny nie wywołuje tu burzenia"
@@ -962,6 +968,7 @@ export default {
   ],
   "cechy": {
    "kryteria": [
+    "Bezbarwny, przezroczysty lub biały",
     "Twardość 7: rysuje szkło",
     "Brak łupliwości, przełam muszlowy",
     "Nie burzy się pod wpływem kwasu solnego",
@@ -1051,7 +1058,8 @@ export default {
    "kryteria": [
     "Burzy się pod wpływem kwasu solnego, bo zawiera węglan wapnia",
     "Twardość 3: zarysuje go nóż, paznokieć nie",
-    "Łupliwość w trzech kierunkach, pęka na romboedry"
+    "Łupliwość w trzech kierunkach, pęka na romboedry",
+    "Biały, bezbarwny lub żółtawy, ze szklistym połyskiem"
    ],
    "bledy": [
     "Ta skała burzy się z kwasem solnym"
