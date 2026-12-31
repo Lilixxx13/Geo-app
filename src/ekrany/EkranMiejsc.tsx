@@ -36,7 +36,7 @@ export function EkranMiejsc({ rodzaj, karta }: { rodzaj: RodzajMiejsca; karta?: 
     if (!g || !mapa || !gotowy) return
     g.ustawZestaw(rodzaj, zestaw(mapa, rodzaj === 'panstwa' ? 'S' : 'P', rodzaj), rodzaj === 'wojewodztwa')
     const z = ZAKRESY.find((x) => x.k === (rodzaj === 'panstwa' ? 'S' : 'P'))!
-    g.cel = null; g.litery = {}; g.stan = {}; g.podpis = null; g.dolec(z.rot, z.z, true)
+    g.cel = null; g.litery = {}; g.stan = {}; g.podpis = null; g.dolec(z.rot, rodzaj === 'panstwa' ? z.z : 16, true)
   }, [mapa, gotowy, rodzaj])
 
   return (

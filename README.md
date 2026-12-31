@@ -4,10 +4,12 @@ Aplikacja do nauki geografii do matury rozszerzonej: mapa świata, Europy i Pols
 
 Działa w przeglądarce na iPadzie, telefonie i komputerze. Po dodaniu do ekranu początkowego działa też bez internetu.
 
-## Co jest w pierwszej wersji
+## Co jest w aplikacji
 
-- **Mapa:** państwa, stolice, rzeki, jeziora, góry, wyżyny, niziny, morza, wyspy, cieśniny, zatoki, a dla Polski województwa, ich stolice i krainy. Trzy tryby: Nazwij, Wskaż, Oglądaj.
+- **Mapa:** państwa, stolice, rzeki, jeziora, góry, wyżyny, niziny, morza, wyspy, cieśniny, zatoki, prądy morskie, a dla Polski województwa, ich stolice, krainy, parki narodowe, surowce i elektrownie. Trzy tryby: Nazwij, Wskaż, Oglądaj.
+- **Co tam jest:** 44 państwa i 16 województw. Opis bez nazwy i pięć miejsc na mapie, jak w arkuszu, potem trzy zdania prawda/fałsz i karta miejsca.
 - **Skały i minerały:** rozpoznawanie po zdjęciu i po cechach, opis powstania, uzasadnienie oceniane od razu na urządzeniu.
+- **Obliczenia z rysunkami:** azymut, skala, wysokość Słońca, czas słoneczny, spadek i temperatura, z rachunkiem krok po kroku.
 - **Postęp:** co umiesz, co się myli i co jest dziś do powtórki.
 - **Opcjonalnie:** konto Google (postęp na każdym urządzeniu) i komentarz AI do uzasadnień.
 
