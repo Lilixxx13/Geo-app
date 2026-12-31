@@ -125,8 +125,12 @@ def mapshaper(cechy, *opcje):
         subprocess.run([os.environ.get('MAPSHAPER', 'mapshaper'), t + '/a.json', *opcje, '-o', t + '/b.json', 'format=geojson', 'precision=0.001'], check=True, capture_output=True)
         return [(x['properties'], shape(x['geometry'])) for x in json.load(open(t + '/b.json'))['features'] if x['geometry']]
 kr = []; KRAJE = {}
+# Sahara Zachodnia: status sporny, w polskich podręcznikach pokazywana osobno, więc nie należy do Maroka i nie jest pytana.
+SPORNE = {'Sahara Zachodnia': ('Maroko', unary_union([g for p, g in warstwa('ne_10m_admin_0_disputed_areas') if p['name_pl'] == 'Sahara Zachodnia']), 'Africa')}
 for p, g in warstwa('pol'):
     n = INNE.get(p['name_pl'], p['name_pl']); q = n not in MINUS and (p['type'] in ('Sovereign country', 'Country', 'Sovereignty') or n in PLUS)
+    for s, (k, o, kont) in SPORNE.items():
+        if n == k: g = g.difference(o); kr.append({'type': 'Feature', 'properties': {'n': s, 'q': 0, 'c': kont, 'i': ''}, 'geometry': mapping(o)})
     KRAJE[n] = g; kr.append({'type': 'Feature', 'properties': {'n': n, 'q': int(q), 'c': p['continent'], 'i': p.get('iso_a2_eh') or ''}, 'geometry': mapping(g)})
 kraje = mapshaper(kr, '-simplify', 'visvalingam', 'weighted', '7%', 'keep-shapes', '-clean')
 kraje_lo = mapshaper(kr, '-filter-islands', 'min-area=2500km2', '-simplify', 'visvalingam', 'weighted', '1.1%', '-clean')
@@ -176,6 +180,17 @@ for n in sorted(kody.values()):
     elif x is None and z_ne.get(n): x, y = z_ne[n][0][2:]; raport.append(('stolica bez dokładnego punktu', n, m, z_ne[n]))
     if x is None: braki.append(('stolice', n, 'brak')); continue
     obiekty.append({'z': 'stolice', 'n': m, 'a': alt, 'k': n, 'u': uw, 'o': 'S', 'p': [x, y], 'g': {'type': 'Point', 'coordinates': [x, y]}})
+# --- prądy, parki narodowe, surowce i elektrownie: treść i położenie w warstwy.json ---
+W = json.load(open(os.path.join(TU, 'warstwy.json')))
+def punkt(x): return {'p': x['p'], 'g': {'type': 'Point', 'coordinates': x['p']}}
+for x in W['prady']:
+    g = shape(x['g']); g = MultiLineString([wygladz_l(list(l.coords)) for l in linie(g)]) if g.geom_type == 'MultiLineString' else wygladz_l(list(g.coords))
+    obiekty.append({'z': 'prady', 'n': x['n'], 'a': x['a'], 't': x['typ'], 'u': f"To prąd {x['typ']}. {x['u']}", 'o': 'S', 'p': x['p'], 'g': zapis(g)})
+for x in W['parki']:
+    skr = x['a'][0]; obiekty.append({'z': 'parki', 'n': x['n'], 'a': [*x['a'], skr + ' PN', skr + ' Park'], 't': x['typ'], 'u': f"To park {x['typ']}. {x['u']}", 'o': 'P', **punkt(x)})
+for x in W['surowce']:
+    z = 'surowce' if x['rodzaj'] == 'złoże' else 'elektrownie'
+    obiekty.append({'z': z, 'n': x['n'], 'a': x['a'], 'co': x['co'], 't': x['status'], 'u': x['u'], 'o': 'P', **punkt(x)})
 for m, w, x, y in WOJ: obiekty.append({'z': 'stolicewoj', 'n': m, 'a': [], 'k': w, 'o': 'P', 'p': [x, y], 'g': {'type': 'Point', 'coordinates': [x, y]}})
 tlo_jez = [zapis(uprosc(g)) for p, g in warstwa('ne_10m_lakes') if p['scalerank'] <= 2]
 tlo_rz = [zapis(uprosc(g)) for p, g in warstwa('ne_10m_rivers_lake_centerlines') if p['scalerank'] <= 3]

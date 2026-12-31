@@ -17,9 +17,9 @@ export type Wynik =
 const RODZAJE: Record<string, string> = {
   gory: 'gory', masyw: 'gory', pasmo: 'gory', lancuch: 'gory', rzeka: 'rzeka', jezioro: 'jezioro', wyspa: 'wyspa', wyspy: 'wyspa', archipelag: 'wyspa', wyzyna: 'wyzyna', plaskowyz: 'wyzyna', nizina: 'nizina', morze: 'morze',
   zatoka: 'zatoka', ciesnina: 'ciesnina', kanal: 'ciesnina', polwysep: 'polwysep', przyladek: 'przyladek', kotlina: 'kotlina', pustynia: 'pustynia', row: 'row', pobrzeze: 'pobrzeze', pojezierze: 'pojezierze',
-  wojewodztwo: 'wojewodztwo', panstwo: 'panstwo', kraj: 'panstwo', republika: 'panstwo', miasto: 'miasto', stolica: 'miasto',
+  wojewodztwo: 'wojewodztwo', prad: 'prad', elektrownia: 'elektrownia', panstwo: 'panstwo', kraj: 'panstwo', republika: 'panstwo', miasto: 'miasto', stolica: 'miasto',
 }
-const RODZAJ_WARSTWY: Record<string, string> = { panstwa: 'panstwo', stolice: 'miasto', stolicewoj: 'miasto', wojewodztwa: 'wojewodztwo', rzeki: 'rzeka', jeziora: 'jezioro', gory: 'gory', wyzyny: 'wyzyna', niziny: 'nizina', morza: 'morze', wyspy: 'wyspa', polwyspy: 'polwysep', ciesniny: 'ciesnina', zatoki: 'zatoka' }
+const RODZAJ_WARSTWY: Record<string, string> = { panstwa: 'panstwo', stolice: 'miasto', stolicewoj: 'miasto', wojewodztwa: 'wojewodztwo', rzeki: 'rzeka', jeziora: 'jezioro', gory: 'gory', wyzyny: 'wyzyna', niziny: 'nizina', morza: 'morze', wyspy: 'wyspa', polwyspy: 'polwysep', ciesniny: 'ciesnina', zatoki: 'zatoka', prady: 'prad', elektrownie: 'elektrownia' }
 const SKROTY: Record<string, string> = { jez: 'jezioro', wyz: 'wyzyna', niz: 'nizina', zat: 'zatoka', plw: 'polwysep', polw: 'polwysep', ciesn: 'ciesnina', przyl: 'przyladek', kotl: 'kotlina', pust: 'pustynia', pojez: 'pojezierze', poj: 'pojezierze', pobrz: 'pobrzeze', rz: 'rzeka', wys: 'wyspa', plask: 'plaskowyz', woj: 'wojewodztwo', st: 'saint' }
 const NA_POCZATKU: Record<string, string> = { m: 'morze', g: 'gory', j: 'jezioro', r: 'rzeka' }
 /** Skróty, których końcówka zależy od nazwy: „Korea Płn.”, „Sudan Płd.”, „Gorzów Wlkp.”. */

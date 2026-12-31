@@ -1,0 +1,2302 @@
+{
+ "prady": [
+  {
+   "n": "Prąd Zatokowy",
+   "a": [
+    "Golfsztrom",
+    "Zatokowy",
+    "Golfstrom",
+    "Gulf Stream"
+   ],
+   "typ": "ciepły",
+   "p": [
+    -70.0,
+    37.4
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -81.0,
+      24.3
+     ],
+     [
+      -79.75,
+      26.0
+     ],
+     [
+      -79.6,
+      28.5
+     ],
+     [
+      -79.0,
+      30.8
+     ],
+     [
+      -76.8,
+      33.0
+     ],
+     [
+      -74.0,
+      35.4
+     ],
+     [
+      -70.0,
+      37.4
+     ],
+     [
+      -63.0,
+      39.2
+     ],
+     [
+      -52.5,
+      41.2
+     ],
+     [
+      -47.5,
+      43.0
+     ]
+    ]
+   },
+   "u": "Niesie ciepłą wodę z rejonu Zatoki Meksykańskiej wzdłuż wschodniego wybrzeża USA na północny wschód, a u brzegów Nowej Fundlandii spotyka się z zimnym Prądem Labradorskim, dlatego powstają tam częste mgły i bogate łowiska."
+  },
+  {
+   "n": "Prąd Północnoatlantycki",
+   "a": [
+    "Północnoatlantycki",
+    "Dryf Północnoatlantycki"
+   ],
+   "typ": "ciepły",
+   "p": [
+    -27.0,
+    51.5
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -46.0,
+      43.8
+     ],
+     [
+      -41.0,
+      46.5
+     ],
+     [
+      -34.0,
+      49.0
+     ],
+     [
+      -27.0,
+      51.5
+     ],
+     [
+      -20.0,
+      54.2
+     ],
+     [
+      -14.0,
+      57.0
+     ],
+     [
+      -9.0,
+      59.4
+     ],
+     [
+      -5.0,
+      61.0
+     ]
+    ]
+   },
+   "u": "Jest przedłużeniem Prądu Zatokowego: ogrzewa powietrze napływające z zachodu nad Europę, dlatego zimy na Wyspach Brytyjskich są łagodne i wilgotne."
+  },
+  {
+   "n": "Prąd Norweski",
+   "a": [
+    "Norweski"
+   ],
+   "typ": "ciepły",
+   "p": [
+    7.5,
+    65.8
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.0,
+      61.6
+     ],
+     [
+      0.5,
+      62.8
+     ],
+     [
+      4.0,
+      64.2
+     ],
+     [
+      7.5,
+      65.8
+     ],
+     [
+      9.8,
+      67.6
+     ],
+     [
+      12.5,
+      69.3
+     ],
+     [
+      16.5,
+      70.5
+     ],
+     [
+      21.0,
+      71.5
+     ],
+     [
+      26.0,
+      72.0
+     ]
+    ]
+   },
+   "u": "Ogrzewa zachodnie wybrzeże Norwegii, dlatego tamtejsze porty nie zamarzają zimą, choć część z nich leży za kołem podbiegunowym."
+  },
+  {
+   "n": "Prąd Labradorski",
+   "a": [
+    "Labradorski"
+   ],
+   "typ": "zimny",
+   "p": [
+    -57.0,
+    56.0
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -59.5,
+      66.0
+     ],
+     [
+      -60.8,
+      63.5
+     ],
+     [
+      -61.5,
+      61.0
+     ],
+     [
+      -60.0,
+      58.5
+     ],
+     [
+      -57.0,
+      56.0
+     ],
+     [
+      -54.0,
+      53.8
+     ],
+     [
+      -52.0,
+      51.0
+     ],
+     [
+      -50.8,
+      48.0
+     ],
+     [
+      -50.2,
+      45.0
+     ]
+    ]
+   },
+   "u": "Płynie z północy i ochładza Labrador oraz Nową Fundlandię, przynosi góry lodowe, a po spotkaniu z ciepłym Prądem Zatokowym powstają tam mgły i bogate łowiska."
+  },
+  {
+   "n": "Prąd Wschodniogrenlandzki",
+   "a": [
+    "Wschodniogrenlandzki"
+   ],
+   "typ": "zimny",
+   "p": [
+    -16.5,
+    72.8
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -8.0,
+      78.5
+     ],
+     [
+      -13.0,
+      75.5
+     ],
+     [
+      -16.5,
+      72.8
+     ],
+     [
+      -19.5,
+      70.2
+     ],
+     [
+      -25.0,
+      68.0
+     ],
+     [
+      -32.5,
+      66.6
+     ],
+     [
+      -37.5,
+      64.8
+     ],
+     [
+      -40.0,
+      62.5
+     ],
+     [
+      -41.8,
+      60.0
+     ]
+    ]
+   },
+   "u": "Niesie zimne wody i lód z Oceanu Arktycznego wzdłuż wschodniej Grenlandii, dlatego to wybrzeże jest chłodniejsze i trudniej dostępne niż zachodnie."
+  },
+  {
+   "n": "Prąd Kanaryjski",
+   "a": [
+    "Kanaryjski"
+   ],
+   "typ": "zimny",
+   "p": [
+    -15.6,
+    26.0
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -11.5,
+      38.5
+     ],
+     [
+      -10.8,
+      35.2
+     ],
+     [
+      -11.4,
+      31.6
+     ],
+     [
+      -13.25,
+      28.5
+     ],
+     [
+      -15.6,
+      26.0
+     ],
+     [
+      -17.9,
+      23.0
+     ],
+     [
+      -18.4,
+      20.0
+     ],
+     [
+      -18.6,
+      17.0
+     ],
+     [
+      -19.8,
+      14.0
+     ]
+    ]
+   },
+   "u": "Ochładza powietrze nad północno-zachodnim wybrzeżem Afryki i hamuje jego wznoszenie, dlatego opadów jest tam mało i Sahara sięga aż do oceanu, a wypływ chłodnych wód z głębi sprzyja rybołówstwu."
+  },
+  {
+   "n": "Prąd Północnorównikowy",
+   "a": [
+    "Północnorównikowy"
+   ],
+   "typ": "ciepły",
+   "p": [
+    -140.0,
+    12.5
+   ],
+   "g": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -24.0,
+       14.0
+      ],
+      [
+       -32.0,
+       14.5
+      ],
+      [
+       -40.0,
+       15.0
+      ],
+      [
+       -48.0,
+       15.8
+      ],
+      [
+       -57.0,
+       16.8
+      ]
+     ],
+     [
+      [
+       -112.0,
+       13.0
+      ],
+      [
+       -125.0,
+       13.0
+      ],
+      [
+       -140.0,
+       12.5
+      ],
+      [
+       -155.0,
+       12.5
+      ],
+      [
+       -170.0,
+       12.5
+      ],
+      [
+       -179.9,
+       12.5
+      ]
+     ],
+     [
+      [
+       179.9,
+       12.5
+      ],
+      [
+       170.0,
+       12.8
+      ],
+      [
+       158.0,
+       13.0
+      ],
+      [
+       146.0,
+       12.5
+      ],
+      [
+       135.0,
+       13.2
+      ],
+      [
+       128.0,
+       14.5
+      ]
+     ]
+    ]
+   },
+   "u": "Pasaty pchają ciepłą wodę po obu oceanach ze wschodu na zachód, dlatego u zachodnich brzegów oceanów gromadzą się ciepłe wody, które zasilają Prąd Zatokowy i Kuro Siwo."
+  },
+  {
+   "n": "Prąd Południoworównikowy",
+   "a": [
+    "Południoworównikowy"
+   ],
+   "typ": "ciepły",
+   "p": [
+    -120.0,
+    -5.0
+   ],
+   "g": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       4.0,
+       -5.0
+      ],
+      [
+       -6.0,
+       -5.0
+      ],
+      [
+       -16.0,
+       -5.5
+      ],
+      [
+       -25.0,
+       -6.5
+      ],
+      [
+       -33.5,
+       -7.5
+      ]
+     ],
+     [
+      [
+       -88.0,
+       -4.0
+      ],
+      [
+       -100.0,
+       -4.5
+      ],
+      [
+       -120.0,
+       -5.0
+      ],
+      [
+       -135.0,
+       -5.0
+      ],
+      [
+       -155.0,
+       -5.0
+      ],
+      [
+       -170.0,
+       -5.5
+      ],
+      [
+       -179.9,
+       -6.0
+      ]
+     ],
+     [
+      [
+       110.0,
+       -13.0
+      ],
+      [
+       100.0,
+       -13.0
+      ],
+      [
+       88.0,
+       -13.0
+      ],
+      [
+       75.0,
+       -13.0
+      ],
+      [
+       64.0,
+       -13.0
+      ],
+      [
+       55.0,
+       -12.5
+      ]
+     ]
+    ]
+   },
+   "u": "Pasaty przesuwają ciepłą wodę na zachód, dlatego wschodnie wybrzeża Brazylii i Afryki dostają wilgotne powietrze i obfite opady; osłabienie tego ruchu na Pacyfiku towarzyszy zjawisku El Niño."
+  },
+  {
+   "n": "Prąd Brazylijski",
+   "a": [
+    "Brazylijski"
+   ],
+   "typ": "ciepły",
+   "p": [
+    -38.0,
+    -19.5
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -33.6,
+      -9.5
+     ],
+     [
+      -35.8,
+      -12.5
+     ],
+     [
+      -36.8,
+      -16.0
+     ],
+     [
+      -38.0,
+      -19.5
+     ],
+     [
+      -39.6,
+      -23.0
+     ],
+     [
+      -43.5,
+      -25.6
+     ],
+     [
+      -46.0,
+      -28.5
+     ],
+     [
+      -49.0,
+      -32.0
+     ],
+     [
+      -52.0,
+      -35.5
+     ]
+    ]
+   },
+   "u": "Ogrzewa i nawilża powietrze nad wschodnim wybrzeżem Brazylii, dlatego opady są tam wysokie i rosną wilgotne lasy nadbrzeżne."
+  },
+  {
+   "n": "Prąd Falklandzki",
+   "a": [
+    "Falklandzki"
+   ],
+   "typ": "zimny",
+   "p": [
+    -58.2,
+    -47.6
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -65.5,
+      -56.8
+     ],
+     [
+      -60.5,
+      -55.6
+     ],
+     [
+      -57.0,
+      -53.6
+     ],
+     [
+      -56.2,
+      -50.8
+     ],
+     [
+      -58.2,
+      -47.6
+     ],
+     [
+      -59.4,
+      -44.5
+     ],
+     [
+      -58.4,
+      -41.6
+     ],
+     [
+      -56.2,
+      -39.2
+     ],
+     [
+      -54.0,
+      -37.6
+     ]
+    ]
+   },
+   "u": "Płynie na północ wzdłuż Patagonii i ochładza powietrze, co razem z cieniem opadowym Andów sprawia, że wybrzeże jest suche, a na styku z ciepłym Prądem Brazylijskim powstają bogate łowiska."
+  },
+  {
+   "n": "Prąd Benguelski",
+   "a": [
+    "Benguelski"
+   ],
+   "typ": "zimny",
+   "p": [
+    13.2,
+    -25.5
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      16.6,
+      -34.4
+     ],
+     [
+      15.8,
+      -31.5
+     ],
+     [
+      14.2,
+      -28.5
+     ],
+     [
+      13.2,
+      -25.5
+     ],
+     [
+      12.6,
+      -22.5
+     ],
+     [
+      11.2,
+      -19.5
+     ],
+     [
+      10.2,
+      -16.5
+     ],
+     [
+      9.0,
+      -13.0
+     ],
+     [
+      6.0,
+      -9.5
+     ]
+    ]
+   },
+   "u": "Ochładza dolną warstwę powietrza i hamuje powstawanie chmur deszczowych, dlatego na wybrzeżu leży pustynia Namib, gdzie częściej niż deszcz występuje mgła, a wypływ wód z głębi tworzy bogate łowiska."
+  },
+  {
+   "n": "Prąd Kalifornijski",
+   "a": [
+    "Kalifornijski"
+   ],
+   "typ": "zimny",
+   "p": [
+    -124.5,
+    37.5
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -128.0,
+      46.5
+     ],
+     [
+      -126.6,
+      43.5
+     ],
+     [
+      -126.0,
+      40.5
+     ],
+     [
+      -124.5,
+      37.5
+     ],
+     [
+      -122.3,
+      34.5
+     ],
+     [
+      -119.5,
+      31.5
+     ],
+     [
+      -117.0,
+      28.5
+     ],
+     [
+      -114.8,
+      25.5
+     ],
+     [
+      -112.8,
+      22.5
+     ]
+    ]
+   },
+   "u": "Ochładza powietrze nad wybrzeżem Kalifornii, dlatego lata są tam suche i chłodne, a w rejonie San Francisco często pojawia się mgła."
+  },
+  {
+   "n": "Prąd Alaski",
+   "a": [
+    "Alaski",
+    "Alaskański"
+   ],
+   "typ": "ciepły",
+   "p": [
+    -138.8,
+    57.5
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -134.0,
+      49.0
+     ],
+     [
+      -134.2,
+      52.0
+     ],
+     [
+      -136.0,
+      55.0
+     ],
+     [
+      -138.8,
+      57.5
+     ],
+     [
+      -143.0,
+      59.0
+     ],
+     [
+      -147.5,
+      59.0
+     ],
+     [
+      -151.0,
+      57.5
+     ],
+     [
+      -155.0,
+      55.6
+     ],
+     [
+      -160.0,
+      53.8
+     ]
+    ]
+   },
+   "u": "Ogrzewa południowe wybrzeże Alaski i zachodnie wybrzeże Kanady, dlatego porty nie zamarzają tam zimą, a wilgotne powietrze przynosi duże opady."
+  },
+  {
+   "n": "Prąd Peruwiański",
+   "a": [
+    "Peruwiański",
+    "Humboldta",
+    "Prąd Humboldta",
+    "Peruwiański (Humboldta)"
+   ],
+   "typ": "zimny",
+   "p": [
+    -71.9,
+    -24.0
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -76.5,
+      -43.0
+     ],
+     [
+      -75.0,
+      -38.5
+     ],
+     [
+      -73.8,
+      -34.0
+     ],
+     [
+      -72.8,
+      -29.0
+     ],
+     [
+      -71.9,
+      -24.0
+     ],
+     [
+      -72.4,
+      -19.8
+     ],
+     [
+      -76.2,
+      -16.2
+     ],
+     [
+      -79.2,
+      -11.8
+     ],
+     [
+      -81.6,
+      -7.5
+     ],
+     [
+      -84.5,
+      -4.2
+     ]
+    ]
+   },
+   "u": "Ochładza powietrze i utrudnia jego wznoszenie, dlatego na wybrzeżu rozwinęła się pustynia Atakama, a wody bogate w składniki odżywcze tworzą jedne z najlepszych łowisk świata, które słabną podczas El Niño."
+  },
+  {
+   "n": "Kuro Siwo",
+   "a": [
+    "Prąd Kuro Siwo",
+    "Kuroshio",
+    "Kuro-Siwo",
+    "Prąd Japoński"
+   ],
+   "typ": "ciepły",
+   "p": [
+    136.0,
+    32.8
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      124.2,
+      18.5
+     ],
+     [
+      123.0,
+      21.5
+     ],
+     [
+      123.2,
+      24.8
+     ],
+     [
+      126.0,
+      27.7
+     ],
+     [
+      128.6,
+      29.2
+     ],
+     [
+      130.7,
+      29.7
+     ],
+     [
+      133.2,
+      31.4
+     ],
+     [
+      136.0,
+      32.8
+     ],
+     [
+      140.6,
+      34.2
+     ],
+     [
+      144.5,
+      35.6
+     ],
+     [
+      150.0,
+      36.6
+     ],
+     [
+      156.0,
+      37.2
+     ]
+    ]
+   },
+   "u": "Ogrzewa południowe i wschodnie wybrzeże Japonii i dostarcza wilgoci, a tam, gdzie spotyka się z zimnym Oja Siwo, powstają mgły i bogate łowiska."
+  },
+  {
+   "n": "Oja Siwo",
+   "a": [
+    "Prąd Oja Siwo",
+    "Oyashio",
+    "Oja-Siwo",
+    "Prąd Kurylski",
+    "Kurylski"
+   ],
+   "typ": "zimny",
+   "p": [
+    155.0,
+    47.0
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      169.0,
+      58.0
+     ],
+     [
+      164.5,
+      55.5
+     ],
+     [
+      161.5,
+      52.5
+     ],
+     [
+      158.5,
+      49.8
+     ],
+     [
+      155.0,
+      47.0
+     ],
+     [
+      151.5,
+      44.6
+     ],
+     [
+      147.5,
+      42.6
+     ],
+     [
+      144.8,
+      40.4
+     ],
+     [
+      143.6,
+      38.0
+     ]
+    ]
+   },
+   "u": "Płynie z Morza Beringa wzdłuż Kamczatki i Kuryli, dlatego ochładza ich lata oraz północno-wschodnią Japonię, a po zmieszaniu z ciepłym Kuro Siwo tworzy bogate łowiska."
+  },
+  {
+   "n": "Prąd Wschodnioaustralijski",
+   "a": [
+    "Wschodnioaustralijski"
+   ],
+   "typ": "ciepły",
+   "p": [
+    154.5,
+    -28.5
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      153.8,
+      -18.0
+     ],
+     [
+      154.2,
+      -21.5
+     ],
+     [
+      154.6,
+      -25.0
+     ],
+     [
+      154.5,
+      -28.5
+     ],
+     [
+      153.8,
+      -31.8
+     ],
+     [
+      152.0,
+      -34.8
+     ],
+     [
+      151.0,
+      -37.8
+     ],
+     [
+      150.2,
+      -40.8
+     ],
+     [
+      149.6,
+      -43.5
+     ]
+    ]
+   },
+   "u": "Niesie ciepłe wody z rejonu Morza Koralowego na południe, dlatego wschodnie wybrzeże Australii jest cieplejsze i wilgotniejsze niż zachodnie."
+  },
+  {
+   "n": "Prąd Zachodnioaustralijski",
+   "a": [
+    "Zachodnioaustralijski"
+   ],
+   "typ": "zimny",
+   "p": [
+    110.8,
+    -27.5
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      110.5,
+      -36.5
+     ],
+     [
+      111.0,
+      -33.5
+     ],
+     [
+      111.2,
+      -30.5
+     ],
+     [
+      110.8,
+      -27.5
+     ],
+     [
+      110.2,
+      -24.5
+     ],
+     [
+      109.8,
+      -21.5
+     ],
+     [
+      107.5,
+      -18.5
+     ],
+     [
+      103.5,
+      -16.2
+     ]
+    ]
+   },
+   "u": "Ochładza powietrze nad oceanem i zmniejsza opady, co sprzyja suchemu klimatowi zachodniej Australii, gdzie obszary pustynne i półpustynne sięgają wybrzeża."
+  },
+  {
+   "n": "Prąd Mozambicki",
+   "a": [
+    "Mozambicki"
+   ],
+   "typ": "ciepły",
+   "p": [
+    39.5,
+    -19.0
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      42.0,
+      -11.5
+     ],
+     [
+      41.8,
+      -14.0
+     ],
+     [
+      41.4,
+      -16.5
+     ],
+     [
+      39.5,
+      -19.0
+     ],
+     [
+      37.6,
+      -21.5
+     ],
+     [
+      36.8,
+      -24.0
+     ],
+     [
+      35.5,
+      -26.0
+     ]
+    ]
+   },
+   "u": "Płynie między Afryką a Madagaskarem i ogrzewa wybrzeże Mozambiku, dlatego powietrze napływające znad morza jest ciepłe i wilgotne, a opady są obfite."
+  },
+  {
+   "n": "Prąd Igielny",
+   "a": [
+    "Igielny",
+    "Agulhas"
+   ],
+   "typ": "ciepły",
+   "p": [
+    28.8,
+    -33.6
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      34.5,
+      -27.5
+     ],
+     [
+      33.2,
+      -29.6
+     ],
+     [
+      31.2,
+      -31.6
+     ],
+     [
+      28.8,
+      -33.6
+     ],
+     [
+      26.0,
+      -34.9
+     ],
+     [
+      23.0,
+      -35.8
+     ],
+     [
+      20.5,
+      -36.6
+     ]
+    ]
+   },
+   "u": "Ogrzewa i nawilża południowo-wschodnie wybrzeże RPA, dlatego Durban ma więcej opadów niż leżące na podobnej szerokości zachodnie wybrzeże, które ochładza Prąd Benguelski."
+  },
+  {
+   "n": "Prąd Somalijski",
+   "a": [
+    "Somalijski"
+   ],
+   "typ": "zimny",
+   "p": [
+    50.0,
+    5.8
+   ],
+   "g": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      43.5,
+      -2.0
+     ],
+     [
+      46.2,
+      0.8
+     ],
+     [
+      48.4,
+      3.2
+     ],
+     [
+      50.0,
+      5.8
+     ],
+     [
+      51.4,
+      8.4
+     ],
+     [
+      52.4,
+      10.6
+     ],
+     [
+      55.0,
+      11.4
+     ]
+    ]
+   },
+   "u": "Zmienia kierunek razem z monsunami: latem płynie na północny wschód i jest zimny, bo wiatr odsuwa wodę od brzegu i z głębi wypływa chłodna, co ogranicza opady w Somalii, a zimą zawraca i jest ciepły (na mapie kierunek letni)."
+  },
+  {
+   "n": "Dryf Wiatrów Zachodnich",
+   "a": [
+    "Prąd Wiatrów Zachodnich",
+    "Antarktyczny Prąd Okołobiegunowy",
+    "Prąd Okołobiegunowy",
+    "Wiatrów Zachodnich"
+   ],
+   "typ": "zimny",
+   "p": [
+    20.0,
+    -49.0
+   ],
+   "g": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -179.9,
+       -56.5
+      ],
+      [
+       -155.0,
+       -57.0
+      ],
+      [
+       -130.0,
+       -57.5
+      ],
+      [
+       -105.0,
+       -58.5
+      ],
+      [
+       -85.0,
+       -59.0
+      ],
+      [
+       -66.0,
+       -58.8
+      ],
+      [
+       -51.0,
+       -55.8
+      ],
+      [
+       -38.0,
+       -52.6
+      ],
+      [
+       -20.0,
+       -50.8
+      ],
+      [
+       0.0,
+       -50.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       -50.0
+      ],
+      [
+       20.0,
+       -49.0
+      ],
+      [
+       45.0,
+       -49.5
+      ],
+      [
+       65.0,
+       -51.5
+      ],
+      [
+       90.0,
+       -51.0
+      ],
+      [
+       115.0,
+       -51.5
+      ],
+      [
+       140.0,
+       -53.5
+      ],
+      [
+       162.0,
+       -56.5
+      ],
+      [
+       179.9,
+       -56.5
+      ]
+     ]
+    ]
+   },
+   "u": "Wiatry zachodnie pchają wodę dookoła Antarktydy, bo na jej drodze nie ma lądu, dlatego kontynent jest odcięty od ciepłych wód, a jego lądolód się utrzymuje."
+  }
+ ],
+ "parki": [
+  {
+   "n": "Słowiński Park Narodowy",
+   "a": [
+    "Słowiński"
+   ],
+   "p": [
+    17.33,
+    54.72
+   ],
+   "typ": "nadmorski",
+   "woj": "pomorskie",
+   "u": "Ruchome wydmy na Mierzei Łebskiej oraz jeziora przybrzeżne Łebsko i Gardno, czyli dawne zatoki odcięte od morza piaszczystą mierzeją."
+  },
+  {
+   "n": "Woliński Park Narodowy",
+   "a": [
+    "Woliński"
+   ],
+   "p": [
+    14.49,
+    53.93
+   ],
+   "typ": "nadmorski",
+   "woj": "zachodniopomorskie",
+   "u": "Wysoki klif na wyspie Wolin, zbudowany z osadów polodowcowych, który fale podcinają, dlatego brzeg stale się cofa."
+  },
+  {
+   "n": "Drawieński Park Narodowy",
+   "a": [
+    "Drawieński"
+   ],
+   "p": [
+    15.9,
+    53.12
+   ],
+   "typ": "pojezierny",
+   "woj": "zachodniopomorskie",
+   "u": "Doliny szybkich rzek Drawy i Płocicznej, które wcięły się w piaszczystą równinę sandrową porośniętą lasem.",
+   "wojTez": [
+    "lubuskie",
+    "wielkopolskie"
+   ]
+  },
+  {
+   "n": "Park Narodowy „Bory Tucholskie”",
+   "a": [
+    "Bory Tucholskie",
+    "Park Narodowy Bory Tucholskie"
+   ],
+   "p": [
+    17.57,
+    53.81
+   ],
+   "typ": "pojezierny",
+   "woj": "pomorskie",
+   "u": "Bory sosnowe na Wielkim Sandrze Brdy, czyli na piaskach naniesionych przez wody z topniejącego lądolodu, z jeziorami w rynnach polodowcowych."
+  },
+  {
+   "n": "Wielkopolski Park Narodowy",
+   "a": [
+    "Wielkopolski"
+   ],
+   "p": [
+    16.79,
+    52.27
+   ],
+   "typ": "pojezierny",
+   "woj": "wielkopolskie",
+   "u": "Krajobraz polodowcowy na południe od Poznania: moreny, ozy, głazy narzutowe i jeziora rynnowe."
+  },
+  {
+   "n": "Wigierski Park Narodowy",
+   "a": [
+    "Wigierski"
+   ],
+   "p": [
+    23.08,
+    54.04
+   ],
+   "typ": "pojezierny",
+   "woj": "podlaskie",
+   "u": "Jezioro Wigry i kilkadziesiąt mniejszych jezior w młodej rzeźbie polodowcowej z ozami, kemami i sandrami na Suwalszczyźnie."
+  },
+  {
+   "n": "Park Narodowy „Ujście Warty”",
+   "a": [
+    "Ujście Warty",
+    "Park Narodowy Ujście Warty"
+   ],
+   "p": [
+    14.73,
+    52.58
+   ],
+   "typ": "pojezierny",
+   "woj": "lubuskie",
+   "u": "Rozległe rozlewiska przy ujściu Warty do Odry, które rzeka regularnie zalewa, dlatego są ostoją ptaków wodnych i błotnych."
+  },
+  {
+   "n": "Biebrzański Park Narodowy",
+   "a": [
+    "Biebrzański"
+   ],
+   "p": [
+    22.72,
+    53.49
+   ],
+   "typ": "nizinny",
+   "woj": "podlaskie",
+   "u": "Największy park narodowy w Polsce, który chroni rozległe torfowiska niskie w Kotlinie Biebrzańskiej i ostoję łosia."
+  },
+  {
+   "n": "Narwiański Park Narodowy",
+   "a": [
+    "Narwiański"
+   ],
+   "p": [
+    22.88,
+    53.08
+   ],
+   "typ": "nizinny",
+   "woj": "podlaskie",
+   "u": "Bagienna dolina Narwi, w której rzeka płynie wieloma łączącymi się korytami (rzeka anastomozująca)."
+  },
+  {
+   "n": "Białowieski Park Narodowy",
+   "a": [
+    "Białowieski"
+   ],
+   "p": [
+    23.86,
+    52.76
+   ],
+   "typ": "nizinny",
+   "woj": "podlaskie",
+   "u": "Fragment nizinnego lasu o charakterze pierwotnym i ostoja żubra na granicy z Białorusią, wpisany na listę UNESCO."
+  },
+  {
+   "n": "Kampinoski Park Narodowy",
+   "a": [
+    "Kampinoski"
+   ],
+   "p": [
+    20.55,
+    52.32
+   ],
+   "typ": "nizinny",
+   "woj": "mazowieckie",
+   "u": "Pasy wydm śródlądowych porośniętych sosną leżą tu na przemian z pasami bagien w pradolinie Wisły tuż obok Warszawy."
+  },
+  {
+   "n": "Poleski Park Narodowy",
+   "a": [
+    "Poleski"
+   ],
+   "p": [
+    23.17,
+    51.455
+   ],
+   "typ": "nizinny",
+   "woj": "lubelskie",
+   "u": "Płaskie Polesie Lubelskie z torfowiskami i płytkimi zarastającymi jeziorami, których powstanie wiąże się z krasem."
+  },
+  {
+   "n": "Ojcowski Park Narodowy",
+   "a": [
+    "Ojcowski"
+   ],
+   "p": [
+    19.83,
+    50.21
+   ],
+   "typ": "wyżynny",
+   "woj": "małopolskie",
+   "u": "Najmniejszy park narodowy: Dolina Prądnika wcięta w wapienie jurajskie z jaskiniami i ostańcami takimi jak Maczuga Herkulesa, które są skutkiem krasowienia."
+  },
+  {
+   "n": "Roztoczański Park Narodowy",
+   "a": [
+    "Roztoczański"
+   ],
+   "p": [
+    23.0,
+    50.6
+   ],
+   "typ": "wyżynny",
+   "woj": "lubelskie",
+   "u": "Zalesione wzgórza Roztocza z buczyną i jodłą koło Zwierzyńca, gdzie hoduje się konika polskiego."
+  },
+  {
+   "n": "Świętokrzyski Park Narodowy",
+   "a": [
+    "Świętokrzyski"
+   ],
+   "p": [
+    20.98,
+    50.875
+   ],
+   "typ": "wyżynny",
+   "woj": "świętokrzyskie",
+   "u": "Gołoborza w Łysogórach, czyli rumowiska bloków bardzo starych piaskowców kwarcytowych z kambru, których powstanie wiąże się z zimnym klimatem plejstocenu."
+  },
+  {
+   "n": "Karkonoski Park Narodowy",
+   "a": [
+    "Karkonoski"
+   ],
+   "p": [
+    15.68,
+    50.765
+   ],
+   "typ": "górski",
+   "woj": "dolnośląskie",
+   "u": "Granitowe skałki, wyrównane grzbiety i kotły polodowcowe ze stawami, na przykład z Małym Stawem, w najwyższej części Sudetów."
+  },
+  {
+   "n": "Park Narodowy Gór Stołowych",
+   "a": [
+    "Gór Stołowych",
+    "Góry Stołowe"
+   ],
+   "p": [
+    16.34,
+    50.47
+   ],
+   "typ": "górski",
+   "woj": "dolnośląskie",
+   "u": "Góry płytowe z poziomo leżących piaskowców z kredy, w których wietrzenie wzdłuż spękań utworzyło labirynty Błędnych Skał i Szczelińca."
+  },
+  {
+   "n": "Babiogórski Park Narodowy",
+   "a": [
+    "Babiogórski"
+   ],
+   "p": [
+    19.55,
+    49.585
+   ],
+   "typ": "górski",
+   "woj": "małopolskie",
+   "u": "Masyw Babiej Góry, najwyższy w Beskidach, z wyraźnym układem pięter roślinnych aż po piętro halne."
+  },
+  {
+   "n": "Gorczański Park Narodowy",
+   "a": [
+    "Gorczański"
+   ],
+   "p": [
+    20.14,
+    49.565
+   ],
+   "typ": "górski",
+   "woj": "małopolskie",
+   "u": "Kopulaste grzbiety Gorców pod Turbaczem, zbudowane z fliszu karpackiego, z lasami i polanami po dawnym pasterstwie."
+  },
+  {
+   "n": "Tatrzański Park Narodowy",
+   "a": [
+    "Tatrzański"
+   ],
+   "p": [
+    19.97,
+    49.24
+   ],
+   "typ": "górski",
+   "woj": "małopolskie",
+   "u": "Jedyny w Polsce krajobraz wysokogórski: doliny U-kształtne i jeziora cyrkowe, na przykład Morskie Oko, a w wapieniach Tatr Zachodnich jaskinie krasowe."
+  },
+  {
+   "n": "Pieniński Park Narodowy",
+   "a": [
+    "Pieniński"
+   ],
+   "p": [
+    20.39,
+    49.42
+   ],
+   "typ": "górski",
+   "woj": "małopolskie",
+   "u": "Przełom Dunajca przez odporne wapienie Pienin z Trzema Koronami."
+  },
+  {
+   "n": "Magurski Park Narodowy",
+   "a": [
+    "Magurski"
+   ],
+   "p": [
+    21.52,
+    49.51
+   ],
+   "typ": "górski",
+   "woj": "podkarpackie",
+   "u": "Niskie, zalesione góry fliszowe Beskidu Niskiego w obszarze źródłowym Wisłoki, z małą liczbą ludności i ostoją dużych drapieżników.",
+   "wojTez": [
+    "małopolskie"
+   ]
+  },
+  {
+   "n": "Bieszczadzki Park Narodowy",
+   "a": [
+    "Bieszczadzki"
+   ],
+   "p": [
+    22.68,
+    49.09
+   ],
+   "typ": "górski",
+   "woj": "podkarpackie",
+   "u": "Połoniny, czyli górskie łąki leżące bezpośrednio nad lasem bukowym bez piętra świerka i kosodrzewiny, na długich równoległych grzbietach z fliszu."
+  }
+ ],
+ "surowce": [
+  {
+   "n": "Górnośląskie Zagłębie Węglowe",
+   "a": [
+    "GZW",
+    "Górny Śląsk",
+    "Zagłębie Górnośląskie"
+   ],
+   "rodzaj": "złoże",
+   "co": "węgiel kamienny",
+   "p": [
+    18.8,
+    50.2
+   ],
+   "woj": "śląskie",
+   "status": "wygaszane",
+   "u": "Węgiel powstał w karbonie z roślinności bagiennych lasów, a wydobycie jest stopniowo wygaszane do 2049 roku; kopalnia Bobrek w Bytomiu skończyła je z końcem 2025 roku."
+  },
+  {
+   "n": "Lubelskie Zagłębie Węglowe",
+   "a": [
+    "LZW",
+    "Bogdanka",
+    "Lubelskie"
+   ],
+   "rodzaj": "złoże",
+   "co": "węgiel kamienny",
+   "p": [
+    23.005,
+    51.329
+   ],
+   "woj": "lubelskie",
+   "status": "czynne",
+   "u": "Karboński węgiel leży tu głęboko pod młodszymi skałami, dlatego zagłębie zaczęto eksploatować późno, a działa w nim jedna kopalnia, Bogdanka."
+  },
+  {
+   "n": "Dolnośląskie Zagłębie Węglowe",
+   "a": [
+    "DZW",
+    "Wałbrzych",
+    "Nowa Ruda"
+   ],
+   "rodzaj": "złoże",
+   "co": "węgiel kamienny",
+   "p": [
+    16.29,
+    50.76
+   ],
+   "woj": "dolnośląskie",
+   "status": "zamknięte",
+   "u": "Zagłębie zamknięte: ostatni karboński węgiel wydobyto na początku 2000 roku, bo trudna budowa tektoniczna, wyrzuty gazu i wysokie koszty czyniły wydobycie nieopłacalnym."
+  },
+  {
+   "n": "Bełchatów",
+   "a": [
+    "Bełchatowskie Zagłębie Węglowe",
+    "Szczerców",
+    "Pole Szczerców"
+   ],
+   "rodzaj": "złoże",
+   "co": "węgiel brunatny",
+   "p": [
+    19.14,
+    51.24
+   ],
+   "woj": "łódzkie",
+   "status": "czynne",
+   "u": "Mioceńskie torfy gromadziły się w obniżającym się rowie tektonicznym, stąd bardzo grube pokłady; w grudniu 2026 roku skończyło się wydobycie w Polu Bełchatów, a trwa w Polu Szczerców."
+  },
+  {
+   "n": "Turoszów",
+   "a": [
+    "Turów",
+    "Turoszowskie Zagłębie Węglowe",
+    "Bogatynia"
+   ],
+   "rodzaj": "złoże",
+   "co": "węgiel brunatny",
+   "p": [
+    14.9,
+    50.91
+   ],
+   "woj": "dolnośląskie",
+   "status": "czynne",
+   "u": "Mioceński węgiel brunatny wypełnia obniżenie tektoniczne przy granicy z Czechami i Niemcami, a kopalnia ma koncesję do 2044 roku."
+  },
+  {
+   "n": "Konin",
+   "a": [
+    "Konińskie Zagłębie Węglowe",
+    "Tomisławice"
+   ],
+   "rodzaj": "złoże",
+   "co": "węgiel brunatny",
+   "p": [
+    18.45,
+    52.4
+   ],
+   "woj": "wielkopolskie",
+   "status": "wygaszane",
+   "u": "Mioceńskie pokłady są płytkie, ale cienkie i w dużej części wyczerpane, dlatego wydobycie dobiega końca: w 2026 roku działała już tylko odkrywka Tomisławice, z niewielką produkcją."
+  },
+  {
+   "n": "Legnicko-Głogowski Okręg Miedziowy",
+   "a": [
+    "LGOM",
+    "Lubin",
+    "Polkowice",
+    "Legnicko-Głogowski",
+    "Zagłębie Miedziowe"
+   ],
+   "rodzaj": "złoże",
+   "co": "rudy miedzi i srebro",
+   "p": [
+    16.12,
+    51.48
+   ],
+   "woj": "dolnośląskie",
+   "status": "czynne",
+   "u": "Rudy miedzi z domieszką srebra powstały w permie, gdy obszar zalewało morze cechsztyńskie, i leżą głęboko w piaskowcach, łupkach i dolomitach, dlatego wydobywa się je w kopalniach podziemnych."
+  },
+  {
+   "n": "Olkusz",
+   "a": [
+    "Olkusz-Pomorzany",
+    "Bukowno",
+    "Bolesław"
+   ],
+   "rodzaj": "złoże",
+   "co": "rudy cynku i ołowiu",
+   "p": [
+    19.5,
+    50.29
+   ],
+   "woj": "małopolskie",
+   "status": "zamknięte",
+   "u": "Kopalnia zamknięta: rudy cynku i ołowiu w dolomitach triasu wyczerpały się i wydobycie skończono 31 grudnia 2020 roku."
+  },
+  {
+   "n": "Kłodawa",
+   "a": [
+    "Kopalnia Soli Kłodawa"
+   ],
+   "rodzaj": "złoże",
+   "co": "sól kamienna",
+   "p": [
+    18.922,
+    52.238
+   ],
+   "woj": "wielkopolskie",
+   "status": "czynne",
+   "u": "Sól odłożyła się w wysychającym morzu cechsztyńskim w permie, a potem została wyciśnięta ku górze w wysad solny, dlatego można ją wydobywać w kopalni podziemnej."
+  },
+  {
+   "n": "Inowrocław",
+   "a": [
+    "Góra",
+    "Mogilno",
+    "Kujawy"
+   ],
+   "rodzaj": "złoże",
+   "co": "sól kamienna",
+   "p": [
+    18.26,
+    52.79
+   ],
+   "woj": "kujawsko-pomorskie",
+   "status": "czynne",
+   "u": "Cechsztyńskie wysady solne podchodzą na Kujawach blisko powierzchni, a w pobliskich kopalniach Góra i Mogilno sól wypłukuje się wodą przez otwory wiertnicze."
+  },
+  {
+   "n": "Wieliczka",
+   "a": [
+    "Kopalnia Soli Wieliczka"
+   ],
+   "rodzaj": "złoże",
+   "co": "sól kamienna",
+   "p": [
+    20.052,
+    49.983
+   ],
+   "woj": "małopolskie",
+   "status": "zamknięte",
+   "u": "Sól odłożyła się w miocenie w zapadlisku przed Karpatami; wydobycie zakończono w 1996 roku i dziś kopalnia jest zabytkiem z listy UNESCO oraz uzdrowiskiem."
+  },
+  {
+   "n": "Tarnobrzeg",
+   "a": [
+    "Tarnobrzeskie Zagłębie Siarkowe",
+    "Machów",
+    "Jeziórko"
+   ],
+   "rodzaj": "złoże",
+   "co": "siarka",
+   "p": [
+    21.68,
+    50.56
+   ],
+   "woj": "podkarpackie",
+   "status": "zamknięte",
+   "u": "Siarka powstała z mioceńskich gipsów przekształconych przez bakterie; wydobycie w rejonie Tarnobrzega zakończono w 2001 roku, a w dawnej odkrywce Machów jest zbiornik wodny."
+  },
+  {
+   "n": "Osiek",
+   "a": [
+    "Kopalnia Siarki Osiek"
+   ],
+   "rodzaj": "złoże",
+   "co": "siarka",
+   "p": [
+    21.45,
+    50.52
+   ],
+   "woj": "świętokrzyskie",
+   "status": "czynne",
+   "u": "Największa czynna kopalnia siarki rodzimej w Polsce: gorąca woda wtłaczana otworami topi pod ziemią siarkę powstałą z mioceńskich gipsów."
+  },
+  {
+   "n": "Przemyśl",
+   "a": [
+    "Zapadlisko Przedkarpackie",
+    "Kotlina Sandomierska"
+   ],
+   "rodzaj": "złoże",
+   "co": "gaz ziemny",
+   "p": [
+    22.75,
+    49.8
+   ],
+   "woj": "podkarpackie",
+   "status": "czynne",
+   "u": "Gaz zgromadził się w piaskowcach miocenu wypełniających zapadlisko przed Karpatami i przykrytych nieprzepuszczalnymi iłami."
+  },
+  {
+   "n": "Kościan",
+   "a": [
+    "Grodzisk Wielkopolski",
+    "Brońsko",
+    "Wielkopolska"
+   ],
+   "rodzaj": "złoże",
+   "co": "gaz ziemny",
+   "p": [
+    16.5,
+    52.12
+   ],
+   "woj": "wielkopolskie",
+   "status": "czynne",
+   "u": "Gaz wypełnia permskie skały Niżu Polskiego, a od góry zatrzymują go nieprzepuszczalne sole i anhydryty cechsztynu."
+  },
+  {
+   "n": "Dębno",
+   "a": [
+    "Barnówko-Mostno-Buszewo",
+    "BMB"
+   ],
+   "rodzaj": "złoże",
+   "co": "ropa naftowa",
+   "p": [
+    14.78,
+    52.78
+   ],
+   "woj": "zachodniopomorskie",
+   "status": "czynne",
+   "u": "Największe lądowe złoże ropy w Polsce, zgromadzone w porowatych dolomitach cechsztynu, czyli morza z końca permu."
+  },
+  {
+   "n": "Bóbrka",
+   "a": [
+    "Krosno",
+    "Jasło",
+    "Karpaty"
+   ],
+   "rodzaj": "złoże",
+   "co": "ropa naftowa",
+   "p": [
+    21.71,
+    49.62
+   ],
+   "woj": "podkarpackie",
+   "status": "czynne",
+   "u": "Ropa pochodzi z fliszu karpackiego; kopalnię założono w 1854 roku z udziałem Ignacego Łukasiewicza, a dziś wydobycie ma znaczenie głównie historyczne."
+  },
+  {
+   "n": "Złoże B3 na Bałtyku",
+   "a": [
+    "B3",
+    "Bałtyk"
+   ],
+   "rodzaj": "złoże",
+   "co": "ropa naftowa",
+   "p": [
+    18.18,
+    55.48
+   ],
+   "woj": "Morze Bałtyckie",
+   "status": "czynne",
+   "u": "Ropa leży w piaskowcach z kambru pod dnem Bałtyku i jest wydobywana z platform na północ od Rozewia."
+  },
+  {
+   "n": "Kielce",
+   "a": [
+    "Białe Zagłębie",
+    "Nowiny"
+   ],
+   "rodzaj": "złoże",
+   "co": "wapienie i margle",
+   "p": [
+    20.53,
+    50.82
+   ],
+   "woj": "świętokrzyskie",
+   "status": "czynne",
+   "u": "Wapienie powstały w ciepłych płytkich morzach dewonu i jury, a po wypiętrzeniu gór wychodzą na powierzchnię, dlatego rozwinął się tu przemysł cementowo-wapienniczy."
+  },
+  {
+   "n": "Opole",
+   "a": [
+    "Górażdże",
+    "Opolszczyzna"
+   ],
+   "rodzaj": "złoże",
+   "co": "wapienie i margle",
+   "p": [
+    17.98,
+    50.55
+   ],
+   "woj": "opolskie",
+   "status": "czynne",
+   "u": "Wapienie z triasu i margle z kredy leżą tuż pod powierzchnią, dlatego działają tu cementownie, na przykład Górażdże."
+  },
+  {
+   "n": "Chełm",
+   "a": [
+    "Rejowiec",
+    "Rejowiec Fabryczny"
+   ],
+   "rodzaj": "złoże",
+   "co": "wapienie i margle",
+   "p": [
+    23.48,
+    51.13
+   ],
+   "woj": "lubelskie",
+   "status": "czynne",
+   "u": "Kreda pisząca i margle osadziły się w morzu pod koniec okresu kredowego i leżą płytko, dlatego są surowcem dla miejscowej cementowni."
+  },
+  {
+   "n": "Strzegom",
+   "a": [
+    "Strzelin",
+    "Masyw Strzegom-Sobótka"
+   ],
+   "rodzaj": "złoże",
+   "co": "granit",
+   "p": [
+    16.35,
+    50.96
+   ],
+   "woj": "dolnośląskie",
+   "status": "czynne",
+   "u": "Granit powstał z magmy, która powoli zastygła głęboko pod ziemią pod koniec ery paleozoicznej, a odsłoniły go wypiętrzanie i erozja."
+  },
+  {
+   "n": "Lubań",
+   "a": [
+    "Jawor",
+    "Złotoryja",
+    "Pogórze Izerskie"
+   ],
+   "rodzaj": "złoże",
+   "co": "bazalt",
+   "p": [
+    15.29,
+    51.12
+   ],
+   "woj": "dolnośląskie",
+   "status": "czynne",
+   "u": "Bazalt to zastygła lawa z kenozoicznych wulkanów, które działały na Dolnym Śląsku, gdy powstawały uskoki w Sudetach."
+  },
+  {
+   "n": "Nowogrodziec",
+   "a": [
+    "Bolesławiec"
+   ],
+   "rodzaj": "złoże",
+   "co": "kaolin",
+   "p": [
+    15.42,
+    51.2
+   ],
+   "woj": "dolnośląskie",
+   "status": "czynne",
+   "u": "Kaolin powstaje z wietrzenia skaleni i występuje tu w piaskowcach z późnej kredy; ze złoża Maria III pochodzi prawie całe krajowe wydobycie dla przemysłu ceramicznego."
+  },
+  {
+   "n": "Podhale",
+   "a": [
+    "Bańska Niżna",
+    "Bańska"
+   ],
+   "rodzaj": "złoże",
+   "co": "wody geotermalne",
+   "p": [
+    20.02,
+    49.41
+   ],
+   "woj": "małopolskie",
+   "status": "czynne",
+   "u": "Woda opadowa wsiąka w skały Tatr, spływa głęboko pod Podhale i nagrzewa się do ponad 80°C, dlatego ogrzewa domy i zasila baseny termalne."
+  },
+  {
+   "n": "Uniejów",
+   "a": [],
+   "rodzaj": "złoże",
+   "co": "wody geotermalne",
+   "p": [
+    18.79,
+    51.97
+   ],
+   "woj": "łódzkie",
+   "status": "czynne",
+   "u": "Ciepłe wody wypełniają porowate piaskowce głęboko pod Niżem Polskim, dlatego zasilają tu ciepłownię i uzdrowisko termalne."
+  },
+  {
+   "n": "Elektrownia Bełchatów",
+   "a": [
+    "Rogowiec"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "węgiel brunatny",
+   "p": [
+    19.326,
+    51.268
+   ],
+   "woj": "łódzkie",
+   "status": "czynne",
+   "u": "Stoi przy odkrywce, bo węgla brunatnego nie opłaca się wozić daleko; jest największą elektrownią cieplną w Polsce, a jej bloki mają być wyłączane w latach 2030-2036."
+  },
+  {
+   "n": "Elektrownia Turów",
+   "a": [
+    "Turów (elektrownia)",
+    "Elektrownia Bogatynia"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "węgiel brunatny",
+   "p": [
+    14.912,
+    50.947
+   ],
+   "woj": "dolnośląskie",
+   "status": "czynne",
+   "u": "Stoi tuż przy odkrywce w Bogatyni, bo węgiel brunatny ma małą wartość opałową i jego daleki transport się nie opłaca."
+  },
+  {
+   "n": "Elektrownia Pątnów",
+   "a": [
+    "Pątnów",
+    "Pątnów-Konin"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "węgiel brunatny",
+   "p": [
+    18.236,
+    52.301
+   ],
+   "woj": "wielkopolskie",
+   "status": "wygaszane",
+   "u": "Powstała przy konińskich odkrywkach; w 2026 roku skończyła stałą produkcję prądu z węgla i jej ostatni blok jest tylko rezerwą mocy."
+  },
+  {
+   "n": "Elektrownia Kozienice",
+   "a": [
+    "Kozienice",
+    "Świerże Górne"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "węgiel kamienny",
+   "p": [
+    21.464,
+    51.665
+   ],
+   "woj": "mazowieckie",
+   "status": "czynne",
+   "u": "Największa w Polsce elektrownia na węgiel kamienny stoi nad Wisłą, bo potrzebuje dużo wody do chłodzenia, a węgiel przywozi się koleją."
+  },
+  {
+   "n": "Elektrownia Opole",
+   "a": [
+    "Dobrzeń Wielki",
+    "Brzezie"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "węgiel kamienny",
+   "p": [
+    17.884,
+    50.751
+   ],
+   "woj": "opolskie",
+   "status": "czynne",
+   "u": "Leży blisko śląskich kopalń, a wodę do chłodzenia bierze z dorzecza Odry."
+  },
+  {
+   "n": "Elektrownia Jaworzno",
+   "a": [
+    "Jaworzno",
+    "Jaworzno III"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "węgiel kamienny",
+   "p": [
+    19.207,
+    50.209
+   ],
+   "woj": "śląskie",
+   "status": "czynne",
+   "u": "Stoi na Górnym Śląsku, czyli jednocześnie przy kopalniach i przy dużych odbiorcach prądu."
+  },
+  {
+   "n": "Elektrownia Rybnik",
+   "a": [
+    "Rybnik"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "węgiel kamienny",
+   "p": [
+    18.526,
+    50.133
+   ],
+   "woj": "śląskie",
+   "status": "wygaszane",
+   "u": "Stoi w zagłębiu węglowym, a wodę do chłodzenia daje jej sztuczny zbiornik; bloki węglowe są wyłączane stopniowo do 2028 roku, a zastępuje je blok gazowy."
+  },
+  {
+   "n": "Elektrownia Włocławek",
+   "a": [
+    "Włocławek",
+    "Zapora we Włocławku"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "woda (przepływowa)",
+   "p": [
+    19.13,
+    52.655
+   ],
+   "woj": "kujawsko-pomorskie",
+   "status": "czynne",
+   "u": "Największa w Polsce elektrownia przepływowa wykorzystuje duży przepływ Wisły spiętrzonej zaporą, bo na nizinie spadek rzeki jest mały."
+  },
+  {
+   "n": "Elektrownia Solina",
+   "a": [
+    "Solina",
+    "Zapora w Solinie"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "woda (zbiornikowa z pompowaniem)",
+   "p": [
+    22.453,
+    49.396
+   ],
+   "woj": "podkarpackie",
+   "status": "czynne",
+   "u": "Najwyższa zapora w Polsce spiętrza San w górskiej dolinie, a część turbin może też pompować wodę z powrotem do zbiornika."
+  },
+  {
+   "n": "Elektrownia Żarnowiec",
+   "a": [
+    "Żarnowiec",
+    "Czymanowo"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "woda (szczytowo-pompowa)",
+   "p": [
+    18.082,
+    54.722
+   ],
+   "woj": "pomorskie",
+   "status": "czynne",
+   "u": "Wykorzystuje różnicę wysokości między Jeziorem Żarnowieckim a sztucznym zbiornikiem na wysoczyźnie: gdy prądu jest za dużo, pompuje wodę w górę, a w szczycie zużycia ją spuszcza."
+  },
+  {
+   "n": "Elektrownia Porąbka-Żar",
+   "a": [
+    "Porąbka-Żar",
+    "Międzybrodzie Bialskie",
+    "Góra Żar"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "woda (szczytowo-pompowa)",
+   "p": [
+    19.23,
+    49.787
+   ],
+   "woj": "śląskie",
+   "status": "czynne",
+   "u": "Górny zbiornik leży na szczycie góry Żar, a dolny w dolinie Soły, dlatego duża różnica wysokości pozwala magazynować energię blisko Górnego Śląska."
+  },
+  {
+   "n": "Elektrownia jądrowa Lubiatowo-Kopalino",
+   "a": [
+    "Lubiatowo-Kopalino",
+    "Lubiatowo",
+    "Choczewo"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "energia jądrowa (planowana)",
+   "p": [
+    17.85,
+    54.79
+   ],
+   "woj": "pomorskie",
+   "status": "planowane",
+   "u": "Jeszcze nie istnieje: wniosek o zezwolenie na budowę złożono w 2026 roku, a pierwszy blok ma ruszyć w 2036 roku nad morzem, które da wodę do chłodzenia."
+  },
+  {
+   "n": "Morska farma wiatrowa Baltic Power",
+   "a": [
+    "Baltic Power"
+   ],
+   "rodzaj": "elektrownia",
+   "co": "wiatr (farma morska)",
+   "p": [
+    17.68,
+    55.03
+   ],
+   "woj": "Morze Bałtyckie",
+   "status": "w rozruchu",
+   "u": "Pierwsza polska farma na Bałtyku, około 23 km od brzegu, gdzie wiatr jest silny i stały; pierwszy prąd oddała w lipcu 2026 roku, a jesienią trwał jeszcze rozruch."
+  }
+ ],
+ "zrodla": {
+  "prady": [
+   "https://zpe.gov.pl/a/przeczytaj/D1Cib220q",
+   "https://zpe.gov.pl/a/rozmieszczenie-pradow-morskich---grafika-interaktywna/D9RCZE46P",
+   "https://pl.wikipedia.org/wiki/Pr%C4%85dy_morskie",
+   "https://en.wikipedia.org/wiki/Humboldt_Current",
+   "https://www.noc.ac.uk/discover-the-ocean/learning-hub/ocean-science-in-action/somalia-upwelling-what-drives-worlds-strongest",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6527695/"
+  ],
+  "parki": [
+   "https://zpe.gov.pl/a/przeczytaj/DwYGvLwuw",
+   "https://zpe.gov.pl/a/parki-narodowe/DnJcpzotD",
+   "https://pl.wikipedia.org/wiki/Parki_narodowe_w_Polsce",
+   "https://www.gov.pl/web/priorytety/p40",
+   "https://www.pap.pl/aktualnosci/prezydent-zawetowal-ustawe-ws-utworzenia-parku-narodowego-doliny-dolnej-odry",
+   "https://geojournals.pgi.gov.pl/pg/article/download/30059/21697/47722",
+   "https://www.swietokrzyskipn.org.pl/turystyka/atrakcje_turystyczne/?lang=en",
+   "https://zpe.gov.pl/a/DgllB2sAG",
+   "https://galaxy.agh.edu.pl/bartus/efekty_docs/katalog_obj_1.pdf"
+  ],
+  "surowce": [
+   "https://biznes.interia.pl/gospodarka/news-to-koniec-ponad-100-letniej-kopalni-wydobyto-ostatnia-tone-w,nId,22503829",
+   "https://um.nowaruda.pl/asp/pliki/pdf/wystawa_gornicza.pdf",
+   "https://pl.wikipedia.org/wiki/Lubelski_W%C4%99giel_%E2%80%9EBogdanka%E2%80%9D",
+   "https://www.tvp.info/96977938/pole-belchatow-wydobyto-ostatnia-tone-wegla-brunatnego-pod-belchatowem-powstanie-najglebsze-jezioro-w-polsce",
+   "https://pl.wikipedia.org/wiki/Elektrownia_Be%C5%82chat%C3%B3w",
+   "https://forsal.pl/biznes/przemysl/artykuly/8153014,zloze-turow-koncesja-na-wydobycie-wegla-przedluzona-do-2044-r.html",
+   "https://www.money.pl/gospodarka/naprawde-duze-zwolnienia-w-gorniczych-spolkach-ze-pak-podali-plan-na-2026-r-7228493861166016a.html",
+   "https://www.gem.wiki/Patnow_power_station",
+   "https://www.pgi.gov.pl/images/muzeum/kopalnia_wiedzy/surowce/foldery/miedz_i_srebro.pdf",
+   "https://nik.gov.pl/kontrole/wyniki-kontroli-nik/pobierz,lka~i_21_008_202310271111161698397876~id0~01,typ,kj.pdf",
+   "https://pl.wikipedia.org/wiki/Kopalnia_Soli_K%C5%82odawa",
+   "https://pl.wikipedia.org/wiki/Kopalnia_soli_Wieliczka",
+   "https://geojournals.pgi.gov.pl/pg/article/download/30916/22440/49251",
+   "https://www.pgi.gov.pl/images/surowce/2024/pdf/siarka_rodzima_2024.pdf",
+   "https://gq.pgi.gov.pl/article/view/8555",
+   "https://www.biznesradar.pl/a/81101,pgnig-potwierdza-potencjal-najwiekszego-gazowego-zloza-w-polsce",
+   "https://www.pgi.gov.pl/images/surowce/2023/pdf/gaz_ziemny_2023.pdf",
+   "https://geojournals.pgi.gov.pl/pg/article/download/16708/13750/25846",
+   "https://bobrka.pl/en/bobrka-oil-field/",
+   "https://en.wikipedia.org/wiki/B3_oil_field",
+   "https://www.pgi.gov.pl/images/surowce/2025/pdf/wapienie_margle_cement_2025.pdf",
+   "https://geojournals.pgi.gov.pl/pg/article/download/30857/22382/49133",
+   "https://www.pgi.gov.pl/images/surowce/2024/pdf/surowce_kaolinowe_2024.pdf",
+   "https://globenergia.pl/geotermia-uniejow-wszechstronne-wykorzystanie-wod-termalnych/",
+   "https://min-pan.krakow.pl/wp-content/uploads/sites/4/2017/12/01-kepinska.pdf",
+   "https://zpe.gov.pl/a/zrodla-energii-w-polsce/DZ9m3Dvd0",
+   "https://pl.wikipedia.org/wiki/Elektrownia_Kozienice",
+   "https://www.bankier.pl/wiadomosc/PGE-GiEK-wydluza-czas-pracy-blokow-Elektrowni-Rybnik-9173898.html",
+   "https://en.wikipedia.org/wiki/Solina_Dam",
+   "https://pl.wikipedia.org/wiki/Elektrownia_Wodna_%C5%BBarnowiec",
+   "https://pl.wikipedia.org/wiki/Elektrownia_Por%C4%85bka-%C5%BBar",
+   "https://www.gov.pl/web/uw-pomorski/polska-elektrownia-jadrowa-wchodzi-w-kolejny-etap-realizacji",
+   "https://globenergia.pl/pierwszy-polski-atom-trzy-lata-pozniej-rzad-wpisal-nowy-termin/",
+   "https://www.gem.wiki/Baltic_Power_Offshore_wind_farm",
+   "https://offshorewind.biz/2026/10/07/all-turbines-installed-at-polands-first-offshore-wind-farm"
+  ]
+ }
+}

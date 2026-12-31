@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { NAZWY_WARSTW, PYTANIA, ZAKRESY, zestaw, type Mapa, type Obiekt, type Warstwa, type Zakres } from '../mapa/dane.ts'
+import { LEGENDY, NAZWY_WARSTW, PYTANIA, SUROWCE, ZAKRESY, zestaw, type Mapa, type Obiekt, type Warstwa, type Zakres } from '../mapa/dane.ts'
 import { Globus } from '../mapa/globus.ts'
 import { sprawdzNazwe } from '../nauka/nazwy.ts'
 import { doPowtorki, kiedyWroci, numerDnia, ulozKolejke } from '../nauka/powtorki.ts'
@@ -14,7 +14,7 @@ const TRYBY: [Tryb, string][] = [['nazwij', 'Nazwij'], ['wskaz', 'Wskaż'], ['og
 /** Słowa rodzaju z ogonkami, do podpowiedzi. */
 const RODZAJ_PL: Record<string, string> = {
   masyw: 'masyw', pasmo: 'pasmo', lancuch: 'łańcuch', rzeka: 'rzeka', jezioro: 'jezioro', wyspa: 'wyspa', wyspy: 'wyspa', archipelag: 'archipelag', wyzyna: 'wyżyna', plaskowyz: 'płaskowyż', nizina: 'nizina', morze: 'morze', zatoka: 'zatoka',
-  ciesnina: 'cieśnina', kanal: 'kanał', polwysep: 'półwysep', przyladek: 'przylądek', kotlina: 'kotlina', pustynia: 'pustynia', row: 'rów', pobrzeze: 'pobrzeże', pojezierze: 'pojezierze', wojewodztwo: 'województwo', panstwo: 'państwo', kraj: 'kraj', republika: 'republika', miasto: 'miasto', stolica: 'stolica',
+  ciesnina: 'cieśnina', kanal: 'kanał', polwysep: 'półwysep', przyladek: 'przylądek', kotlina: 'kotlina', pustynia: 'pustynia', row: 'rów', pobrzeze: 'pobrzeże', pojezierze: 'pojezierze', wojewodztwo: 'województwo', prad: 'prąd', elektrownia: 'elektrownia', panstwo: 'państwo', kraj: 'kraj', republika: 'republika', miasto: 'miasto', stolica: 'stolica',
 }
 const PO_ILU = 3 // po tylu pytaniach wraca błędna odpowiedź
 let ostatniTryb: Tryb = 'nazwij'
@@ -138,10 +138,12 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
     pisane.current = document.activeElement === pole.current
     if (wynik) return dalej()
     if (!cel || !mapa) return
-    const z = zestaw(mapa, ...tlo.current), r = sprawdzNazwe(wpis, cel, z)
+    const surowiec = cel.z === 'surowce' ? SUROWCE.find((s) => s.n === cel.co) : undefined
+    const r = surowiec ? sprawdzNazwe(wpis, surowiec, SUROWCE) : sprawdzNazwe(wpis, cel, zestaw(mapa, ...tlo.current))
     if (r.w === 'puste') { setUwaga('Najpierw wpisz nazwę albo wybierz „Nie wiem”.'); return }
     if (r.w === 'niepelne') { setUwaga('Dobry początek, ale to nie cała nazwa. Dopisz resztę.'); return }
     if (r.w === 'rodzaj') { setUwaga(`Nazwa się zgadza, ale to nie ${r.rodzaj === 'gory' ? 'są góry' : 'jest ' + RODZAJ_PL[r.rodzaj]}. Popraw i sprawdź jeszcze raz.`); return }
+    if (surowiec) return ocen(r.w !== 'zle', r.w === 'ok' ? 'Dobrze' : r.w === 'literowka' ? 'Dobrze, ale z literówką' : 'To: ' + surowiec.n, `${r.w === 'zle' ? `Twoja odpowiedź: ${wpis.trim()}. ` : ''}${cel.n}: ${surowiec.n}.`)
     const skad = cel.k && cel.z === 'stolice' ? ` (${cel.k})` : ''
     if (r.w === 'ok') ocen(true, 'Dobrze', `${cel.n}${skad}.`)
     else if (r.w === 'literowka') ocen(true, 'Dobrze, ale z literówką', `Poprawna pisownia: ${cel.n}.`)
@@ -196,15 +198,16 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
         {!blad && !mapa && <p className="cicho">Wczytuję mapę…</p>}
         {tryb === 'nazwij' && pytam && (
           <form onSubmit={sprawdz}>
-            {cel.z === 'stolice' ? <label className="pytanie" htmlFor="odp"><small>Stolica państwa</small>{cel.k}</label> : <label className="pytanie" htmlFor="odp">{PYTANIA[cel.z]}</label>}
-            <input ref={pole} id="odp" value={wpis} readOnly={!!wynik} onChange={(e) => setWpis(e.target.value)} placeholder="Wpisz nazwę" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint={wynik ? 'next' : 'done'} data-ok={wynik ? String(wynik.ok) : undefined} />
-            {!wynik && <div className="para"><button className="guzik" type="submit">Sprawdź</button><button className="guzik pusty" type="button" onClick={() => { pisane.current = false; ocen(false, 'To jest: ' + cel.n, 'Spójrz, z czym sąsiaduje.') }}>Nie wiem</button></div>}
+            {cel.z === 'stolice' ? <label className="pytanie" htmlFor="odp"><small>Stolica państwa</small>{cel.k}</label> : <label className="pytanie" htmlFor="odp">{cel.z === 'surowce' && <small>{cel.n}</small>}{PYTANIA[cel.z]}</label>}
+            <input ref={pole} id="odp" value={wpis} readOnly={!!wynik} onChange={(e) => setWpis(e.target.value)} placeholder={cel.z === 'surowce' ? 'Wpisz surowiec' : 'Wpisz nazwę'} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint={wynik ? 'next' : 'done'} data-ok={wynik ? String(wynik.ok) : undefined} />
+            {!wynik && <div className="para"><button className="guzik" type="submit">Sprawdź</button><button className="guzik pusty" type="button" onClick={() => { pisane.current = false; cel.z === 'surowce' ? ocen(false, 'To: ' + cel.co, `${cel.n}: ${cel.co}.`) : ocen(false, 'To jest: ' + cel.n, cel.u ? '' : 'Spójrz, z czym sąsiaduje.') }}>Nie wiem</button></div>}
           </form>
         )}
-        {tryb === 'wskaz' && pytam && <p className="pytanie"><small>Dotknij na mapie</small>{cel.n}</p>}
+        {tryb === 'wskaz' && pytam && <p className="pytanie"><small>Dotknij na mapie</small>{cel.n}{cel.z === 'surowce' && <span className="dopisek">{cel.co}</span>}</p>}
         {tryb === 'ogladaj' && mapa && (ogladane
-          ? <p className="pytanie"><small>{ogladane.k ? 'Stolica: ' + ogladane.k : NAZWY_WARSTW[ogladane.z]}</small>{ogladane.n}{ogladane.u && <span className="dopisek">{ogladane.u}</span>}</p>
+          ? <p className="pytanie"><small>{ogladane.k ? 'Stolica: ' + ogladane.k : ogladane.co ?? NAZWY_WARSTW[ogladane.z]}</small>{ogladane.n}{ogladane.u && <span className="dopisek">{ogladane.u}</span>}</p>
           : <p className="cicho">Dotknij dowolnego miejsca, a pokażę jego nazwę. Nic się tu nie ocenia.</p>)}
+        {!wynik && !koniec && mapa && LEGENDY[pytam ? cel!.z : warstwa] && <p className="cicho">{LEGENDY[pytam ? cel!.z : warstwa]}</p>}
         {uwaga && <p className="uwaga" role="status">{uwaga}</p>}
         {wynik && (
           <>

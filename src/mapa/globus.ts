@@ -6,16 +6,16 @@ import { kazdyPunkt, type Mapa, type Obiekt, type Warstwa } from './dane.ts'
 const RAD = Math.PI / 180, DEG = 180 / Math.PI
 const K = {
   woda: '#cfe0e6', lad: '#fffaf0', ladTlo: '#f3ebda', linia: '#1b1916', siatka: 'rgba(27,25,22,.09)', rzeka: '#4f879e', rzekaTlo: 'rgba(95,147,168,.5)',
-  cel: '#ff5a1f', ok: '#1d7a5f', zle: '#b3261e', papier: '#fffaf0',
+  cel: '#ff5a1f', ok: '#1d7a5f', zle: '#b3261e', kand: '#f6b48f', cieply: '#c8402f', zimny: '#2f6fb3', papier: '#fffaf0',
 }
 const WYPELNIENIE: Partial<Record<Warstwa, [string, string]>> = {
   gory: ['rgba(176,150,104,.62)', 'rgba(120,96,56,.75)'], wyzyny: ['rgba(214,176,108,.55)', 'rgba(140,104,44,.7)'], niziny: ['rgba(148,176,120,.5)', 'rgba(84,112,60,.7)'],
   kotliny: ['rgba(222,190,128,.6)', 'rgba(140,104,44,.7)'], krainy: ['rgba(200,184,140,.45)', 'rgba(100,84,48,.7)'],
   morza: ['rgba(110,160,182,.4)', 'rgba(60,108,130,.65)'], zatoki: ['rgba(90,144,168,.55)', 'rgba(50,96,118,.8)'], ciesniny: ['rgba(90,144,168,.7)', 'rgba(40,84,106,.9)'],
   wyspy: ['rgba(224,200,150,.75)', 'rgba(100,78,36,.85)'], polwyspy: ['rgba(224,200,150,.6)', 'rgba(100,78,36,.7)'], jeziora: ['#86b4c6', 'rgba(50,96,118,.8)'],
-  przyladki: ['rgba(70,108,128,.6)', 'rgba(40,74,92,.9)'], panstwa: ['rgba(0,0,0,0)', 'rgba(0,0,0,0)'], wojewodztwa: [K.lad, K.linia],
+  przyladki: ['rgba(70,108,128,.6)', 'rgba(40,74,92,.9)'], parki: ['#8fb87c', K.linia], surowce: ['#e0b25a', K.linia], elektrownie: ['#f0dc6a', K.linia], panstwa: ['rgba(0,0,0,0)', 'rgba(0,0,0,0)'], wojewodztwa: [K.lad, K.linia],
 }
-export type Stan = 'ok' | 'zle'
+export type Stan = 'ok' | 'zle' | 'kand'
 interface Cecha { o: Obiekt | null; g: Geometry; p: [number, number]; m: number; A: number; punkt: boolean; linia: boolean; lo?: Geometry | null }
 export interface Odstepy { l: number; t: number; r: number; b: number }
 
@@ -41,6 +41,8 @@ export class Globus {
   stan: Record<string, Stan> = {}
   cel: string | null = null
   podpis: { t: string; p: [number, number] } | null = null
+  /** Litery przy obiektach, jak na mapach w arkuszach: id → „A”. */
+  litery: Record<string, string> = {}
   onTap?: (o: Obiekt | null, trafione: Obiekt[]) => void
 
   private c: CanvasRenderingContext2D
@@ -161,7 +163,7 @@ export class Globus {
       if (obrys) { c.strokeStyle = obrys; c.lineWidth = gr; c.stroke() }
     }
     const [wyp, obr] = WYPELNIENIE[w] ?? ['rgba(0,0,0,0)', 'rgba(0,0,0,0)']
-    const kolor = (f: Cecha) => { const s = this.stan[f.o!.id]; return s === 'ok' ? K.ok : s === 'zle' ? K.zle : null }
+    const kolor = (f: Cecha) => { const s = this.stan[f.o!.id]; return s ? K[s] : null }
     if (morskie) for (const f of akt) if (!f.linia) wypelnij(f, wyp, obr, 0.8)
 
     c.beginPath(); kr.forEach(G); c.fillStyle = this.polska ? K.ladTlo : K.lad; c.fill()
@@ -175,10 +177,11 @@ export class Globus {
 
     for (const f of akt) {
       const k = kolor(f)
-      if (!k || f.punkt || f.o!.id === this.cel) continue
+      if (w === 'prady' || !k || f.punkt || f.o!.id === this.cel) continue
       if (f.linia) wypelnij(f, k, undefined, 3.4)
       else { c.globalAlpha = 0.74; wypelnij(f, k); c.globalAlpha = 1 }
     }
+    if (w === 'prady') for (const f of akt) if (f.o!.id !== this.cel) this.prad(f, kolor(f) ?? (f.o!.t === 'ciepły' ? K.cieply : K.zimny), 2.6, 0.8)
     const granice = w === 'panstwa' || w === 'stolice'
     c.beginPath(); kr.forEach(G); c.strokeStyle = granice ? 'rgba(27,25,22,.72)' : 'rgba(27,25,22,.34)'; c.lineWidth = granice ? 0.7 + dokl * 0.5 : 0.6; c.stroke()
     if (this.polska) { c.beginPath(); this.woj.forEach((f) => P(f.g)); const g = w === 'wojewodztwa' || w === 'stolicewoj'; c.strokeStyle = g ? K.linia : 'rgba(27,25,22,.22)'; c.lineWidth = g ? 1.3 : 0.7; c.stroke() }
@@ -188,6 +191,7 @@ export class Globus {
     if (cel) {
       const tlo = this.otoczenie(cel.o!)
       if (tlo) { c.globalAlpha = 0.3; wypelnij(tlo, K.cel); c.globalAlpha = 1; c.beginPath(); G(tlo); c.strokeStyle = K.linia; c.lineWidth = 1.6; c.stroke() }
+      else if (w === 'prady') { this.prad(cel, K.linia, 10, 1); this.prad(cel, cel.o!.t === 'ciepły' ? '#ff5a3c' : '#4a9be8', 5, 1) }
       else if (cel.linia) { wypelnij(cel, 'rgba(255,250,240,.9)', undefined, 9); wypelnij(cel, K.cel, undefined, 4.6) }
       else if (!cel.punkt) wypelnij(cel, K.cel, K.linia, 1.6)
     }
@@ -196,13 +200,24 @@ export class Globus {
       const maly = f.punkt || (!f.linia && Math.sqrt(f.A) * R < 7)
       if (!maly) continue
       const q = this.proj(f.p)!
-      c.beginPath(); c.arc(q[0], q[1], f.punkt ? 5 : 3.6, 0, 7); c.fillStyle = kolor(f) ?? K.papier; c.fill(); c.strokeStyle = K.linia; c.lineWidth = f.punkt ? 1.5 : 1; c.stroke()
+      c.beginPath(); c.arc(q[0], q[1], f.punkt ? 5 : 3.6, 0, 7); c.fillStyle = kolor(f) ?? (f.punkt && WYPELNIENIE[w]?.[1] === K.linia ? wyp : K.papier); c.fill(); c.strokeStyle = K.linia; c.lineWidth = f.punkt ? 1.5 : 1; c.stroke()
     }
     if (cel && this.kropki && this.przod(cel.p)) {
       const q = this.proj(cel.p)!
       if (cel.punkt) { c.beginPath(); c.arc(q[0], q[1], 8, 0, 7); c.fillStyle = K.cel; c.fill(); c.strokeStyle = K.linia; c.lineWidth = 2; c.stroke() }
       else if (!cel.linia && Math.sqrt(cel.A) * R < 16) { c.beginPath(); c.arc(q[0], q[1], 17, 0, 7); c.strokeStyle = K.cel; c.lineWidth = 3; c.stroke() }
       else if (cel.linia && cel.m * R < 14) { c.beginPath(); c.arc(q[0], q[1], 17, 0, 7); c.strokeStyle = K.cel; c.lineWidth = 3; c.stroke() }
+    }
+    const lit = akt.filter((f) => this.litery[f.o!.id] && this.przod(f.p)).map((f) => ({ l: this.litery[f.o!.id], q: [...this.proj(f.p)!] as [number, number] }))
+    // litery sąsiednich małych państw rozsuwają się, żeby żadna nie zasłaniała drugiej
+    for (let i = 0; i < 12; i++) for (const a of lit) for (const b of lit) {
+      if (a.l >= b.l) continue
+      const dx = b.q[0] - a.q[0], dy = b.q[1] - a.q[1], d = Math.hypot(dx, dy), brak = (30 - d) / 2
+      if (brak > 0) { const x = d ? dx / d : 0, y = d ? dy / d : 1; a.q[0] -= x * brak; a.q[1] -= y * brak; b.q[0] += x * brak; b.q[1] += y * brak }
+    }
+    for (const { l, q } of lit) {
+      c.beginPath(); c.arc(q[0], q[1], 13, 0, 7); c.fillStyle = K.linia; c.fill(); c.strokeStyle = K.papier; c.lineWidth = 1.5; c.stroke()
+      c.font = '700 15px "Instrument Sans", system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = K.papier; c.fillText(l, q[0], q[1] + 1); c.textAlign = 'left'
     }
     if (kula > 0) {
       const g = c.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.1, cx, cy, R)
@@ -218,6 +233,28 @@ export class Globus {
     }
   }
 
+  /** Prąd morski: linia ze strzałkami w kierunku płynięcia. */
+  private prad(f: Cecha, kolor: string, gr: number, alfa: number) {
+    const c = this.c, linie = f.g.type === 'LineString' ? [f.g.coordinates] : f.g.type === 'MultiLineString' ? f.g.coordinates : []
+    c.globalAlpha = alfa; c.strokeStyle = c.fillStyle = kolor; c.lineWidth = gr
+    c.beginPath(); this.path(f.g as GeoPermissibleObjects); c.stroke()
+    for (const l of linie) {
+      const q = l.map((p) => (this.przod(p as [number, number]) ? this.proj(p as [number, number]) : null)), dl = q.reduce((s, p, i) => s + (i && p && q[i - 1] ? Math.hypot(p[0] - q[i - 1]![0], p[1] - q[i - 1]![1]) : 0), 0)
+      // strzałka na końcu i, w długich prądach, co mniej więcej 110 pikseli po drodze
+      const co = dl > 160 ? dl / Math.round(dl / 110) : dl, r = 5 + gr * 1.1
+      let s = 0, nast = co
+      for (let i = 1; i < q.length; i++) {
+        const a = q[i - 1], b = q[i]
+        if (!a || !b) continue
+        s += Math.hypot(b[0] - a[0], b[1] - a[1])
+        if (s < nast - 0.5 || a[0] === b[0] && a[1] === b[1]) continue
+        nast += co
+        const k = Math.atan2(b[1] - a[1], b[0] - a[0])
+        c.beginPath(); c.moveTo(b[0] + Math.cos(k) * r, b[1] + Math.sin(k) * r); c.lineTo(b[0] + Math.cos(k + 2.45) * r, b[1] + Math.sin(k + 2.45) * r); c.lineTo(b[0] + Math.cos(k - 2.45) * r, b[1] + Math.sin(k - 2.45) * r); c.closePath(); c.fill()
+      }
+    }
+    c.globalAlpha = 1
+  }
   private przytnij() { this.rot[1] = Math.max(-88, Math.min(88, this.rot[1])) }
   przybliz(k: number, o: [number, number] = this.srodek()) {
     cancelAnimationFrame(this.anim)
@@ -294,6 +331,14 @@ export class Globus {
     const z = f.linia && f.m > 0.03 ? Math.max(1.4, Math.min(6, 0.6 / f.m)) : 0.42 / Math.sin(Math.min(r, 1.3))
     const cel = f.m > 0.5 && tlo ? tlo.p : o.p
     this.dolec([-cel[0], -cel[1]], Math.max(min, Math.min(maks, z)))
+  }
+  /** Ustawia widok tak, żeby było widać wszystkie podane obiekty naraz. */
+  obejmij(os: Obiekt[], nagle = false, maks = 9) {
+    let x = 0, y = 0, h = 0
+    for (const { p } of os) { x += Math.cos(p[1] * RAD) * Math.cos(p[0] * RAD); y += Math.cos(p[1] * RAD) * Math.sin(p[0] * RAD); h += Math.sin(p[1] * RAD) }
+    const s: [number, number] = [Math.atan2(y, x) * DEG, Math.atan2(h, Math.hypot(x, y)) * DEG]
+    const r = Math.max(...os.map((o) => odl(s, o.p))) + 0.13
+    this.dolec([-s[0], -s[1]], Math.max(1, Math.min(maks, 0.95 / Math.sin(Math.min(r, 1.4)))), nagle)
   }
   dolec(rot: [number, number], z: number, nagle = false) {
     cancelAnimationFrame(this.anim)

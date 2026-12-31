@@ -12,9 +12,9 @@ export function EkranPostepu() {
   const suma = (k: 'umie' | 'wTrakcie') => dzialy.reduce((s, d) => s + d[k], 0), ruszone = suma('umie') + suma('wTrakcie')
   const proc = (a: number, b: number) => (a / b) * 100 + '%'
   const pary = Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, ile]) => {
-    const [z, a, b] = k.split('|'), skaly = z === 'skaly'
-    const na = (x: string) => (skaly ? skalaPoId.get(x)?.n : mapa.poId.get(`${z}:${x}`)?.n)
-    return { k, a: na(a), b: na(b), ile, skaly }
+    const [z, a, b] = k.split('|'), skaly = z === 'skaly', miejsca = z === 'miejsca'
+    const na = (x: string) => (skaly ? skalaPoId.get(x)?.n : miejsca ? x : mapa.poId.get(`${z}:${x}`)?.n)
+    return { k, a: na(a), b: na(b), ile, naMapie: !skaly && !miejsca }
   }).filter((x) => x.a && x.b).slice(0, 6)
   const plan = Array.from({ length: 7 }, (_, i) => Object.entries(p).filter(([id, w]) => znane.has(id) && (i ? w.d === dzis + i : w.d <= dzis)).length)
   const naj = Math.max(1, ...plan), dzTyg = new Date().getDay(), odpDzis = dni[dzis] ?? 0
@@ -38,7 +38,7 @@ export function EkranPostepu() {
           <section>
             <h2>Najczęściej się mylą</h2>
             {pary.length ? <ul className="pary">{pary.map((x) => <li key={x.k}><span>{x.a} i {x.b}</span><span>{x.ile === 1 ? 'pomylone raz' : `pomylone ${x.ile} razy`}</span></li>)}</ul> : <p className="cicho">Na razie nic się nie myli.</p>}
-            {pary.some((x) => !x.skaly) && <a className="guzik od-lewej" href="#/powtorka/trudne">Przećwicz tylko te</a>}
+            {pary.some((x) => x.naMapie) && <a className="guzik od-lewej" href="#/powtorka/trudne">Przećwicz tylko te</a>}
           </section>
           <section>
             <h2>Powtórki w najbliższych dniach</h2>

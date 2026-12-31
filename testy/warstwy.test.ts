@@ -1,0 +1,51 @@
+import { geoContains } from 'd3-geo'
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { DZIALY, SUROWCE, ZAKRESY, zestaw, zlozMape } from '../src/mapa/dane.ts'
+import { sprawdzNazwe } from '../src/nauka/nazwy.ts'
+
+const surowa = JSON.parse(readFileSync('public/dane/mapa.json', 'utf8')), mapa = zlozMape(surowa)
+const w = (z: string) => mapa.obiekty.filter((o) => o.z === z)
+const ok = (r: { w: string }) => r.w === 'ok' || r.w === 'literowka'
+
+describe('nowe warstwy mapy', () => {
+  it('każda warstwa jest w menu i w jednym dziale postępu', () => {
+    for (const z of new Set(mapa.obiekty.map((o) => o.z))) {
+      expect(ZAKRESY.some((x) => x.warstwy.includes(z)), z).toBe(true)
+      expect(DZIALY.filter((d) => d.warstwy.includes(z)).length, z).toBe(1)
+    }
+  })
+  it('są 23 parki narodowe, prądy ciepłe i zimne, a prądy nie wchodzą na ląd', () => {
+    expect(w('parki').length).toBe(23)
+    expect(new Set(w('prady').map((o) => o.t))).toEqual(new Set(['ciepły', 'zimny']))
+    for (const o of w('prady')) {
+      const linie = o.g.type === 'LineString' ? [o.g.coordinates] : (o.g as any).coordinates
+      for (const l of linie) for (const p of l) expect(surowa.krajeLo.filter((k: any) => geoContains(k.g, p)).map((k: any) => k.n), `${o.n} ${p}`).toEqual([])
+    }
+  })
+  it('każdy punkt w Polsce leży w Polsce, a morskie na Bałtyku', () => {
+    for (const z of ['parki', 'surowce', 'elektrownie']) for (const o of w(z)) {
+      const lad = surowa.woj.some((x: any) => geoContains(x.g, o.p))
+      if (!lad) expect(['Złoże B3 na Bałtyku', 'Morska farma wiatrowa Baltic Power', 'Słowiński Park Narodowy', 'Woliński Park Narodowy']).toContain(o.n)
+    }
+  })
+  it('przyjmuje pełne i krótkie nazwy parków, prądów i elektrowni', () => {
+    const p = (z: string, n: string, wpis: string) => sprawdzNazwe(wpis, w(z).find((o) => o.n === n)!, w(z))
+    for (const x of ['Biebrzański', 'biebrzanski park narodowy', 'PN Biebrzański', 'park narodowy biebrzański']) expect(ok(p('parki', 'Biebrzański Park Narodowy', x)), x).toBe(true)
+    for (const x of ['Gór Stołowych', 'góry stołowe', 'PN Gór Stołowych', 'park narodowy gór stołowych']) expect(ok(p('parki', 'Park Narodowy Gór Stołowych', x)), x).toBe(true)
+    for (const x of ['Golfsztrom', 'zatokowy', 'prąd zatokowy']) expect(ok(p('prady', 'Prąd Zatokowy', x)), x).toBe(true)
+    for (const x of ['Humboldta', 'prąd peruwiański', 'peruwianski']) expect(ok(p('prady', 'Prąd Peruwiański', x)), x).toBe(true)
+    for (const x of ['Kuro Siwo', 'kuroshio', 'prąd kuro siwo']) expect(ok(p('prady', 'Kuro Siwo', x)), x).toBe(true)
+    for (const x of ['Bełchatów', 'elektrownia bełchatów']) expect(ok(p('elektrownie', 'Elektrownia Bełchatów', x)), x).toBe(true)
+    expect(p('parki', 'Biebrzański Park Narodowy', 'Narwiański')).toEqual({ w: 'zle', pomylone: 'Narwiański Park Narodowy' })
+    expect(p('prady', 'Prąd Północnorównikowy', 'południoworównikowy').w).toBe('zle')
+  })
+  it('każdy surowiec z mapy ma odpowiedź, a węgiel trzeba doprecyzować', () => {
+    for (const o of w('surowce')) expect(SUROWCE.some((s) => s.n === o.co), o.co).toBe(true)
+    const s = (n: string, wpis: string) => sprawdzNazwe(wpis, SUROWCE.find((x) => x.n === n)!, SUROWCE)
+    expect(s('węgiel kamienny', 'węgiel').w).toBe('niepelne')
+    expect(s('węgiel kamienny', 'węgiel brunatny').w).toBe('zle')
+    for (const [n, wpis] of [['rudy miedzi i srebro', 'miedź'], ['sól kamienna', 'sól'], ['ropa naftowa', 'ropa'], ['gaz ziemny', 'gaz'], ['wapienie i margle', 'wapień'], ['rudy cynku i ołowiu', 'cynk i ołów'], ['węgiel kamienny', 'wegiel kamienny']]) expect(ok(s(n, wpis)), wpis).toBe(true)
+  })
+  it('każdy zestaw w menu ma obiekty', () => { for (const x of ZAKRESY) for (const z of x.warstwy) expect(zestaw(mapa, x.k, z).length, x.k + z).toBeGreaterThan(3) })
+})

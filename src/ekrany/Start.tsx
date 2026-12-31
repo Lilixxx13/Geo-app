@@ -6,7 +6,8 @@ import { NAZWA } from '../nazwa.ts'
 import { doPowtorki, dzienMatury, numerDnia, odmiana, type Wpis } from '../nauka/powtorki.ts'
 import { usePostep } from '../nauka/zapis.ts'
 import { SKALY } from '../skaly/dane.ts'
-import { BladMapy, policzDzialy, useMapa, type Dzial } from './wspolne.tsx'
+import { MIEJSCA_IDS, PANSTWA, idMiejsca } from '../miejsca/lista.ts'
+import { BladMapy, POZA_MAPA, policzDzialy, useMapa, type Dzial } from './wspolne.tsx'
 
 /** Pierwszy zestaw, w którym jest jeszcze coś nowego: najpierw Europa, potem Polska i świat. */
 function coNowego(mapa: Mapa, p: Record<string, Wpis>) {
@@ -30,7 +31,9 @@ export function Start() {
   const dzis = numerDnia(), dni = dzienMatury - dzis
   const dzialy = useMemo(() => (mapa ? policzDzialy(mapa, p) : []), [mapa, p])
   const naMapie = mapa ? mapa.obiekty.filter((o) => doPowtorki(p[o.id], dzis)).length : 0
-  const skaly = SKALY.filter((s) => doPowtorki(p['skaly:' + s.id], dzis)).length, razem = naMapie + skaly
+  const skaly = SKALY.filter((s) => doPowtorki(p['skaly:' + s.id], dzis)).length
+  const doMiejsc = MIEJSCA_IDS.filter((id) => doPowtorki(p[id], dzis)).length, razem = naMapie + doMiejsc + skaly
+  const miejscaHref = PANSTWA.some((n) => doPowtorki(p[idMiejsca(n)], dzis)) ? '#/miejsca/panstwa' : '#/miejsca/wojewodztwa'
   const nowe = mapa && coNowego(mapa, p), pierwszyRaz = !Object.keys(p).length
 
   useEffect(() => {
@@ -48,7 +51,7 @@ export function Start() {
     <div className="strona">
       <header className="gora">
         <a className="logo" href="#/">{NAZWA}</a>
-        <nav aria-label="Działy"><a href="#/mapa/E/panstwa">Mapa</a><a href="#/skaly">Skały</a><a href="#/postep">Postęp</a></nav>
+        <nav aria-label="Działy"><a href="#/mapa/E/panstwa">Mapa</a><a href="#/miejsca/panstwa">Co tam jest</a><a href="#/skaly">Skały</a><a href="#/postep">Postęp</a></nav>
         {konto.stan === 'wylogowany' ? <button className="guzik pusty maly" type="button" onClick={() => void zaloguj()}>Zaloguj przez Google</button>
           : <a className="guzik pusty maly" href="#/konto">{konto.stan === 'zalogowany' || konto.stan === 'bezsieci' ? 'Twoje konto' : 'Konto'}</a>}
       </header>
@@ -63,8 +66,9 @@ export function Start() {
                   {dni > 1 ? `Do matury zostało ${odmiana(dni, 'dzień', 'dni', 'dni')}.` : dni === 1 ? 'Matura jest jutro.' : dni === 0 ? 'Matura jest dziś. Powodzenia!' : ''}
                 </p>
                 <div className="wybor">
-                  {naMapie > 0 && <a className="guzik" href="#/powtorka">{skaly ? `Powtórz mapę (${naMapie})` : 'Zacznij powtórkę'}</a>}
-                  {skaly > 0 && <a className={'guzik' + (naMapie ? ' pusty' : '')} href="#/skaly">{`Powtórz skały (${skaly})`}</a>}
+                  {naMapie > 0 && <a className="guzik" href="#/powtorka">{skaly || doMiejsc ? `Powtórz mapę (${naMapie})` : 'Zacznij powtórkę'}</a>}
+                  {doMiejsc > 0 && <a className={'guzik' + (naMapie ? ' pusty' : '')} href={miejscaHref}>{`Powtórz miejsca (${doMiejsc})`}</a>}
+                  {skaly > 0 && <a className={'guzik' + (naMapie || doMiejsc ? ' pusty' : '')} href="#/skaly">{`Powtórz skały (${skaly})`}</a>}
                   {!razem && nowe && <a className="guzik" href={nowe.href}>{pierwszyRaz ? 'Zaczynam' : nowe.n}</a>}
                 </div>
               </>
@@ -73,8 +77,8 @@ export function Start() {
           </div>
           {dzialy.length > 0 && (
             <>
-              <section className="lista"><h2>Na mapie</h2>{dzialy.slice(0, -1).map((d) => <Rzad key={d.n} d={d} />)}</section>
-              <section className="lista"><h2>Poza mapą</h2><Rzad d={dzialy[dzialy.length - 1]} /></section>
+              <section className="lista"><h2>Na mapie</h2>{dzialy.slice(0, -POZA_MAPA).map((d) => <Rzad key={d.n} d={d} />)}</section>
+              <section className="lista"><h2>Poza mapą</h2>{dzialy.slice(-POZA_MAPA).map((d) => <Rzad key={d.n} d={d} />)}</section>
             </>
           )}
         </div>

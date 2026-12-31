@@ -1,0 +1,28 @@
+.obraz.mapka { background: var(--tlo); min-height: 420px }
+.mapka canvas { position: sticky; top: 0; display: block; width: 100%; height: 100dvh; max-height: 100%; min-height: 420px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none }
+.miejsca .tresc { border-left: 1px solid var(--linia) } .miejsca .tresc h2 { font-size: 24px }
+.miejsca .wybor a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 22px; border: 1.5px solid var(--czern); background: var(--papier); font-weight: 600; font-size: 15px; text-decoration: none }
+.miejsca .wybor a[aria-current] { background: var(--czern); color: var(--papier) }
+.miejsca .wybor .osobno { margin-left: auto; border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 4px; padding-right: 0 }
+.opis-miejsca { font-size: 19px; line-height: 1.5; max-width: 62ch }
+.odpowiedzi { display: flex; flex-direction: column; gap: 8px } .odpowiedzi.same { flex-direction: row }
+.odpowiedzi button { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px 8px 10px; border-radius: 16px; border: 1.5px solid var(--czern); background: var(--papier); text-align: left; font-weight: 600; font-size: 17px } .odpowiedzi button:hover { background: var(--pole) }
+.odpowiedzi b { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--czern); color: var(--papier); font-size: 16px }
+.odpowiedzi.same button { flex: 1; justify-content: center; padding: 8px }
+.pf { display: flex; flex-direction: column } .pf > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linia) }
+.pf [role='group'] { display: flex; border: 1.5px solid var(--czern); border-radius: 22px; overflow: hidden } .pf button { min-height: 44px; padding: 0 14px; border: 0; background: var(--papier); font-weight: 600; font-size: 15px } .pf button + button { border-left: 1.5px solid var(--czern) } .pf button[aria-pressed='true'] { background: var(--czern); color: var(--papier) } .pf button:disabled { cursor: default }
+.pf > div[data-ok='true'] button[aria-pressed='true'] { background: var(--ok) } .pf > div[data-ok='false'] button[aria-pressed='true'] { background: var(--zle) }
+.pf .wyjasnienie { grid-column: 1 / -1; font-size: 15px; color: var(--szary) } .wyjasnienie b { color: var(--czern) }
+.cechy-miejsca dd { display: flex; flex-direction: column; gap: 8px } .cechy-miejsca dd span { font-weight: 400; color: var(--szary) }
+.zrodla-karty { font-size: 15px } .zrodla-karty summary { min-height: 44px; display: list-item; padding: 10px 0; cursor: pointer } .zrodla-karty ul { padding-left: 20px } .zrodla-karty li { padding: 6px 0 }
+.lista-miejsc { list-style: none; padding: 0; columns: 2 220px; column-gap: 32px } .lista-miejsc li { break-inside: avoid; border-top: 1px solid var(--linia) } .lista-miejsc a { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 46px; text-decoration: none; font-weight: 500 } .lista-miejsc a:hover { background: var(--pole) } .lista-miejsc .cicho { font-size: 14px; font-weight: 400; white-space: nowrap }
+.wroc { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px }
+@media (max-width: 960px) {
+  .miejsca { align-content: flex-start }
+  .obraz.mapka { flex-basis: 100%; min-height: 0 } .mapka canvas { position: relative; height: 42dvh; min-height: 240px }
+  .miejsca .tresc { border-left: 0; border-top: 1px solid var(--linia) }
+}
+@media (max-width: 760px) {
+  .opis-miejsca { font-size: 17px }
+  .pf > div { grid-template-columns: minmax(0, 1fr) } .pf [role='group'] { justify-self: start }
+}

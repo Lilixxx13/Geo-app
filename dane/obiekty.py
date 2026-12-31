@@ -74,6 +74,7 @@ Wyżyna Gujańska||S|ne[-58,3]:Wyżyna Gujańska
 Wyżyna Patagońska|Patagonia|S|ne:Patagonia
 Wyżyna Kolorado|Płaskowyż Kolorado|S|ne:Wyżyna Kolorado
 Wyżyna Meksykańska||S|ne:Wyżyna Meksykańska
+Wielkie Równiny|Prerie|S|ne:Wielkie Równiny
 Wyżyna Abisyńska|Etiopska|S|ne:Wyżyna Abisyńska
 Wyżyna Wschodnioafrykańska||S|lad:29.5 2, 33 4.5, 36 3, 38 0, 38 -4, 36.5 -8.5, 33.5 -10, 31 -8.5, 29.5 -4
 Wyżyna Tybetańska|Tybet|S|ne:Wyżyna Tybetańska
@@ -111,6 +112,7 @@ Mezopotamia|Nizina Mezopotamska|S|lad:38.2 37.1, 41.5 37.2, 44 35.4, 46 33.4, 48
 Nizina Zatokowa||S|ne&-101,24,-83.5,38:Nizina Atlantycka
 Nizina Hudsońska||S|lad:-95 59.2, -92 57.5, -85 55.8, -81.5 53, -79 51.2, -82.5 50.6, -86 52.3, -91 55, -95 57.3
 Nizina Atlantycka||S|ne&-83.5,24,-70,42:Nizina Atlantycka
+Niziny Wewnętrzne||S|lad:-98 49, -97.5 40, -97 36.5, -91 37.2, -84.5 38.8, -80.5 42.5, -84 46, -90 47.5
 Nizina Amazonki||S|ne:Nizina Amazonki
 Nizina Orinoko|Llanos|S|ne:Llanos
 Nizina La Platy|Nizina Laplacka|S|ne:Gran Chaco+Pampa
@@ -469,6 +471,11 @@ Kotlina Czadu|Czad|S|lad:13 17, 16 19, 20 17, 21 13, 18 10, 15 10.5, 13 13
 Wielka Kotlina||S|ne:Wielka Kotlina
 Gobi||S|ne:Gobi
 Sahara||S|ne:Sahara
+Sahel||S|ne:SAHEL
+Namib||S|ne:Namib
+Kalahari||S|ne:Kalahari
+Atakama||S|ne:Atakama
+Thar|Wielka Pustynia Indyjska|S|ne:Thar
 Kyzył-kum||S|ne:Kyzył-kum
 Kara-kum||S|ne:Kara-kum
 """
@@ -476,6 +483,7 @@ PRZYLADKI = """
 Rów Mariański|Mariański|S|pasmo 45:142 11.3, 144 11.8, 146.5 13.8, 147.8 16.5, 147.5 19.5, 145.8 22, 143.8 24
 Rów Sandwichu Południowego|Sandwich Południowy|S|pasmo 45:-29.5 -55.2, -26.5 -55.2, -24.8 -57, -25.2 -59.3, -27.5 -60.7
 Rów Kermadec|Kermadec|S|pasmo 40:-175.8 -26.5, -177 -30, -178.2 -34, -179.3 -36.6
+Grzbiet Śródatlantycki|Śródatlantycki|S|pasmo 70:-25 62.5, -31 57, -31 53, -28 46, -29.5 40, -36 35, -43.5 28, -46 23, -45 15, -40 11, -33 7.5, -25 1, -14 -1, -13 -10, -14 -20, -13.5 -30, -16 -40, -10 -48, -1 -54
 Przylądek Horn|Horn|S|punkt:-67.27,-55.98
 Przylądek Dobrej Nadziei||S|punkt:18.47,-34.36
 Przylądek Północny|Nordkapp|S|punkt:25.78,71.17
@@ -506,6 +514,11 @@ Kotlina Oświęcimska||P|lad:18.5 50.0, 19.2 50.08, 19.8 50.02, 19.2 49.87, 18.7
 Beskidy||P|pasmo 16:18.9 49.6, 19.6 49.6, 20.4 49.5, 21.2 49.5, 21.9 49.42
 Bieszczady||P|lad:22.0 49.35, 22.5 49.38, 22.95 49.0, 22.2 49.05
 Tatry||P|lad:19.75 49.31, 20.15 49.31, 20.15 49.1, 19.75 49.1
+Karkonosze||P|pasmo 5:15.35 50.84, 15.6 50.79, 15.87 50.74
+Kujawy||P|lad:17.95 53.0, 18.6 53.0, 19.2 52.6, 18.9 52.35, 18.2 52.45
+Żuławy Wiślane|Żuławy|P|lad:18.75 54.35, 19.45 54.35, 19.5 54.1, 19.0 53.85, 18.7 54.05
+Pojezierze Suwalskie||P|lad:22.4 54.45, 23.4 54.45, 23.45 53.95, 22.5 54.0
+Równina Tucholska|Bory Tucholskie|P|lad:17.4 53.85, 18.4 53.85, 18.4 53.4, 17.5 53.45
 Sudety||P|pasmo 18:15.05 51.0, 15.8 50.8, 16.4 50.65, 16.95 50.25
 """
 ZESTAWY = {'gory':GORY,'wyzyny':WYZYNY,'niziny':NIZINY,'morza':MORZA,'wyspy':WYSPY,'polwyspy':POLWYSPY,'ciesniny':CIESNINY,'zatoki':ZATOKI,'rzeki':RZEKI,'jeziora':JEZIORA,'kotliny':KOTLINY,'przyladki':PRZYLADKI,'krainy':KRAINY}
