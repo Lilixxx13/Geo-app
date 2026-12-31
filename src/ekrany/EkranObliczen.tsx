@@ -286,11 +286,11 @@ function RysCzas({ rys, wynik }: Wspolne & { rys: R<'czas'> }) {
   for (let d = Math.ceil((sr - zakres / 2) / 15) * 15; d <= sr + zakres / 2; d += 15) wPasie.push(d)
   const trwa = [Math.floor(min / 60) && `${Math.floor(min / 60)} h`, min % 60 && `${min % 60} min`].filter(Boolean).join(' ')
   const opisz = (x: number, m: typeof a, prawy: boolean, w: Wyglad, t: string | null) => <g><path d={`M${x} 114V402`} stroke={w === 'akcent' ? AKCENT : TUSZ} strokeWidth="5" /><Etykieta x={prawy ? x - 46 : x + 46} y={136} t={m.n} od={prawy ? 'lewo' : 'prawo'} w={w} m={21} />{t && <Etykieta x={prawy ? x - 46 : x + 46} y={176} t={t} od={prawy ? 'lewo' : 'prawo'} w="jasna" />}</g>
-  const strona = (x: number) => Math.min(580, Math.max(20, x))
+  const napis = (x: number) => Math.min(562, Math.max(38, x))
   return (
     <Plotno opis={`Pas południków. ${a.n}: ${dlug(a.dl)}, godzina ${godz(a.t)}. ${b.n}: ${ukryte ? 'położenie nieznane' : dlug(b.dl)}, ${wynik || rys.szukane === 'dlugosc' ? `godzina ${godz(b.t)}` : 'godzina nieznana'}.`}>
       <rect x="12" y="216" width="576" height="186" rx="14" fill={WODA} />
-      {wPasie.map((d) => { const x = lon(d); return x > 14 && x < 586 ? <g key={d}><line x1={x} x2={x} y1="216" y2="402" stroke={TUSZ} strokeWidth={d ? 1.5 : 3} opacity={d ? 0.35 : 0.8} strokeDasharray={d ? undefined : '9 6'} />{d % co === 0 && Math.abs(x - xa) > 76 && (ukryte || Math.abs(x - xb) > 76) && <text x={strona(x)} y="432" fontSize="19" textAnchor={x < 40 ? 'start' : x > 560 ? 'end' : 'middle'} fill={SZARY}>{dlug(d)}</text>}</g> : null })}
+      {wPasie.map((d) => { const x = lon(d); return x > 14 && x < 586 ? <g key={d}><line x1={x} x2={x} y1="216" y2="402" stroke={TUSZ} strokeWidth={d ? 1.5 : 3} opacity={d ? 0.35 : 0.8} strokeDasharray={d ? undefined : '9 6'} />{d % co === 0 && Math.abs(napis(x) - xa) > 76 && (ukryte || Math.abs(napis(x) - xb) > 76) && <text x={napis(x)} y="432" fontSize="19" textAnchor="middle" fill={SZARY}>{dlug(d)}</text>}</g> : null })}
       <rect x="12" y="216" width="576" height="186" rx="14" fill="none" stroke={TUSZ} strokeWidth="2" />
       {opisz(xa, a, !ukryte && r < 0, 'ciemna', godz(a.t))}<Zegar x={xa} t={a.t} w="ciemna" /><Etykieta x={xa} y={426} t={dlug(a.dl)} m={21} />
       {ukryte ? <><Zegar x={528} t={b.t} w="ciemna" /><Etykieta x={574} y={136} t="B, gdzie to?" od="prawo" w="jasna" m={21} /><Etykieta x={574} y={176} t={godz(b.t)} od="prawo" w="jasna" /></>
