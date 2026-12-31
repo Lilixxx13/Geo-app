@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { LEGENDY, NAZWY_WARSTW, PYTANIA, SUROWCE, ZAKRESY, zestaw, type Mapa, type Obiekt, type Warstwa, type Zakres } from '../mapa/dane.ts'
+import { KRAINY_PARKOW, LEGENDY, NAZWY_WARSTW, PYTANIA, SKALNE, SUROWCE, ZAKRESY, surowiecZloza, zestaw, type Mapa, type Obiekt, type Warstwa, type Zakres } from '../mapa/dane.ts'
 import { Globus } from '../mapa/globus.ts'
-import { sprawdzNazwe } from '../nauka/nazwy.ts'
+import { sprawdzNazwe, uprosc } from '../nauka/nazwy.ts'
+import { ochrona, wstrzymaj } from './ochrona.ts'
 import { doPowtorki, kiedyWroci, numerDnia, ulozKolejke } from '../nauka/powtorki.ts'
 import { postep, zapiszOdpowiedz } from '../nauka/zapis.ts'
 import { BladMapy, Powrot, useMapa } from './wspolne.tsx'
@@ -76,6 +77,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
     const gl = g.current
     if (!gl || !mapa) return
     setWynik(null); setWpis(''); setUwaga(''); gl.podpis = null
+    dolKarty.current = 0 // karta po odpowiedzi była wyższa, a przy nowym pytaniu mapa odzyskuje miejsce
     const o = id ? mapa.poId.get(id) : undefined
     if (!o) { gl.cel = null; gl.rysuj(); setCel(null); setKoniec(true); return }
     if (powtorka) { const [z, w] = tloPowtorki(o); if (z !== tlo.current[0] || w !== tlo.current[1]) { pokazTlo(z, w); oddal.current = true } }
@@ -138,8 +140,10 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
     pisane.current = document.activeElement === pole.current
     if (wynik) return dalej()
     if (!cel || !mapa) return
-    const surowiec = cel.z === 'surowce' ? SUROWCE.find((s) => s.n === cel.co) : undefined
+    const surowiec = cel.z === 'surowce' ? surowiecZloza(cel) : undefined
     const r = surowiec ? sprawdzNazwe(wpis, surowiec, SUROWCE) : sprawdzNazwe(wpis, cel, zestaw(mapa, ...tlo.current))
+    if (r.w === 'zle' && cel.z === 'parki' && KRAINY_PARKOW[uprosc(wpis)]?.includes(cel.a[0])) { setUwaga('Miejsce się zgadza, ale park nazywa się trochę inaczej. Wpisz nazwę parku.'); return }
+    if (r.w === 'zle' && surowiec && SKALNE.includes(surowiec.n) && /^(surow\w* skaln\w*|skal\w*|kamien\w*|kruszyw\w*)$/.test(uprosc(wpis))) { setUwaga('Dokładniej: jaka to skała?'); return }
     if (r.w === 'puste') { setUwaga('Najpierw wpisz nazwę albo wybierz „Nie wiem”.'); return }
     if (r.w === 'niepelne') { setUwaga('Dobry początek, ale to nie cała nazwa. Dopisz resztę.'); return }
     if (r.w === 'rodzaj') { setUwaga(`Nazwa się zgadza, ale to nie ${r.rodzaj === 'gory' ? 'są góry' : 'jest ' + RODZAJ_PL[r.rodzaj]}. Popraw i sprawdź jeszcze raz.`); return }
@@ -160,11 +164,12 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
       zadaj(o.id, tryb, false)
       return
     }
+    wstrzymaj()
     if (trafione.some((x) => x.id === cel.id)) return ocen(true, 'Dobrze', cel.n + '.')
     if (!o) { setUwaga('Tu nie ma nic z tego zestawu. Spróbuj w innym miejscu.'); return }
     oddal.current = true
     const dobry = cel
-    ocen(false, 'To było: ' + o.n, 'Właściwe miejsce świeci na pomarańczowo.', o.n)
+    ocen(false, `To było: ${o.n}${o.z === 'surowce' ? ` (${o.co})` : ''}`, `${cel.n} ${cel.z === 'prady' ? 'to pogrubiona linia ze strzałkami' : 'świeci na pomarańczowo'}.`, o.n)
     gl.stan = { ...gl.stan, [o.id]: 'zle' }
     const z = tlo.current[0]
     gl.lecDo(dobry, z === 'P' ? 10 : 1.2, z === 'P' ? 14 : 6)
@@ -175,7 +180,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
   const z = ZAKRESY.find((x) => x.k === zakres)!, pierwsze = Object.values(runda.pierwsze), pytam = !!cel && !koniec
   const zblizenie = (k: number) => { const gl = g.current; if (gl) gl.dolec([...gl.rot], Math.max(0.9, Math.min(gl.maxZ, gl.z * k))) }
   return (
-    <div className="mapa">
+    <div className="mapa" {...ochrona}>
       <canvas ref={cv} role="img" aria-label="Mapa do klikania. Przeciągnij, żeby obrócić, rozsuń palce, żeby przybliżyć." />
       <header className="pasek" ref={pasek}>
         <Powrot />

@@ -126,3 +126,28 @@ describe('nazwanie typowego błędu', () => {
   it('temperatura w złą stronę', () => { for (const z of seria('temperatura', 'wgore', 300)) { const r = z.rys as any; expect(co(z, String(Math.round((r.dol.t + r.roznica) * 10) / 10))).toMatch(/Zły kierunek/) } })
   it('azymut z powrotem i w złą stronę', () => { const z = znajdz('azymut', 'pomiar', (x) => x.odp === 65); expect(co(z, '295')).toMatch(/złą stronę/); expect(co(z, '245')).toMatch(/z B do A/); expect(co(z, '25')).toMatch(/od wschodu/) })
 })
+
+describe('odpowiedzi zapisane po ludzku', () => {
+  const z = (c: Partial<Zadanie>): Zadanie => ({ dzial: 'skala', rodzaj: '', tytul: '', tresc: '', pole: '', typ: 'liczba', jedn: 'km', wstaw: [], odp: 1.5, tol: 0.01, odpTekst: '', kroki: [], czesty: '', pulapki: [], rys: {} as any, ...c })
+  it('jednostki i znaki słowami', () => {
+    expect(ocen(z({}), '1,5 kilometra').w).toBe('ok')
+    expect(ocen(z({}), '1500 metrów').w).toBe('ok')
+    expect(ocen(z({ jedn: '%', odp: 25, dzial: 'spadek' }), '25 procent').w).toBe('ok')
+    expect(ocen(z({ jedn: '‰', odp: 0.8, dzial: 'spadek' }), '0,8 promila').w).toBe('ok')
+    expect(ocen(z({ jedn: '°C', odp: -0.2, dzial: 'temperatura' }), 'minus 0,2').w).toBe('ok')
+    expect(ocen(z({ jedn: '°C', odp: -0.2, dzial: 'temperatura' }), '-0,2 stopnia Celsjusza').w).toBe('ok')
+    expect(ocen(z({ typ: 'czas', jedn: '', odp: 336, tol: 0, dzial: 'czas' }), 'godzina 5:36').w).toBe('ok')
+    const fi = z({ typ: 'kat', jedn: '°', odp: 3134, tol: 0, dzial: 'slonce', polkule: 'NS' })
+    for (const t of ['52°14′ płn.', '52°14′N', '52 14 N', '52 stopnie 14 minut północnej']) expect(ocen(fi, t).w, t).toBe('ok')
+    expect(ocen({ ...fi, odp: -3134 }, '52°14′ płd').w).toBe('ok')
+    expect(ocen(fi, '52°14′ płd').w).toBe('zle')
+  })
+  it('mówi, co jest nie tak, zamiast odesłać do rachunku', () => {
+    const h = z({ typ: 'kat', jedn: '°', odp: 37 * 60 + 46, tol: 0, dzial: 'slonce' })
+    expect(ocen(h, '37,8').w).toBe('ok')
+    expect(ocen(h, '37,7')).toMatchObject({ w: 'zle', t: expect.stringContaining('37,8°') })
+    expect(ocen(h, '-37°46′').w).toBe('uwaga')
+    expect(zapisz(z({ jedn: '‰' }), 0.0008)).toBe('0,0008‰')
+    for (let i = 0; i < 300; i++) { const q = noweZadanie('czas', zZiarna(i), 'godzina'), o = ocen(q, zapisz(q, (q.odp + 720) % 1440)); expect(o.w).toBe('zle'); expect((o as any).t.length).toBeGreaterThan(10) }
+  })
+})

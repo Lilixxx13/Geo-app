@@ -1,7 +1,7 @@
 import { geoContains } from 'd3-geo'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { DZIALY, SUROWCE, ZAKRESY, zestaw, zlozMape } from '../src/mapa/dane.ts'
+import { DZIALY, KRAINY_PARKOW, SUROWCE, ZAKRESY, surowiecZloza, zestaw, zlozMape } from '../src/mapa/dane.ts'
 import { sprawdzNazwe } from '../src/nauka/nazwy.ts'
 
 const surowa = JSON.parse(readFileSync('public/dane/mapa.json', 'utf8')), mapa = zlozMape(surowa)
@@ -39,6 +39,27 @@ describe('nowe warstwy mapy', () => {
     for (const x of ['Bełchatów', 'elektrownia bełchatów']) expect(ok(p('elektrownie', 'Elektrownia Bełchatów', x)), x).toBe(true)
     expect(p('parki', 'Biebrzański Park Narodowy', 'Narwiański')).toEqual({ w: 'zle', pomylone: 'Narwiański Park Narodowy' })
     expect(p('prady', 'Prąd Północnorównikowy', 'południoworównikowy').w).toBe('zle')
+  })
+  it('elektrownia: liczy się miejsce, a nie rodzaj ani przypadek', () => {
+    const p = (n: string, wpis: string) => ok(sprawdzNazwe(wpis, w('elektrownie').find((o) => o.n === n)!, w('elektrownie')))
+    for (const [n, x] of [['Elektrownia Włocławek', 'elektrownia wodna Włocławek'], ['Elektrownia Solina', 'elektrownia wodna Solina'], ['Elektrownia Solina', 'zapora w Solinie'], ['Elektrownia Żarnowiec', 'elektrownia szczytowo-pompowa Żarnowiec'], ['Elektrownia Bełchatów', 'elektrownia w Bełchatowie'], ['Elektrownia Turów', 'Turoszów'], ['Elektrownia Jaworzno', 'Jaworzno 3'], ['Elektrownia jądrowa Lubiatowo-Kopalino', 'elektrownia jądrowa Lubiatowo'], ['Elektrownia jądrowa Lubiatowo-Kopalino', 'elektrownia atomowa Lubiatowo'], ['Morska farma wiatrowa Baltic Power', 'farma Baltic Power'], ['Morska farma wiatrowa Baltic Power', 'morska farma wiatrowa Baltic Power'], ['Elektrownia Opole', 'elektrownia Opole']]) expect(p(n, x), x).toBe(true)
+    expect(p('Elektrownia Opole', 'elektrownia Rybnik')).toBe(false)
+    expect(sprawdzNazwe('elektrownia', w('elektrownie')[0], w('elektrownie')).w).not.toBe('ok')
+  })
+  it('prąd bez strony świata to niepełna nazwa, a nie błąd', () => {
+    for (const [n, x] of [['Prąd Wschodniogrenlandzki', 'Prąd Grenlandzki'], ['Prąd Północnorównikowy', 'równikowy'], ['Prąd Wschodnioaustralijski', 'australijski']]) expect(sprawdzNazwe(x, w('prady').find((o) => o.n === n)!, w('prady')).w, x).toBe('niepelne')
+  })
+  it('kraina zamiast parku daje podpowiedź, a podobne słowo nie uchodzi za literówkę', () => {
+    const nazwy = new Set(w('parki').map((o) => o.a[0]))
+    for (const l of Object.values(KRAINY_PARKOW)) for (const n of l) expect(nazwy.has(n), n).toBe(true)
+    const p = (n: string, x: string) => sprawdzNazwe(x, w('parki').find((o) => o.a[0] === n)!, w('parki')).w
+    for (const [k, [n]] of Object.entries(KRAINY_PARKOW)) expect(p(n, k), k).toBe('zle')
+    expect(p('Woliński', 'Wołyński')).toBe('zle'); expect(p('Poleski', 'polski')).toBe('zle'); expect(p('Woliński', 'wolinski')).toBe('ok'); expect(p('Tatrzański', 'TPN')).toBe('ok')
+  })
+  it('surowce: przyjmuje potoczne nazwy, a kredę tylko w Chełmie', () => {
+    const p = (n: string, x: string) => ok(sprawdzNazwe(x, surowiecZloza(w('surowce').find((o) => o.n === n)!)!, SUROWCE))
+    for (const [n, x] of [['Olkusz', 'rudy cynkowo-ołowiowe'], ['Opole', 'wapień i margiel'], ['Kielce', 'skały wapienne'], ['Podhale', 'źródła geotermalne'], ['Dębno', 'ropa naftowa i gaz ziemny'], ['Dębno', 'ropa'], ['Chełm', 'kreda'], ['Nowogrodziec', 'kaolinit'], ['Przemyśl', 'metan']]) expect(p(n, x), x).toBe(true)
+    expect(p('Kielce', 'kreda')).toBe(false); expect(p('Kielce', 'surowce skalne')).toBe(false); expect(p('Przemyśl', 'ropa naftowa')).toBe(false)
   })
   it('każdy surowiec z mapy ma odpowiedź, a węgiel trzeba doprecyzować', () => {
     for (const o of w('surowce')) expect(SUROWCE.some((s) => s.n === o.co), o.co).toBe(true)

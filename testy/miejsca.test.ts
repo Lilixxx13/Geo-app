@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { zlozMape } from '../src/mapa/dane.ts'
-import { DZIEDZINY, MIEJSCA, kandydaci, nazwyRodzaju, obiektMiejsca, poNazwie } from '../src/miejsca/dane.ts'
+import { DZIEDZINY, MIEJSCA, kandydaci, rozpietosc, nazwyRodzaju, obiektMiejsca } from '../src/miejsca/dane.ts'
 import { MIEJSCA_IDS, PANSTWA, WOJEWODZTWA } from '../src/miejsca/lista.ts'
 
 const mapa = zlozMape(JSON.parse(readFileSync('public/dane/mapa.json', 'utf8')))
@@ -36,7 +36,13 @@ describe('karty „Co tam jest”', () => {
       expect(new Set(k.map((o) => o.id)).size).toBe(5)
       expect(k.some((o) => o.n === n)).toBe(true)
       expect(k.every((o) => o.z === r)).toBe(true)
+      // wszystkie litery muszą być widoczne naraz na globie
+      expect(rozpietosc(k), k.map((o) => o.n).join()).toBeLessThan(1.1)
     }
   })
-  it('nie_myl zawsze trafia do wyboru', () => { for (const m of MIEJSCA) if (poNazwie.has(m.nie_myl.z)) expect(kandydaci(mapa, PANSTWA.includes(m.id) ? 'panstwa' : 'wojewodztwa', m.id).map((o) => o.n)).toContain(m.nie_myl.z) })
+  it('nie_myl trafia do wyboru, chyba że leży po drugiej stronie globu', () => {
+    const poza: string[] = []
+    for (const m of MIEJSCA) if (!kandydaci(mapa, PANSTWA.includes(m.id) ? 'panstwa' : 'wojewodztwa', m.id).some((o) => o.n === m.nie_myl.z)) poza.push(m.id)
+    expect(poza).toEqual(['Australia'])
+  })
 })

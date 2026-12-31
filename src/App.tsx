@@ -31,7 +31,7 @@ export function App() {
   if (ekran === 'powtorka') return <EkranMapy key="powtorka" powtorka={b === 'trudne' ? 'trudne' : 'dzis'} zakres="E" warstwa="panstwa" />
   if (ekran === 'skaly') return <Suspense fallback={<Wczytuje />}><EkranSkal /></Suspense>
   if (ekran === 'miejsca') return <Suspense fallback={<Wczytuje />}><EkranMiejsc rodzaj={b === 'wojewodztwa' ? 'wojewodztwa' : 'panstwa'} karta={c === undefined ? undefined : odkoduj(c)} /></Suspense>
-  if (ekran === 'obliczenia') return <Suspense fallback={<Wczytuje />}><EkranObliczen key={b} dzial={b} /></Suspense>
+  if (ekran === 'obliczenia') return <Suspense fallback={<Wczytuje />}><EkranObliczen dzial={b} /></Suspense>
   if (ekran === 'postep') return <EkranPostepu />
   if (ekran === 'konto') return <Konto />
   if (ekran === 'zrodla') return <Zrodla />

@@ -14,7 +14,7 @@ const losuj = (id: IdDzialu, krok: number, poprzednie?: Zadanie) => {
 }
 
 /** Wiersz nie łamie się w środku działania, między liczbą a jednostką ani po jednoliterowym słowie. */
-const skl = (t: string) => t.replace(/(^| )([aiouwzAIOUWZ]) /g, '$1$2\u00a0').replace(/ ([AB])(?=[ .,)]|$)/g, '\u00a0$1').replace(/ ([=+−×:]) /g, '\u00a0$1\u00a0').replace(/(\d) (?=(czerwca|grudnia|marca|września|km|cm|m|h|min)(?![a-zł]))/g, '$1\u00a0').replace(/m n\.p\.m/g, 'm\u00a0n.p.m')
+const skl = (t: string) => t.replace(/(^| )([aiouwzAIOUWZ]) /g, '$1$2\u00a0').replace(/ ([AB])(?=[ .,)]|$)/g, '\u00a0$1').replace(/ ([=+−×:]) /g, '\u00a0$1\u00a0').replace(/(\d) (?=(czerwca|grudnia|marca|września|km|cm|m|h|min)(?![a-zł]))/g, '$1\u00a0').replace(/m n\.p\.m/g, 'm\u00a0n.p.m').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
 
 /** „dzial” to dział otwarty na początku, na przykład z adresu. */
 export function EkranObliczen({ dzial }: { dzial?: string }) {
@@ -23,7 +23,12 @@ export function EkranObliczen({ dzial }: { dzial?: string }) {
   const [z, setZ] = useState(() => losuj(id, 0)), [tekst, setTekst] = useState(''), [wynik, setWynik] = useState<Wynik | null>(null), [uwaga, setUwaga] = useState('')
   const pole = useRef<HTMLInputElement>(null), tytul = useRef<HTMLHeadingElement>(null), nastepne = useRef<HTMLButtonElement>(null), swieze = useRef(false)
 
-  const zadaj = (nowy: IdDzialu, krok: number) => { setId(nowy); setZ(losuj(nowy, krok, z)); setTekst(''); setWynik(null); setUwaga(''); scrollTo(0, 0) }
+  const zadaj = (nowy: IdDzialu, krok: number) => {
+    // adres idzie za działem, żeby po odświeżeniu wrócić w to samo miejsce
+    if (nowy !== id) history.replaceState(null, '', location.pathname + location.search + '#/obliczenia/' + nowy)
+    setId(nowy); setZ(losuj(nowy, krok, z)); setTekst(''); setWynik(null); setUwaga(''); scrollTo(0, 0)
+  }
+  useEffect(() => { const d = DZIALY_OBLICZEN.find((x) => x.id === dzial)?.id; if (d && d !== id) zadaj(d, stany[d]?.krok ?? 0) /* tylko gdy zmienia się adres */ }, [dzial])
   const sprawdz = (nieWiem: boolean) => {
     const o = nieWiem ? null : ocen(z, tekst)
     if (o?.w === 'uwaga') { setUwaga(o.t); return }
@@ -237,7 +242,7 @@ function RysSlonce({ rys, wynik }: Wspolne & { rys: R<'slonce'> }) {
   const X = 300, Y = 416, PR = 260, str = rys.strona === 'S' ? 1 : -1, h = rys.h / 60, odZenitu = 90 - h
   // na rysunku kąt liczy się od zenitu, w prawo ku południu
   const slonce = str * odZenitu, rownik = rys.fi / 60, [sx, sy] = pkt(X, Y, PR, slonce), [ex, ey] = pkt(X, Y, PR, rownik), miedzy = (r: number, a: number, b: number) => luk(X, Y, r, Math.min(a, b), Math.max(a, b))
-  const znaneH = wynik || rys.szukane === 'fi', znaneFi = wynik || rys.szukane === 'h', leg = str > 0 ? 34 : 392, [fx, fy] = pkt(X, Y, PR - 62, rownik / 2), [dx, dy] = pkt(X, Y, PR + 26, (slonce + rownik) / 2), [hx, hy] = pkt(X, Y, 122, str * (90 - h / 2))
+  const znaneH = wynik || rys.szukane === 'fi', znaneFi = wynik || rys.szukane === 'h', leg = str > 0 ? 34 : 392, [fx, fy] = pkt(X, Y, PR - 62, rownik * (Math.abs(slonce - rownik / 2) < 9 ? 0.8 : 0.5)), [dx, dy] = pkt(X, Y, PR + 26, (slonce + rownik) / 2), [hx, hy] = pkt(X, Y, 122, str * (90 - h / 2))
   const afi = Math.abs(rys.fi), surowe = 5400 - afi + rys.lato * DEKLINACJA, zn = rys.lato ? ` ${rys.lato > 0 ? '+' : '−'} 23°26′` : ''
   const rachunek = rys.szukane === 'fi' ? `φ = 90° − ${kat(rys.h)}${zn} = ${kat(afi)}` : surowe > 5400 ? `90° − ${kat(afi)}${zn} = ${kat(surowe)}, a 180° − ${kat(surowe)} = ${kat(rys.h)}` : `h = 90° − ${kat(afi)}${zn} = ${kat(rys.h)}`
   const wiersze: [string, string, string][] = [['φ', znaneFi ? szer(rys.fi) : '?', TUSZ], ...(rys.lato ? [['δ', '23°26′', AKCENT] as [string, string, string]] : []), ['h', znaneH ? kat(rys.h) : '?', OK]]
@@ -281,7 +286,8 @@ function Zegar({ x, t, w }: { x: number; t: number | null; w: Wyglad }) {
 function RysCzas({ rys, wynik }: Wspolne & { rys: R<'czas'> }) {
   const { a, b } = rys, r = b.dl - a.dl, ar = Math.abs(r), ukryte = rys.szukane === 'dlugosc' && !wynik, min = 4 * ar
   // przy nieznanej długości B okno jest wyśrodkowane na A, żeby rysunek nie zdradzał strony
-  const zakres = ukryte ? 90 : Math.max(48, ar * 1.6), sr = Math.max(-180 + zakres / 2, Math.min(180 - zakres / 2, ukryte ? a.dl : (a.dl + b.dl) / 2)), lon = (d: number) => 300 + ((d - sr) * 552) / zakres
+  const zakres = ukryte ? 90 : Math.min(Math.max(48, ar * 1.6), ar * 5), // miasta blisko siebie: pas węższy, żeby podpisy się nie zasłaniały
+     sr = Math.max(-180 + zakres / 2, Math.min(180 - zakres / 2, ukryte ? a.dl : (a.dl + b.dl) / 2)), lon = (d: number) => 300 + ((d - sr) * 552) / zakres
   const xa = lon(a.dl), xb = ukryte ? 0 : lon(b.dl), co = zakres <= 80 ? 15 : 30, wPasie: number[] = []
   for (let d = Math.ceil((sr - zakres / 2) / 15) * 15; d <= sr + zakres / 2; d += 15) wPasie.push(d)
   const trwa = [Math.floor(min / 60) && `${Math.floor(min / 60)} h`, min % 60 && `${min % 60} min`].filter(Boolean).join(' ')
@@ -337,7 +343,8 @@ function RysTemperatura({ rys, wynik }: Wspolne & { rys: R<'temperatura'> }) {
   const t = (k: 'gora' | 'dol') => (wynik || rys.szukane !== k ? temp(rys[k].t) : '?'), w = (k: 'gora' | 'dol'): Wyglad => (wynik && rys.szukane === k ? 'akcent' : 'ciemna'), wdol = rys.szukane === 'dol', sr = (yg + yd) / 2
   return (
     <Plotno opis={`Schronisko na ${gora.h} m n.p.m.: ${t('gora')}. Dolina na ${dol.h} m n.p.m.: ${t('dol')}.`}>
-      <path d={`M-5 ${yd}H236L${xs} ${ys}L${xs + 60} ${ys + (yd - ys) * 0.3}L${xs + 92} ${ys + (yd - ys) * 0.26}L605 ${ys + (yd - ys) * 0.72}V525H-5Z`} fill={ZIEMIA} stroke={TUSZ} strokeWidth="3" strokeLinejoin="round" />
+      <path d={`M-5 ${yd}H236L${xs} ${ys}L${xs + 60} ${ys + (yd - ys) * 0.3}L${xs + 92} ${ys + (yd - ys) * 0.26}L605 ${ys + (yd - ys) * 0.72}V525H-5Z`} fill={ZIEMIA} />
+      <path d={`M74 ${yd}H236L${xs} ${ys}L${xs + 60} ${ys + (yd - ys) * 0.3}L${xs + 92} ${ys + (yd - ys) * 0.26}L605 ${ys + (yd - ys) * 0.72}`} fill="none" stroke={TUSZ} strokeWidth="3" strokeLinejoin="round" />
       {Array.from({ length: Math.floor(szczyt / 500) + 1 }, (_, i) => <g key={i}><line x1="62" x2="74" y1={y(i * 500)} y2={y(i * 500)} stroke={TUSZ} strokeWidth="2.5" /><text x="56" y={y(i * 500) + 6} fontSize="18" textAnchor="end" fill={SZARY}>{i * 500}</text></g>)}
       <path d={`M74 470V${ys}`} stroke={TUSZ} strokeWidth="2.5" /><text x="14" y={ys - 14} fontSize="18" fill={SZARY}>m n.p.m.</text>
       {wynik && <g>

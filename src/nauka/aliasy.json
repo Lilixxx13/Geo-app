@@ -186,5 +186,22 @@
  "przyladki": {
   "Przylądek Igielny": ["Agulhas", "Przylądek Agulhas"],
   "Przylądek Hafun": ["Ras Hafun"]
+ },
+ "elektrownie": {
+  "Elektrownia Bełchatów": ["Bełchatowie"],
+  "Elektrownia Turów": ["Turoszów", "Turowie", "Turoszowie", "Bogatynia"],
+  "Elektrownia Pątnów": ["Pątnowie", "Konin"],
+  "Elektrownia Kozienice": ["Kozienicach", "Świerże"],
+  "Elektrownia Opole": ["Opolu"],
+  "Elektrownia Jaworzno": ["Jaworznie", "Jaworzno 3"],
+  "Elektrownia Rybnik": ["Rybniku"],
+  "Elektrownia Włocławek": ["Włocławku"],
+  "Elektrownia Solina": ["Solinie"],
+  "Elektrownia Żarnowiec": ["Żarnowcu"],
+  "Elektrownia Porąbka-Żar": ["Porąbka", "Żar"],
+  "Elektrownia jądrowa Lubiatowo-Kopalino": ["Lubiatowie", "Kopalino"]
+ },
+ "parki": {
+  "Tatrzański Park Narodowy": ["TPN", "Tatrzański Park"]
  }
 }

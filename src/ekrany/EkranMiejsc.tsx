@@ -6,6 +6,7 @@ import { idMiejsca, type RodzajMiejsca } from '../miejsca/lista.ts'
 import { UMIE, doPowtorki, kiedyWroci, numerDnia, ulozKolejke } from '../nauka/powtorki.ts'
 import { postep, usePostep, zapiszOdpowiedz } from '../nauka/zapis.ts'
 import '../miejsca/miejsca.css'
+import { ochrona, wstrzymaj, zaWczesnie } from './ochrona.ts'
 import { BladMapy, Powrot, useMapa } from './wspolne.tsx'
 
 const RODZAJE: [RodzajMiejsca, string, string][] = [['panstwa', 'Państwa', 'Które to państwo?'], ['wojewodztwa', 'Województwa', 'Które to województwo?']]
@@ -19,13 +20,13 @@ export function EkranMiejsc({ rodzaj, karta }: { rodzaj: RodzajMiejsca; karta?: 
   const { mapa, blad, ponow } = useMapa(), cv = useRef<HTMLCanvasElement>(null), gl = useRef<Globus | null>(null)
   const [gotowy, setGotowy] = useState(false), tap = useRef<(o: Obiekt) => void>(() => {})
   const otwarta = karta && nazwyRodzaju(rodzaj).includes(karta) ? poNazwie.get(karta) : undefined
-  const widok = karta === undefined ? 'pytania' : 'karty'
+  const powtorka = karta === 'powtorka', widok = karta === undefined || powtorka ? 'pytania' : 'karty'
 
   useEffect(() => {
     if (!mapa || !cv.current) return
     const g = new Globus(cv.current, mapa)
     gl.current = g; g.kropki = false
-    g.onTap = (o) => { if (o) tap.current(o) }
+    g.onTap = (o) => { if (o && !zaWczesnie()) tap.current(o) }
     if (location.search.includes('test')) (window as any).__globus = g
     setGotowy(true)
     return () => { g.zniszcz(); gl.current = null; setGotowy(false) }
@@ -36,11 +37,12 @@ export function EkranMiejsc({ rodzaj, karta }: { rodzaj: RodzajMiejsca; karta?: 
     if (!g || !mapa || !gotowy) return
     g.ustawZestaw(rodzaj, zestaw(mapa, rodzaj === 'panstwa' ? 'S' : 'P', rodzaj), rodzaj === 'wojewodztwa')
     const z = ZAKRESY.find((x) => x.k === (rodzaj === 'panstwa' ? 'S' : 'P'))!
+    g.tylko = new Set(nazwyRodzaju(rodzaj).filter((n) => poNazwie.has(n)).map((n) => `${rodzaj}:${n}`))
     g.cel = null; g.litery = {}; g.stan = {}; g.podpis = null; g.dolec(z.rot, rodzaj === 'panstwa' ? z.z : 16, true)
   }, [mapa, gotowy, rodzaj])
 
   return (
-    <main className="skaly miejsca">
+    <main className="skaly miejsca" {...ochrona}>
       <aside className="obraz mapka"><Powrot /><canvas ref={cv} role="img" aria-label="Mapa z zaznaczonymi miejscami. Możesz ją obracać i przybliżać." /></aside>
       <div className="tresc">
         <div className="wybor" role="group" aria-label="Zakres">
@@ -50,7 +52,7 @@ export function EkranMiejsc({ rodzaj, karta }: { rodzaj: RodzajMiejsca; karta?: 
         {blad ? <BladMapy ponow={ponow} /> : !mapa || !gotowy ? <p className="cicho">Wczytuję mapę…</p>
           : otwarta ? <Karta key={otwarta.id} m={otwarta} mapa={mapa} rodzaj={rodzaj} g={gl.current!} tap={tap} />
           : widok === 'karty' ? <Lista rodzaj={rodzaj} g={gl.current!} mapa={mapa} tap={tap} />
-          : <Quiz key={rodzaj} rodzaj={rodzaj} mapa={mapa} g={gl.current!} tap={tap} />}
+          : <Quiz key={rodzaj + powtorka} powtorka={powtorka} rodzaj={rodzaj} mapa={mapa} g={gl.current!} tap={tap} />}
       </div>
     </main>
   )
@@ -58,7 +60,9 @@ export function EkranMiejsc({ rodzaj, karta }: { rodzaj: RodzajMiejsca; karta?: 
 
 type Tap = { current: (o: Obiekt) => void }
 
-function Quiz({ rodzaj, mapa, g, tap }: { rodzaj: RodzajMiejsca; mapa: Mapa; g: Globus; tap: Tap }) {
+const doPowtorzenia = (r: RodzajMiejsca) => { const p = postep().p, dzis = numerDnia(); return nazwyRodzaju(r).filter((n) => poNazwie.has(n) && doPowtorki(p[idMiejsca(n)], dzis)) }
+
+function Quiz({ rodzaj, powtorka, mapa, g, tap }: { rodzaj: RodzajMiejsca; powtorka: boolean; mapa: Mapa; g: Globus; tap: Tap }) {
   const kolejka = useRef<string[]>([]), [runda, setRunda] = useState({ ile: 0, zrobione: 0 })
   const [q, setQ] = useState<Pytanie | null>(null), [odp, setOdp] = useState<Obiekt | null | 'niewiem'>(null)
   const [pf, setPf] = useState<(boolean | null)[]>([]), [koniecPF, setKoniecPF] = useState(false), [litery, setLitery] = useState(tylkoLitery)
@@ -67,7 +71,7 @@ function Quiz({ rodzaj, mapa, g, tap }: { rodzaj: RodzajMiejsca; mapa: Mapa; g: 
 
   const zadaj = useCallback((n: string | undefined) => {
     const m = n ? poNazwie.get(n) : undefined
-    setOdp(null); setKoniecPF(false); setPf(m ? m.pf.map(() => null) : [])
+    wstrzymaj(); setOdp(null); setKoniecPF(false); setPf(m ? m.pf.map(() => null) : [])
     if (!m) { setQ(null); g.litery = {}; g.stan = {}; g.cel = null; g.rysuj(); return }
     const wybor = kandydaci(mapa, rodzaj, m.id)
     const ile = postep().p[idMiejsca(m.id)]
@@ -77,16 +81,18 @@ function Quiz({ rodzaj, mapa, g, tap }: { rodzaj: RodzajMiejsca; mapa: Mapa; g: 
     if (rodzaj === 'panstwa') g.obejmij(wybor); else g.rysuj()
   }, [g, mapa, rodzaj])
   const zacznij = useCallback(() => {
-    const p = postep().p, nazwy = nazwyRodzaju(rodzaj).filter((n) => poNazwie.has(n))
+    const p = postep().p, nazwy = powtorka ? doPowtorzenia(rodzaj) : nazwyRodzaju(rodzaj).filter((n) => poNazwie.has(n))
     kolejka.current = ulozKolejke(nazwy, Object.fromEntries(nazwy.flatMap((n) => (p[idMiejsca(n)] ? [[n, p[idMiejsca(n)]]] : []))))
     setRunda({ ile: kolejka.current.length, zrobione: 0 }); zadaj(kolejka.current[0])
-  }, [rodzaj, zadaj])
+  }, [rodzaj, powtorka, zadaj])
   useEffect(() => { zacznij() }, [zacznij])
 
   const cel = q && obiektMiejsca(mapa, rodzaj, q.m.id)!, trafione = !!odp && odp !== 'niewiem' && odp === cel
   const odpowiedz = (o: Obiekt | 'niewiem') => {
     if (!q || odp || (o !== 'niewiem' && !q.wybor.includes(o))) return
     setOdp(o)
+    // złe miejsce zapisuje się od razu, żeby pomyłka nie zginęła po wyjściu z ekranu
+    if (o === 'niewiem' || o !== cel) zapiszOdpowiedz(idMiejsca(q.m.id), false, o === 'niewiem' ? undefined : o.n)
     g.stan = Object.fromEntries(q.wybor.map((x) => [x.id, x === cel ? 'ok' : x === o ? 'zle' : 'kand'])); g.rysuj()
     gora.current?.scrollIntoView({ block: 'nearest' })
   }
@@ -98,7 +104,7 @@ function Quiz({ rodzaj, mapa, g, tap }: { rodzaj: RodzajMiejsca; mapa: Mapa; g: 
   const sprawdzPF = () => {
     if (!q) return
     setKoniecPF(true)
-    zapiszOdpowiedz(idMiejsca(q.m.id), zaliczone, !trafione && odp && odp !== 'niewiem' ? odp.n : undefined)
+    if (trafione) zapiszOdpowiedz(idMiejsca(q.m.id), zaliczone)
   }
   const dalej = () => {
     if (!q) return
@@ -107,13 +113,26 @@ function Quiz({ rodzaj, mapa, g, tap }: { rodzaj: RodzajMiejsca; mapa: Mapa; g: 
     setRunda((r) => ({ ...r, zrobione: r.zrobione + (zaliczone ? 1 : 0) }))
     zadaj(kolejka.current[0]); scrollTo(0, 0)
   }
-  if (!q || !cel) return runda.ile ? (
-    <><h1>Koniec</h1><p>{runda.ile === 1 ? 'Jedno miejsce za Tobą.' : `Wszystkie ${runda.ile} za Tobą.`} To, co sprawiło kłopot, wróci w powtórce.</p><div className="wybor"><button type="button" onClick={zacznij}>Jeszcze raz</button><a href="#/">Start</a></div></>
-  ) : null
+  const drugi: RodzajMiejsca = rodzaj === 'panstwa' ? 'wojewodztwa' : 'panstwa'
+  if (!q || !cel) {
+    const tam = powtorka ? doPowtorzenia(drugi).length : 0
+    return (
+      <>
+        <h1>{runda.ile ? 'Koniec' : 'Nic do powtórki'}</h1>
+        <p>{!runda.ile ? 'Na dziś wszystko powtórzone. Możesz poznać coś nowego.' : `${runda.ile === 1 ? 'Jedno miejsce za Tobą.' : `Wszystkie ${runda.ile} za Tobą.`} To, co sprawiło kłopot, wróci w powtórce.`}</p>
+        <div className="wybor">
+          {tam > 0 && <a href={`#/miejsca/${drugi}/powtorka`}>{`Powtórz ${drugi === 'panstwa' ? 'państwa' : 'województwa'} (${tam})`}</a>}
+          {powtorka ? <a href={`#/miejsca/${rodzaj}`}>Wszystkie {rodzaj === 'panstwa' ? 'państwa' : 'województwa'}</a> : <button type="button" onClick={zacznij}>Jeszcze raz</button>}
+          <a href="#/">Start</a>
+        </div>
+      </>
+    )
+  }
   const wpis = postep().p[idMiejsca(q.m.id)]
   return (
     <>
       <h1 ref={gora}>{pytanie}</h1>
+      {powtorka && !odp && <p className="cicho">Powtórka na dziś</p>}
       <p className="opis-miejsca">{q.m.opisy[q.opis].t}</p>
       {!odp ? (
         <>
@@ -127,9 +146,10 @@ function Quiz({ rodzaj, mapa, g, tap }: { rodzaj: RodzajMiejsca; mapa: Mapa; g: 
         </>
       ) : (
         <>
-          <div className="wynik" role="status" data-ok={trafione}><strong>{trafione ? `Dobrze, to ${cel.n}` : `To ${cel.n}`}</strong><span>{!trafione && odp !== 'niewiem' ? `Twoja odpowiedź: ${odp.n}. ` : ''}{q.m.opisy[q.opis].klucz}</span></div>
+          <div className="wynik" role="status" data-ok={trafione}><strong>{trafione ? `Dobrze, to ${cel.n}` : `To ${cel.n}`}</strong><span>{!trafione && odp !== 'niewiem' ? `Twoja odpowiedź: ${odp.n}. ` : ''}{q.m.opisy[q.opis].klucz}{!trafione && odp !== 'niewiem' && odp.n === q.m.nie_myl.z ? ' ' + q.m.nie_myl.czym : ''}</span></div>
           <div className="sekcja">
             <strong>Prawda czy fałsz?</strong>
+            {trafione && !koniecPF && <p className="cicho">Miejsce się zalicza, gdy w zdaniach jest najwyżej jeden błąd.</p>}
             <div className="pf">{q.m.pf.map((s, i) => (
               <div key={s.t} data-ok={koniecPF ? pf[i] === s.p : undefined}>
                 <p>{s.t}</p>
@@ -142,6 +162,7 @@ function Quiz({ rodzaj, mapa, g, tap }: { rodzaj: RodzajMiejsca; mapa: Mapa; g: 
             <>
               <button className="guzik" type="button" onClick={dalej}>{zaliczone ? 'Zaliczone, dalej' : 'Dalej, wróci za chwilę'}</button>
               {zaliczone && wpis && <p className="cicho">{kiedyWroci(wpis)}</p>}
+              {trafione && !zaliczone && <p className="cicho">Miejsce jest dobre, ale błędów w zdaniach jest za dużo, żeby je zaliczyć.</p>}
               <Cechy m={q.m} />
             </>
           )}

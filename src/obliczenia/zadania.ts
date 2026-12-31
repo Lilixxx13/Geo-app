@@ -253,6 +253,7 @@ function czas(los: Los, rodzaj: string): Tresc {
       { x: ta - 4 * r, t: `${wsch} ${b[1][0].toUpperCase() + b[1].slice(1)} jest ${kiedy}, bo to dalej na ${kier}.` },
       ...(zero ? [] : [1, -1].map((k) => ({ x: ta + k * 4 * (sam ? A + B : wieksza - mniejsza), t: sam ? 'Oba miasta są na tej samej półkuli, więc stopnie trzeba odjąć, a nie dodać.' : 'Miasta leżą po dwóch stronach południka 0°, więc stopnie trzeba dodać, a nie odjąć.' }))),
       { x: ta + Math.sign(r) * (60 * pelne + reszta), t: 'Reszta stopni to jeszcze nie minuty. Każdy stopień to 4 minuty.' },
+      ...[tb + 720, tb - 720].map((x) => ({ x, t: `Minuty się zgadzają, ale pora dnia nie. ${godz(tb)} to ${tb < 720 ? 'pora przed południem' : 'pora po południu'}.` })),
       { x: ta + 60 * (Math.round(b[2] / 15) - Math.round(a[2] / 15)), t: 'To różnica w pełnych godzinach, jak w strefach czasowych. Czas słoneczny liczy się co do stopnia.' },
     ],
     rys: { r: 'czas', a: { n: a[0], dl: a[2], t: ta }, b: { n: b[0], dl: b[2], t: tb }, szukane: 'godzina' },
@@ -340,7 +341,10 @@ const PRZELICZ: Record<string, Record<string, number>> = {
   km: { km: 1, m: 0.001, cm: 1e-5 }, m: { m: 1, km: 1000, cm: 0.01 }, cm: { cm: 1, mm: 0.1, m: 100, km: 1e5 },
   '‰': { '‰': 1, '%': 10 }, '%': { '%': 1, '‰': 0.1 }, '°C': { '°c': 1, c: 1, '°': 1 }, '°': { '°': 1 },
 }
-const wyrownaj = (s: string) => s.trim().toLowerCase().replace(/[−–—‐‑]/g, '-').replace(/[º˚]/g, '°').replace(/[’‘'`´ʹʼ]/g, '′').replace(/(stopni[ae]?|stopień|st\.?)(?![a-z])/g, '°').replace(/(minut[ay]?|min\.?)(?![a-z])/g, '′').replace(/\s+/g, ' ')
+const wyrownaj = (s: string) => s.trim().toLowerCase().replace(/[−–—‐‑]/g, '-').replace(/[º˚]/g, '°').replace(/[’‘'`´ʹʼ]/g, '′')
+  .replace(/^(minus|plus) /, (_, x) => (x === 'minus' ? '-' : '')).replace(/centymetr[a-zóy]*/g, 'cm').replace(/milimetr[a-zóy]*/g, 'mm').replace(/kilometr[a-zóy]*/g, 'km').replace(/metr[a-zóy]*/g, 'm').replace(/procent[a-z]*|proc\.?/g, '%').replace(/promil[a-z]*/g, '‰').replace(/ ?(stopni[ae]?|st\.?|°)? ?celsjusza$/, '°c')
+  .replace(/(szerokości |długości )?(geograficznej )?(północn[a-z]+|płn\.?|pn\.?)$/, 'n').replace(/(szerokości |długości )?(geograficznej )?(południow[a-z]+|płd\.?|pd\.?)$/, 's').replace(/(długości )?(geograficznej )?(wschodni[a-z]+|wsch\.?)$/, 'e').replace(/(długości )?(geograficznej )?(zachodni[a-z]+|zach\.?)$/, 'w')
+  .replace(/(stopni[ae]?|stopień|st\.?)(?![a-z])/g, '°').replace(/(minut[ay]?|min\.?)(?![a-z])/g, '′').replace(/\s+/g, ' ')
 
 export function ocen(z: Zadanie, tekst: string): Ocena {
   const s = wyrownaj(tekst)
@@ -352,7 +356,7 @@ export function ocen(z: Zadanie, tekst: string): Ocena {
   }
   if (z.typ === 'kierunek') { const i = KIERUNKI.findIndex(([k]) => k.toLowerCase() === s); return i < 0 ? { w: 'uwaga', t: 'Najpierw wybierz kierunek albo „Nie wiem”.' } : wydaj(i * 45) }
   if (z.typ === 'czas') {
-    const m = /^(?:godz\.? ?)?(\d{1,2})(?: ?[:.,h] ?| )(\d{2})(?: ?′)?$/.exec(s) ?? /^(\d{1,2})(\d{2})$/.exec(s) ?? /^(\d{1,2})()$/.exec(s)
+    const m = /^(?:godz(?:ina|\.)? ?)?(\d{1,2})(?: ?[:.,h] ?| )(\d{2})(?: ?′)?$/.exec(s) ?? /^(\d{1,2})(\d{2})$/.exec(s) ?? /^(\d{1,2})()$/.exec(s)
     if (!m || +m[1] > 24 || +m[2] > 59) return { w: 'uwaga', t: 'Wpisz godzinę i minuty, na przykład 9:05.' }
     return wydaj(+m[1] * 60 + +m[2])
   }
@@ -370,11 +374,13 @@ function ocenKat(z: Zadanie, s: string, wydaj: (x: number, tol?: number, inne?: 
   if (+m[2] > 180) return { w: 'uwaga', t: 'Więcej niż 180° tu być nie może.' }
   if (+(m[5] ?? 0) > 59) return { w: 'uwaga', t: 'Minut może być najwyżej 59, bo stopień ma 60 minut.' }
   if (z.polkule && !lit) return { w: 'uwaga', t: `Dopisz półkulę: ${z.polkule[0]} albo ${z.polkule[1]}. Na egzaminie też jest potrzebna.` }
+  if (m[1] && !z.polkule) return { w: 'uwaga', t: 'Tego kąta nie podaje się z minusem.' }
   const znak = m[1] || lit === 'S' || lit === 'W' ? -1 : 1
   if (m[5] !== undefined) return wydaj(znak * (+m[2] * 60 + +m[5]), 0)
   const x = znak * +`${m[2]}.${m[4] ?? 0}` * 60, minuty = m[4]?.length === 2 && +m[4] < 60 ? znak * (+m[2] * 60 + +m[4]) : null
   const o = wydaj(x, 3, minuty === null ? [] : [minuty])
   if (o.w === 'zle' && minuty === z.odp) return { w: 'uwaga', t: `Zapis ${m[2]},${m[4]} oznacza setne części stopnia. Minuty wpisz po znaku stopnia: ${m[2]}°${m[4]}′.` }
+  if (o.w === 'zle' && !o.t && m[4] && Math.abs(x - z.odp) <= 12) return { ...o, t: `Blisko, ale ułamek jest niedokładny. ${zapisz(z, z.odp)} to ${liczba(Math.abs(z.odp) / 60, 1)}°, bo minuty dzieli się przez 60.` }
   if (o.w === 'zle' && !o.t && !m[4] && Math.abs(x - z.odp) < 60) return { ...o, t: 'Blisko, ale brakuje minut. Same stopnie to za mało.' }
   return o
 }
@@ -383,5 +389,5 @@ export function zapisz(z: Zadanie, x: number): string {
   if (z.typ === 'kierunek') return KIERUNKI[obrot(x) / 45][1]
   if (z.typ === 'czas') return godz(x)
   if (z.typ === 'kat') { const m = Math.round(x); return z.polkule === 'NS' ? szer(m) : z.polkule === 'EW' ? kat(m) + (m < 0 ? 'W' : 'E') : kat(m) }
-  return `${liczba(x, 3)}${/^[°%‰]/.test(z.jedn) ? '' : ' '}${z.jedn}`
+  return `${liczba(x, x && Math.abs(x) < 0.01 ? 6 : 3)}${/^[°%‰]/.test(z.jedn) ? '' : ' '}${z.jedn}`
 }

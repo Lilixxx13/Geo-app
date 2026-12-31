@@ -28,7 +28,7 @@ const KIERUNKI: Record<string, string> = { pln: 'polnocn', pld: 'poludniow', wsc
 const OGOLNE = /^(port|now[aey]|saint|san|santa|wielk.*|mal[aey]|polnocn.*|poludniow.*|wschodni.*|zachodni.*|srodkow.*|swietego|ziemia|morza|ameryki)$/
 
 /** Nazwy z całej mapy i kilka spoza niej: wpisana dokładnie taka nazwa to pomyłka, a nie literówka („Brno” zamiast „Berno”). */
-const znane = new Set(['brno', 'pinsk', 'lubin', 'wieprza', 'skandynawia', 'jawor', 'morze tasmana', 'olsztynek'])
+const znane = new Set(['brno', 'pinsk', 'lubin', 'wieprza', 'skandynawia', 'jawor', 'morze tasmana', 'olsztynek', 'wolynski', 'polski', 'podolski', 'podlaski'])
 export function zapamietajNazwy(l: Nazwane[]) { for (const o of l) for (const v of [o.n, ...o.a]) znane.add(uprosc(v)) }
 
 export const uprosc = (s: string) =>
@@ -102,7 +102,12 @@ function litery(w: Forma, o: Nazwane): [number, number, number] {
 /** W nazwach do 4 liter przechodzi tylko podwojona litera i, przy czterech, przestawienie sąsiednich. */
 const krotka = (a: string, b: string) => b.length > 2 && a !== b && (a.replace(/(.)\1+/g, '$1') === b.replace(/(.)\1+/g, '$1') || (b.length === 4 && a.length === 4 && odleglosc(a, b) === 1 && [...a].sort().join('') === [...b].sort().join('')))
 
+/** Przy elektrowni liczy się miejsce, a słowa „wodna”, „szczytowo-pompowa” czy „w” są tylko dodatkiem. */
+const PRZY_ELEKTROWNI = /^(elektrowni\w*|elektrocieplowni\w*|farma|wodna|cieplna|weglowa|szczytowo|pompowa|szczytowopompowa|jadrowa|atomowa|nuklearna|wiatrowa|morska|zapora|planowana|w|we)$/
+const bezDodatkow = (s: string) => { const t = uprosc(s).split(' '), r = t.filter((x) => !PRZY_ELEKTROWNI.test(x)); return r.length ? r.join(' ') : s }
+
 export function sprawdzNazwe(wpis: string, cel: Nazwane, zestaw: Nazwane[] = []): Wynik {
+  if (cel.z === 'elektrownie') wpis = bezDodatkow(wpis)
   const w = forma(slowa(wpis))
   if (!w.t.length) return { w: 'puste' }
   if (pelna(w, cel)) return { w: 'ok' }
@@ -117,6 +122,8 @@ export function sprawdzNazwe(wpis: string, cel: Nazwane, zestaw: Nazwane[] = [])
   // część nazwy: „Nysa”, „Korea”, „Trynidad”
   const czesc = (o: Nazwane) => [o.n, ...o.a].some((n) => { const t = slowa(n); return t.length > w.k.length && w.k.every((x) => t.includes(x)) && w.k.some((x) => x.length > 3 && !(x in RODZAJE) && !OGOLNE.test(x)) })
   if (czesc(cel) && !zlyRodzaj(w, cel)) return { w: 'niepelne' }
+  // „grenlandzki” zamiast „Wschodniogrenlandzki”: brakuje strony świata
+  if (cel.z === 'prady' && w.k.length === 1 && w.k[0].length > 6 && nazwy(cel).some((v) => v.k.some((x) => x.length > w.k[0].length && x.endsWith(w.k[0])))) return { w: 'niepelne' }
   if (znane.has(w.t.join(' ')) || (w.r && znane.has(w.k.join(' ')))) return { w: 'zle' }
 
   const [, dp, d] = litery(w, cel)

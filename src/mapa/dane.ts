@@ -25,6 +25,20 @@ export interface Obiekt {
   co?: string
   zakresy: string
 }
+/** Surowce, które trzeba nazwać dokładniej niż „surowce skalne”. */
+export const SKALNE = ['wapienie i margle', 'granit', 'bazalt', 'kaolin']
+/** Odpowiedzi dobre tylko w jednym miejscu, bo tak wygląda tamtejsze złoże. */
+const TYLKO_TU: Record<string, string[]> = { Chełm: ['kreda', 'kreda pisząca'], Dębno: ['ropa naftowa i gaz ziemny', 'ropa i gaz', 'gaz ziemny i ropa naftowa'], Bóbrka: ['ropa naftowa i gaz ziemny', 'ropa i gaz'] }
+export function surowiecZloza(o: Obiekt): Nazwane | undefined {
+  const s = SUROWCE.find((x) => x.n === o.co), tu = TYLKO_TU[o.n]
+  return s && tu ? { ...s, a: [...s.a, ...tu] } : s
+}
+/** Góry, rzeki i miejsca, od których park ma nazwę: to jeszcze nie nazwa parku, ale też nie błąd. */
+export const KRAINY_PARKOW: Record<string, string[]> = {
+  tatry: ['Tatrzański'], bieszczady: ['Bieszczadzki'], pieniny: ['Pieniński'], gorce: ['Gorczański'], karkonosze: ['Karkonoski'], 'babia gora': ['Babiogórski'], magura: ['Magurski'], 'beskid niski': ['Magurski'],
+  biebrza: ['Biebrzański'], narew: ['Narwiański'], drawa: ['Drawieński'], wigry: ['Wigierski'], warta: ['Ujście Warty'], wolin: ['Woliński'], bialowieza: ['Białowieski'], 'puszcza bialowieska': ['Białowieski'], 'puszcza kampinoska': ['Kampinoski'],
+  ojcow: ['Ojcowski'], roztocze: ['Roztoczański'], polesie: ['Poleski'], leba: ['Słowiński'], 'gory swietokrzyskie': ['Świętokrzyski'], swietokrzyskie: ['Świętokrzyski'], lysogory: ['Świętokrzyski'], wielkopolska: ['Wielkopolski'], wielkopolskie: ['Wielkopolski'],
+}
 export interface Kraj { n: string; q: number; c: string; i: string; p: [number, number]; g: Geometry }
 export interface Mapa {
   kraje: Kraj[]
@@ -53,9 +67,10 @@ export const LEGENDY: Partial<Record<Warstwa, string>> = { prady: 'Czerwone lini
 /** Surowce, o które pyta mapa, z innymi przyjmowanymi nazwami. */
 export const SUROWCE: Nazwane[] = [
   { n: 'węgiel kamienny', a: [] }, { n: 'węgiel brunatny', a: ['lignit'] }, { n: 'rudy miedzi i srebro', a: ['miedź', 'ruda miedzi', 'rudy miedzi', 'miedź i srebro', 'rudy miedzi i srebra', 'srebro'] },
-  { n: 'rudy cynku i ołowiu', a: ['cynk i ołów', 'cynk', 'ołów', 'rudy cynku', 'rudy ołowiu', 'ruda cynku', 'ruda ołowiu'] }, { n: 'sól kamienna', a: ['sól', 'halit'] }, { n: 'siarka', a: ['siarka rodzima'] },
-  { n: 'gaz ziemny', a: ['gaz'] }, { n: 'ropa naftowa', a: ['ropa'] }, { n: 'wapienie i margle', a: ['wapienie', 'wapień', 'margle', 'margiel', 'kreda', 'kreda pisząca', 'surowce skalne', 'surowce do produkcji cementu'] },
-  { n: 'granit', a: ['granity'] }, { n: 'bazalt', a: ['bazalty'] }, { n: 'kaolin', a: ['glina kaolinowa', 'glinki kaolinowe'] }, { n: 'wody geotermalne', a: ['woda geotermalna', 'wody termalne', 'woda termalna', 'geotermia', 'gorąca woda', 'gorące wody'] },
+  { n: 'rudy cynku i ołowiu', a: ['cynk i ołów', 'cynk', 'ołów', 'rudy cynku', 'rudy ołowiu', 'ruda cynku', 'ruda ołowiu', 'rudy cynkowo-ołowiowe', 'ruda cynkowo-ołowiowa', 'ruda cynku i ołowiu', 'galena', 'sfaleryt'] }, { n: 'sól kamienna', a: ['sól', 'halit'] }, { n: 'siarka', a: ['siarka rodzima'] },
+  { n: 'gaz ziemny', a: ['gaz', 'metan'] }, { n: 'ropa naftowa', a: ['ropa'] }, { n: 'wapienie i margle', a: ['wapienie', 'wapień', 'margle', 'margiel', 'wapień i margiel', 'skały wapienne', 'skała wapienna', 'surowce do produkcji cementu'] },
+  { n: 'granit', a: ['granity'] }, { n: 'bazalt', a: ['bazalty'] }, { n: 'kaolin', a: ['glina kaolinowa', 'glinki kaolinowe', 'kaolinit'] },
+  { n: 'wody geotermalne', a: ['woda geotermalna', 'wody termalne', 'woda termalna', 'geotermia', 'gorąca woda', 'gorące wody', 'źródła geotermalne', 'źródła termalne', 'gorące źródła', 'ciepłe źródła', 'energia geotermalna', 'wody lecznicze i termalne'] },
 ]
 export const ZAKRESY: { k: Zakres; n: string; warstwy: Warstwa[]; rot: [number, number]; z: number }[] = [
   { k: 'P', n: 'Polska', rot: [-19.3, -52.1], z: 11, warstwy: ['wojewodztwa', 'stolicewoj', 'krainy', 'rzeki', 'jeziora', 'parki', 'surowce', 'elektrownie'] },

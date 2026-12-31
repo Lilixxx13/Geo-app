@@ -27,15 +27,26 @@ function potasuj<T>(a: T[], los: () => number): T[] {
   for (let i = w.length - 1; i > 0; i--) { const j = Math.floor(los() * (i + 1)); [w[i], w[j]] = [w[j], w[i]] }
   return w
 }
+/** Jak daleko od środka zestawu leży najdalsze miejsce, w radianach. Powyżej około 1,1 litera chowałaby się za brzegiem globu. */
+export function rozpietosc(os: Obiekt[]): number {
+  let x = 0, y = 0, h = 0
+  for (const { p: [l, f] } of os) { const a = (l * Math.PI) / 180, b = (f * Math.PI) / 180; x += Math.cos(b) * Math.cos(a); y += Math.cos(b) * Math.sin(a); h += Math.sin(b) }
+  const s: [number, number] = [(Math.atan2(y, x) * 180) / Math.PI, (Math.atan2(h, Math.hypot(x, y)) * 180) / Math.PI]
+  return Math.max(...os.map((o) => geoDistance(s, o.p)))
+}
+const RAZEM = 1.05
 /** Pięć miejsc do wyboru: właściwe, to najłatwiejsze do pomylenia i trzy inne, które zmieszczą się razem na jednym widoku mapy. */
 export function kandydaci(mapa: Mapa, r: RodzajMiejsca, n: string, los = Math.random): Obiekt[] {
   const cel = obiektMiejsca(mapa, r, n)!, m = poNazwie.get(n)
+  const zaDaleko = (o: Obiekt) => geoDistance(cel.p, o.p) > 1.9 // Kanada przy Australii byłaby po drugiej stronie globu
   const wybrane = [cel], pomyl = m && obiektMiejsca(mapa, r, m.nie_myl.z)
-  if (pomyl && pomyl !== cel) wybrane.push(pomyl)
+  if (pomyl && pomyl !== cel && !zaDaleko(pomyl)) wybrane.push(pomyl)
   const reszta = nazwyRodzaju(r).map((x) => obiektMiejsca(mapa, r, x)).filter((o): o is Obiekt => !!o && !wybrane.includes(o))
     .map((o) => ({ o, d: geoDistance(cel.p, o.p) })).sort((a, b) => a.d - b.d)
   // z ośmiu najbliższych losujemy, żeby zestaw był za każdym razem trochę inny
-  wybrane.push(...potasuj(reszta.slice(0, 8), los).slice(0, LITERY.length - wybrane.length).map((x) => x.o))
+  for (const { o } of [...potasuj(reszta.slice(0, 8), los), ...reszta.slice(8)]) {
+    if (wybrane.length < LITERY.length && !zaDaleko(o) && rozpietosc([...wybrane, o]) < RAZEM) wybrane.push(o)
+  }
   // litery idą z zachodu na wschód, jak na mapach w arkuszach
   return wybrane.sort((a, b) => a.p[0] - b.p[0])
 }

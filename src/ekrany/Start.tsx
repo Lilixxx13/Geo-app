@@ -33,7 +33,7 @@ export function Start() {
   const naMapie = mapa ? mapa.obiekty.filter((o) => doPowtorki(p[o.id], dzis)).length : 0
   const skaly = SKALY.filter((s) => doPowtorki(p['skaly:' + s.id], dzis)).length
   const doMiejsc = MIEJSCA_IDS.filter((id) => doPowtorki(p[id], dzis)).length, razem = naMapie + doMiejsc + skaly
-  const miejscaHref = PANSTWA.some((n) => doPowtorki(p[idMiejsca(n)], dzis)) ? '#/miejsca/panstwa' : '#/miejsca/wojewodztwa'
+  const miejscaHref = PANSTWA.some((n) => doPowtorki(p[idMiejsca(n)], dzis)) ? '#/miejsca/panstwa/powtorka' : '#/miejsca/wojewodztwa/powtorka'
   const nowe = mapa && coNowego(mapa, p), pierwszyRaz = !Object.keys(p).length
 
   useEffect(() => {

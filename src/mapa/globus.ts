@@ -43,6 +43,8 @@ export class Globus {
   podpis: { t: string; p: [number, number] } | null = null
   /** Litery przy obiektach, jak na mapach w arkuszach: id → „A”. */
   litery: Record<string, string> = {}
+  /** Jeśli ustawione, palec trafia tylko w te obiekty. */
+  tylko: Set<string> | null = null
   onTap?: (o: Obiekt | null, trafione: Obiekt[]) => void
 
   private c: CanvasRenderingContext2D
@@ -84,6 +86,8 @@ export class Globus {
     cv.addEventListener('pointerdown', (e) => this.dol(e), o)
     cv.addEventListener('pointermove', (e) => this.ruch(e), o)
     cv.addEventListener('pointerup', (e) => this.gora(e), o)
+    // bez tego telefon wciska jeszcze przycisk, który po odpowiedzi pojawił się pod palcem
+    cv.addEventListener('touchend', (e) => e.preventDefault(), { passive: false, ...o })
     cv.addEventListener('pointercancel', (e) => { this.pt.delete(e.pointerId); this.start = null }, o)
     cv.addEventListener('wheel', (e) => { e.preventDefault(); this.przybliz(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), this.xy(e)) }, { passive: false, ...o })
     this.ro = new ResizeObserver(() => this.rozmiar())
@@ -181,7 +185,12 @@ export class Globus {
       if (f.linia) wypelnij(f, k, undefined, 3.4)
       else { c.globalAlpha = 0.74; wypelnij(f, k); c.globalAlpha = 1 }
     }
-    if (w === 'prady') for (const f of akt) if (f.o!.id !== this.cel) this.prad(f, kolor(f) ?? (f.o!.t === 'ciepły' ? K.cieply : K.zimny), 2.6, 0.8)
+    // kolor prądu zawsze mówi, czy jest ciepły; wynik odpowiedzi widać po zielonym albo czarnym obrysie
+    if (w === 'prady') for (const f of akt) if (f.o!.id !== this.cel) {
+      const s = this.stan[f.o!.id]
+      if (s) this.prad(f, s === 'ok' ? K.ok : K.linia, 7, 1)
+      this.prad(f, f.o!.t === 'ciepły' ? K.cieply : K.zimny, s ? 3 : 2.6, s ? 1 : 0.8)
+    }
     const granice = w === 'panstwa' || w === 'stolice'
     c.beginPath(); kr.forEach(G); c.strokeStyle = granice ? 'rgba(27,25,22,.72)' : 'rgba(27,25,22,.34)'; c.lineWidth = granice ? 0.7 + dokl * 0.5 : 0.6; c.stroke()
     if (this.polska) { c.beginPath(); this.woj.forEach((f) => P(f.g)); const g = w === 'wojewodztwa' || w === 'stolicewoj'; c.strokeStyle = g ? K.linia : 'rgba(27,25,22,.22)'; c.lineWidth = g ? 1.3 : 0.7; c.stroke() }
@@ -208,14 +217,7 @@ export class Globus {
       else if (!cel.linia && Math.sqrt(cel.A) * R < 16) { c.beginPath(); c.arc(q[0], q[1], 17, 0, 7); c.strokeStyle = K.cel; c.lineWidth = 3; c.stroke() }
       else if (cel.linia && cel.m * R < 14) { c.beginPath(); c.arc(q[0], q[1], 17, 0, 7); c.strokeStyle = K.cel; c.lineWidth = 3; c.stroke() }
     }
-    const lit = akt.filter((f) => this.litery[f.o!.id] && this.przod(f.p)).map((f) => ({ l: this.litery[f.o!.id], q: [...this.proj(f.p)!] as [number, number] }))
-    // litery sąsiednich małych państw rozsuwają się, żeby żadna nie zasłaniała drugiej
-    for (let i = 0; i < 12; i++) for (const a of lit) for (const b of lit) {
-      if (a.l >= b.l) continue
-      const dx = b.q[0] - a.q[0], dy = b.q[1] - a.q[1], d = Math.hypot(dx, dy), brak = (30 - d) / 2
-      if (brak > 0) { const x = d ? dx / d : 0, y = d ? dy / d : 1; a.q[0] -= x * brak; a.q[1] -= y * brak; b.q[0] += x * brak; b.q[1] += y * brak }
-    }
-    for (const { l, q } of lit) {
+    for (const { l, q } of this.miejscaLiter()) {
       c.beginPath(); c.arc(q[0], q[1], 13, 0, 7); c.fillStyle = K.linia; c.fill(); c.strokeStyle = K.papier; c.lineWidth = 1.5; c.stroke()
       c.font = '700 15px "Instrument Sans", system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = K.papier; c.fillText(l, q[0], q[1] + 1); c.textAlign = 'left'
     }
@@ -233,6 +235,16 @@ export class Globus {
     }
   }
 
+  /** Gdzie stoją litery odpowiedzi: przy sąsiednich małych państwach rozsuwają się, żeby żadna nie zasłaniała drugiej. */
+  private miejscaLiter() {
+    const lit = this.akt.filter((f) => this.litery[f.o!.id] && this.widac(f) && this.przod(f.p)).map((f) => ({ f, l: this.litery[f.o!.id], q: [...this.proj(f.p)!] as [number, number] }))
+    for (let i = 0; i < 12; i++) for (const a of lit) for (const b of lit) {
+      if (a.l >= b.l) continue
+      const dx = b.q[0] - a.q[0], dy = b.q[1] - a.q[1], d = Math.hypot(dx, dy), brak = (30 - d) / 2
+      if (brak > 0) { const x = d ? dx / d : 0, y = d ? dy / d : 1; a.q[0] -= x * brak; a.q[1] -= y * brak; b.q[0] += x * brak; b.q[1] += y * brak }
+    }
+    return lit
+  }
   /** Prąd morski: linia ze strzałkami w kierunku płynięcia. */
   private prad(f: Cecha, kolor: string, gr: number, alfa: number) {
     const c = this.c, linie = f.g.type === 'LineString' ? [f.g.coordinates] : f.g.type === 'MultiLineString' ? f.g.coordinates : []
@@ -295,11 +307,13 @@ export class Globus {
   /** Obiekty pod palcem, od najlepiej pasującego (małe przed dużymi). */
   traf(o: [number, number]): Obiekt[] {
     this.ustaw()
+    const lit = this.miejscaLiter().map((x) => ({ f: x.f, d: Math.hypot(x.q[0] - o[0], x.q[1] - o[1]) })).sort((a, b) => a.d - b.d)[0]
+    if (lit && lit.d < 24) return [lit.f.o!]
     const g = this.proj.invert!(o)
     if (!g || isNaN(g[0])) return []
     const t = this.proj(g)
     if (!t || Math.hypot(t[0] - o[0], t[1] - o[1]) > 3) return []
-    const R = this.proj.scale(), A = this.akt.filter((f) => this.widac(f)), blisko: [number, Cecha][] = []
+    const R = this.proj.scale(), A = this.akt.filter((f) => this.widac(f) && (!this.tylko || this.tylko.has(f.o!.id))), blisko: [number, Cecha][] = []
     for (const f of A) {
       let d = 99
       if (f.linia) {
@@ -318,9 +332,9 @@ export class Globus {
     }
     blisko.sort((a, b) => a[0] - b[0])
     // dwie rzeczy tuż obok siebie: liczy się bliższa, z małą tolerancją na grubość palca
-    const w = blisko.filter((x) => x[0] <= blisko[0][0] + 5).map((x) => x[1])
-    for (const f of [...A].sort((a, b) => a.A - b.A)) if (!f.linia && !f.punkt && !w.includes(f) && geoContains(f.g as GeoPermissibleObjects, g)) w.push(f)
-    return w.map((f) => f.o!)
+    const w = blisko.filter((x) => x[0] <= blisko[0][0] + 5).map((x) => x[1]), pod = [...A].sort((a, b) => a.A - b.A).filter((f) => !f.linia && !f.punkt && geoContains(f.g as GeoPermissibleObjects, g))
+    // gdy liczą się tylko wybrane państwa, pierwsze jest to, na którym naprawdę leży palec
+    return [...new Set(this.tylko ? [...pod, ...w] : [...w, ...pod])].map((f) => f.o!)
   }
   /** Położenie obiektu na ekranie, w pikselach (do testów i podpowiedzi). */
   gdzie(id: string): [number, number] | null { const f = this.akt.find((x) => x.o!.id === id); if (!f) return null; this.ustaw(); return this.proj(f.p) }

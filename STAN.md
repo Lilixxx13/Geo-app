@@ -4,11 +4,12 @@ Aktualizacja: 31.12.2026, wieczór.
 
 **Działa na stronie (`main`):** mapa z powtórkami, skały i minerały, zapis postępu na urządzeniu, tryb bez internetu.
 
-**W budowie (`claude/pierwsza-wersja`):**
-1. Karty „Co tam jest” (`src/miejsca/`, ekran `EkranMiejsc.tsx`): ekran i treść 60 miejsc gotowe, trwa niezależne sprawdzanie faktów.
-2. Nowe warstwy mapy (treść w `dane/warstwy.json`, składa je `dane/buduj.py`): prądy, parki, surowce i elektrownie są na mapie, trwa sprawdzanie faktów. Doszły też Namib, Atakama, Sahel, Karkonosze, Kujawy, Żuławy i kilka innych krain, a Sahara Zachodnia jest osobno.
-3. Obliczenia z rysunkami (`src/obliczenia/`, ekran `EkranObliczen.tsx`): gotowe, 6 działów i 16 rodzajów zadań. Nie zapisują postępu.
-4. Trwa test nowych działów przez osobnego agenta. Potem poprawki i pełne sprawdzenie.
+**Gotowe na gałęzi `claude/pierwsza-wersja`, jeszcze nie na stronie:**
+1. Karty „Co tam jest” (`src/miejsca/`, ekran `EkranMiejsc.tsx`): 44 państwa i 16 województw, pytania z mapą i zdaniami prawda/fałsz, osobna powtórka zaległych miejsc.
+2. Nowe warstwy mapy (treść w `dane/warstwy.json`, składa je `dane/buduj.py`): prądy, parki, surowce i elektrownie. Doszły też Namib, Atakama, Sahel, Karkonosze, Kujawy, Żuławy i kilka innych krain, a Sahara Zachodnia jest osobno.
+3. Obliczenia z rysunkami (`src/obliczenia/`, ekran `EkranObliczen.tsx`): 6 działów i 16 rodzajów zadań. Nie zapisują postępu.
+4. Fakty sprawdzone osobno (około 95 twierdzeń, głównie przez wyszukiwarkę). Niepewne: Prąd Somalijski oznaczony jako zimny (tak jest latem) i miejsce podlaskiego pod względem udziału łąk.
+5. Poprawione błędy znalezione w teście nowych działów. Nie było próby na prawdziwym iPadzie w Safari.
 
 **Potem:** pytania „Wyjaśnij”, zdjęcia sjenitu, dolomitu i gliny, wersja dla Xcode (dopiero po zgodzie).
 
