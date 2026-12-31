@@ -51,7 +51,7 @@ export function Start() {
     <div className="strona">
       <header className="gora">
         <a className="logo" href="#/">{NAZWA}</a>
-        <nav aria-label="Działy"><a href="#/mapa/E/panstwa">Mapa</a><a href="#/miejsca/panstwa">Co tam jest</a><a href="#/skaly">Skały</a><a href="#/postep">Postęp</a></nav>
+        <nav aria-label="Działy"><a href="#/mapa/E/panstwa">Mapa</a><a href="#/miejsca/panstwa">Co tam jest</a><a href="#/skaly">Skały</a><a href="#/obliczenia">Obliczenia</a><a href="#/postep">Postęp</a></nav>
         {konto.stan === 'wylogowany' ? <button className="guzik pusty maly" type="button" onClick={() => void zaloguj()}>Zaloguj przez Google</button>
           : <a className="guzik pusty maly" href="#/konto">{konto.stan === 'zalogowany' || konto.stan === 'bezsieci' ? 'Twoje konto' : 'Konto'}</a>}
       </header>
@@ -78,7 +78,9 @@ export function Start() {
           {dzialy.length > 0 && (
             <>
               <section className="lista"><h2>Na mapie</h2>{dzialy.slice(0, -POZA_MAPA).map((d) => <Rzad key={d.n} d={d} />)}</section>
-              <section className="lista"><h2>Poza mapą</h2>{dzialy.slice(-POZA_MAPA).map((d) => <Rzad key={d.n} d={d} />)}</section>
+              <section className="lista"><h2>Poza mapą</h2>{dzialy.slice(-POZA_MAPA).map((d) => <Rzad key={d.n} d={d} />)}
+                <a className="rzad bez-paska" href="#/obliczenia"><span>Obliczenia z rysunkami</span><span>bez powtórek</span></a>
+              </section>
             </>
           )}
         </div>
