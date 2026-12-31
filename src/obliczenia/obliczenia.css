@@ -1,0 +1,26 @@
+/* obliczenia: układ jak w skałach, ale rysunek leży na jasnym papierze */
+.obliczenia .obraz { background: var(--papier); color: var(--czern); border-right: 1.5px solid var(--czern) }
+.rysunek { position: sticky; top: 0; height: 100dvh; max-height: 100%; min-height: 420px; padding: calc(68px + env(safe-area-inset-top)) 12px 16px calc(12px + env(safe-area-inset-left)); display: flex; align-items: center }
+.rysunek svg { display: block; width: 100%; height: auto; max-height: 100%; font: 600 22px var(--tekst); user-select: none; -webkit-user-select: none }
+.rysunek .obrys { paint-order: stroke; stroke: var(--papier); stroke-width: 5px; stroke-linejoin: round }
+.promien[role='slider'] { cursor: grab; touch-action: none } .promien[role='slider']:active { cursor: grabbing } .promien:focus { outline: none } .promien:focus-visible .galka { stroke: var(--akcent); stroke-width: 9px }
+.obliczenia h1:focus { outline: none }
+.dzialy button { padding: 6px 14px }
+.zadanie { font-size: 17px; max-width: 58ch }
+.odpowiedz { display: flex; flex-direction: column; gap: 6px } .odpowiedz p { font-size: 15px }
+.pole-rzad { display: flex; gap: 8px } .pole-jedn { flex: 1; min-width: 0; position: relative } .pole-jedn input { padding-right: 52px; font-size: 20px; font-variant-numeric: tabular-nums } .pole-jedn > span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-weight: 600; font-size: 18px; color: var(--szary); pointer-events: none }
+.znak { flex: none; width: 52px; height: 52px; border: 1.5px solid var(--czern); border-radius: 12px; background: var(--papier); font-weight: 600; font-size: 22px; padding: 0 }
+.kierunki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px } .kierunki button { min-height: 50px; padding: 6px 14px; display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--czern); border-radius: 12px; background: var(--papier); text-align: left; font-size: 15px; font-weight: 500 } .kierunki b { flex: none; width: 30px; font-size: 18px } .kierunki button[aria-pressed='true'] { background: var(--czern); color: var(--papier) }
+.kroki { list-style: none; margin: 0; padding: 0; counter-reset: krok } .kroki li { counter-increment: krok; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--linia); font-variant-numeric: tabular-nums; font-weight: 500 } .kroki li::before { content: counter(krok); width: 26px; height: 26px; border-radius: 50%; background: var(--czern); color: var(--papier); font-size: 14px; font-weight: 600; display: grid; place-items: center; margin-top: -1px }
+
+/* rysunek nad zadaniem: iPad w pionie i telefon */
+@media (max-width: 991px) {
+  .obliczenia { align-content: flex-start }
+  .obliczenia .obraz { flex-basis: 100%; min-height: 0; border-right: 0; border-bottom: 1.5px solid var(--czern) }
+  .rysunek { position: relative; height: auto; min-height: 0; padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: 12px } .rysunek svg { max-height: 46dvh }
+}
+@media (max-width: 760px) {
+  .rysunek { padding: calc(66px + env(safe-area-inset-top)) 6px 8px } .rysunek svg { max-height: 44dvh }
+  .dzialy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px } .dzialy button { padding: 4px 8px; font-size: 14px; line-height: 1.15 }
+  .kierunki button { padding: 6px 10px; gap: 6px; font-size: 14px }
+}
