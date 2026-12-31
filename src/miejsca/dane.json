@@ -3672,7 +3672,7 @@
    },
    {
     "t": "Przez kilkaset lat wydobywano tu sól kamienną, a dawne kopalnie są dziś zabytkami odwiedzanymi przez turystów z całego świata. W kotlinie u podnóża najwyższych gór w kraju budynki ogrzewa się gorącymi wodami podziemnymi. Główne miasto regionu jest dużym ośrodkiem akademickim i siedzibą wielu centrów usług dla firm.",
-    "klucz": "Przesądzają zabytkowe kopalnie soli i geotermia u podnóża najwyższych gór. W województwach, które dziś wydobywają sól, nie ma wysokich gór."
+    "klucz": "Przesądzają zabytkowe kopalnie soli i geotermia u podnóża najwyższych gór. W województwach, z których pochodzi dziś większość krajowej soli, nie ma wysokich gór."
    }
   ],
   "cechy": [
@@ -3742,7 +3742,8 @@
    "https://www.gov.pl/web/arimr/srednia-powierzchnia-gruntow-rolnych-w-gospodarstwie-w-2025-roku",
    "https://krakow.stat.gov.pl/cps/rde/xbcr/krak/ASSETS_2004_2005_turystyka_wybrane_aspekty.pdf",
    "https://journals.agh.edu.pl/geotour/article/view/970",
-   "https://globenergia.pl/najwieksza-polska-geotermia-ma-25-lat/"
+   "https://globenergia.pl/najwieksza-polska-geotermia-ma-25-lat/",
+   "https://www.rp.pl/biznes/art38686871-polskie-firmy-sa-potega-w-produkcji-soli"
   ]
  },
  {
@@ -4153,7 +4154,7 @@
     "klucz": "Przesądza najwyższa w kraju lesistość. Dwie stolice ma także inne województwo, ale tam dominują pola uprawne i żyzne czarne ziemie."
    },
    {
-    "t": "Pod względem liczby mieszkańców województwo to należy do najmniejszych w Polsce, a gęstość zaludnienia jest niska. Przecina je autostrada prowadząca do przejścia granicznego z Niemcami. Na pograniczu z północnym sąsiadem leży największe w kraju złoże ropy naftowej, a rozległe bory sosnowe sprzyjają gospodarce leśnej.",
+    "t": "Pod względem liczby mieszkańców województwo to należy do najmniejszych w Polsce, a gęstość zaludnienia jest niska. Przecina je autostrada prowadząca do przejścia granicznego z Niemcami. Na pograniczu z północnym sąsiadem leży największe w kraju lądowe złoże ropy naftowej, a rozległe bory sosnowe sprzyjają gospodarce leśnej.",
     "klucz": "Wskazują na nie granica z Niemcami, rozległe bory sosnowe i mała liczba ludności. Sąsiad z północy ma morze i porty, a sąsiad z południa góry i rudy miedzi, o czym opis by wspomniał."
    }
   ],
@@ -4195,7 +4196,7 @@
    },
    {
     "k": "surowce",
-    "t": "Na pograniczu z regionem nadmorskim leży największe w Polsce złoże ropy naftowej.",
+    "t": "Na pograniczu z regionem nadmorskim leży największe w Polsce lądowe złoże ropy naftowej.",
     "d": "Ropa i gaz występują tu głęboko pod Nizinami, a wydobycie zaspokaja tylko małą część potrzeb kraju."
    }
   ],
@@ -4224,7 +4225,8 @@
    "https://www.gov.pl/web/rdos-gorzow-wielkopolski/lubuskie-w-liczbach",
    "https://bdl.lasy.gov.pl/portal/Media/Default/Publikacje/GUS_lesnictwo_2025.pdf",
    "https://lubuskie.pl/wiadomosci/22265/lubuskie-rolnictwo-w-statystykach-krajowego-osrodka-wsparcia-rol.pdf",
-   "https://www.pgi.gov.pl/en/mineral-resources/energy-minerals/crude-oil.html"
+   "https://www.pgi.gov.pl/en/mineral-resources/energy-minerals/crude-oil.html",
+   "https://globenergia.pl/ropa-pod-swinoujsciem-30-wrzesnia-wazna-decyzja-co-dalej-ze-zlozem-wolin-east/"
   ]
  },
  {
@@ -4395,7 +4397,7 @@
   "id": "pomorskie",
   "opisy": [
    {
-    "t": "Dwa największe porty morskie w kraju, stocznie i rafineria skupiają się tu w jednej konurbacji. Dojazdy do pracy ułatwia szybka kolej miejska, a mieszkańcy regionu korzystają z pociągów najczęściej w Polsce. W delcie dużej rzeki żyzne mady wykorzystuje się pod uprawę pszenicy.",
+    "t": "Największy port morski w kraju i drugi duży port, stocznie oraz rafineria skupiają się tu w jednej konurbacji. Dojazdy do pracy ułatwia szybka kolej miejska, a mieszkańcy regionu korzystają z pociągów najczęściej w Polsce. W delcie dużej rzeki żyzne mady wykorzystuje się pod uprawę pszenicy.",
     "klucz": "Przesądza konurbacja z dwoma wielkimi portami i rafinerią. Drugie województwo nadmorskie nie ma takiego zespołu miast ani rozległej delty z madami."
    },
    {
@@ -4470,7 +4472,8 @@
    "https://zpe.gov.pl/a/przeczytaj/DrMb4xRyS",
    "https://wartowiedziec.pl/komunikacja-i-transport/77433-pasazerski-rekord-towarowy-spadek-dwa-oblicza-kolei-w-polsce-w-2024-roku",
    "https://www.national-geographic.pl/historia/jezyk-kaszubski-jest-jedynym-w-polsce-jezykiem-regionalnym/",
-   "https://zpe.gov.pl/a/zroznicowanie-gleb-i-roslinnosci-na-obszarze-polski/DSM0RxNIH"
+   "https://zpe.gov.pl/a/zroznicowanie-gleb-i-roslinnosci-na-obszarze-polski/DSM0RxNIH",
+   "https://xyz.pl/dzieje-sie/do-polskich-portow-zawinelo-w-ubieglym-roku-ponad-20-tys-statkow-gdansk-utrzymuje-pozycje-lidera-2143"
   ]
  },
  {
@@ -4481,8 +4484,8 @@
     "klucz": "Przesądza największa powierzchnia, liczba ludności i udział w PKB. Charakterystyczny jest też silny kontrast między metropolią a otoczeniem."
    },
    {
-    "t": "Sady jabłoniowe w okolicach jednego z miast powiatowych i ich sąsiedztwie dają prawie połowę krajowych zbiorów jabłek. Działają tu największa w Polsce rafineria ropy naftowej i największa elektrownia na węgiel kamienny. Linie kolejowe zbiegają się promieniście w głównym mieście, do którego codziennie dojeżdżają tysiące pracowników.",
-    "klucz": "Decydują sady dające prawie połowę krajowych jabłek oraz największa rafineria. Promienisty układ kolei potwierdza położenie wokół największego miasta w kraju."
+    "t": "Region daje ponad 40% krajowych zbiorów jabłek, a najwięcej sadów rośnie w okolicach jednego z miast powiatowych. Działają tu największa w Polsce rafineria ropy naftowej i największa elektrownia na węgiel kamienny. Linie kolejowe zbiegają się promieniście w głównym mieście, do którego codziennie dojeżdżają tysiące pracowników.",
+    "klucz": "Decydują sady dające ponad 40% krajowych jabłek oraz największa rafineria. Promienisty układ kolei potwierdza położenie wokół największego miasta w kraju."
    }
   ],
   "cechy": [
@@ -4534,9 +4537,9 @@
     "w": "Decydują usługi, siedziby firm i urzędy skupione w stolicy, a surowców energetycznych prawie się tu nie wydobywa."
    },
    {
-    "t": "W województwie mazowieckim poziom rozwoju gospodarczego maleje wraz z oddalaniem się od głównej metropolii.",
+    "t": "W województwie mazowieckim większość gmin położonych daleko od głównej metropolii jest słabiej rozwinięta gospodarczo niż ona i jej okolice.",
     "p": true,
-    "w": "Miejsca pracy skupiają się w aglomeracji, a peryferie są bardziej rolnicze i uboższe."
+    "w": "Miejsca pracy skupiają się w aglomeracji, a peryferie są bardziej rolnicze i uboższe. Wyjątkiem są okolice Płocka, gdzie PKB podnosi wielka rafineria."
    },
    {
     "t": "Elektrownia w Kozienicach powstała przy miejscowej kopalni węgla kamiennego.",
@@ -4552,7 +4555,9 @@
    "https://warszawa.stat.gov.pl/files/gfx/warszawa/pl/defaultstronaopisowa/1764/1/1/xx-lecie_wojewodztwa_mazowieckiego.pdf",
    "https://www.gov.pl/web/ijhars/jablko-grojeckie-chog--gwiazda-najwiekszego-sadu-europy",
    "https://zpe.gov.pl/a/przeczytaj/DrMb4xRyS",
-   "https://zpe.gov.pl/a/przeczytaj/DQ7LQp35n"
+   "https://zpe.gov.pl/a/przeczytaj/DQ7LQp35n",
+   "https://api.sejm.gov.pl/eli/acts/MP/2026/1061/text.pdf",
+   "https://www.gov.pl/web/rolnictwo/owoce-i-warzywa2"
   ]
  },
  {
