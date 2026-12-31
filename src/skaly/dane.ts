@@ -1,8 +1,10 @@
 import type { Kryterium } from './ocena.ts'
-import zdjecia from './zdjecia.json'
+import zdjecia from './zdjecia.json' with { type: 'json' }
 
 export type Grupa = 'glebinowa' | 'wylewna' | 'okruchowa' | 'organiczna' | 'chemiczna' | 'przeobrazona' | 'mineral'
-export interface Zdjecie { plik: string; autor: string; licencja: string; licencjaUrl: string; zrodlo: string }
+/** zdjecie: rozpoznaj po wyglądzie, cechy: rozpoznaj po opisie, geneza: opisz, jak powstaje */
+export type Tryb = 'zdjecie' | 'cechy' | 'geneza'
+export interface Zdjecie { przyciete?: boolean; plik: string; autor: string; licencja: string; licencjaUrl: string; zrodlo: string }
 export interface Skala {
   id: string
   n: string
@@ -48,7 +50,6 @@ const Z_SKRYTO = k('Kryształów tej skały nie widać gołym okiem', 'jawnokrys
 const Z_BURZY = k('Ta skała burzy się z kwasem solnym', 'kwas|hcl !reag|!burz', '!burz'), Z_NIEBURZY = k('Kwas solny nie wywołuje tu burzenia', 'burz', 'kwas|hcl reag|pien|musuj')
 
 const NACISK = k('Działa na nią wysoka temperatura i wysokie ciśnienie', 'temperat', 'cisnien', 'metamorf', 'przeobraz')
-const OSADZ = k('Osad odkłada się, a potem zostaje przykryty i ściśnięty', 'osadz|osad|odklad|naklad|nagromadz|akumul|sediment|zostaw')
 const LITYF = k('Okruchy zostają ściśnięte i sklejone spoiwem (diageneza)', 'diagen', 'cement', 'scement', 'zlepi', 'sklej', 'spoiw', 'spaj', 'spojo', 'zespo', 'lityfik', 'scisn', 'sciska', 'scisk', 'sprasow', 'ucisk', 'nacisk')
 const NISZCZ = k('Najpierw starsze skały wietrzeją i są niszczone', 'wietrz', 'niszcz', 'eroz', 'rozpad', 'krusz', 'rozdrabn')
 const PAROWANIE = [k('Woda morska lub słonego jeziora paruje', 'parow', 'parowan', 'odparow', 'wyparow', 'paruj', 'wysych'), k('Rozpuszczona substancja wytrąca się i osadza na dnie', 'wytrac', 'krystaliz', 'osadz', 'stezen', 'nasycon', 'odklad')]
@@ -179,3 +180,7 @@ export const SKALY: Skala[] = [
 ]
 export const poId = new Map(SKALY.map((s) => [s.id, s]))
 export const ZDJECIA = zdjecia as Record<string, Zdjecie[]>
+/** Co ma się znaleźć w uzasadnieniu i czego ma w nim nie być. */
+export const wymagania = (s: Skala, t: Tryb) => (t === 'geneza' ? { kryteria: s.gen, bledy: s.genBledy, wzor: s.genWz } : { kryteria: s.cechy, bledy: s.bledy, wzor: s.wz })
+/** Tyle punktów wystarcza do zaliczenia. */
+export const POTRZEBA = 2

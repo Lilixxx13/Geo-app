@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { plik } from '../dane/kryteria.ts'
 import { sprawdzNazwe } from '../src/nauka/nazwy.ts'
 import { SKALY, poId } from '../src/skaly/dane.ts'
 import { ocenUzasadnienie } from '../src/skaly/ocena.ts'
@@ -40,3 +42,4 @@ it('nazwy skał nie wchodzą sobie w drogę', () => {
   for (const a of SKALY) for (const v of [a.n, ...a.a]) for (const b of SKALY) { const w = sprawdzNazwe(v, b, SKALY).w; if ((a === b) !== (w === 'ok')) if (a === b || w !== 'zle') zle.push(`${v}/${b.n}: ${w}`) }
   expect(zle).toEqual([])
 })
+it('lista kryteriów dla AI jest aktualna (npm run kryteria)', () => { expect(readFileSync('api/_kryteria.js', 'utf8')).toBe(plik()) })

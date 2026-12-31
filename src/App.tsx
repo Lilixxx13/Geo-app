@@ -4,6 +4,7 @@ import { EkranMapy } from './ekrany/EkranMapy.tsx'
 import { EkranPostepu } from './ekrany/EkranPostepu.tsx'
 import { EkranSkal } from './ekrany/EkranSkal.tsx'
 import { Start } from './ekrany/Start.tsx'
+import { Zrodla } from './ekrany/Zrodla.tsx'
 import { uruchomKonto } from './konto/konto.ts'
 import { ZAKRESY, type Warstwa, type Zakres } from './mapa/dane.ts'
 
@@ -23,5 +24,6 @@ export function App() {
   if (ekran === 'skaly') return <EkranSkal />
   if (ekran === 'postep') return <EkranPostepu />
   if (ekran === 'konto') return <Konto />
+  if (ekran === 'zrodla') return <Zrodla />
   return <Start />
 }
