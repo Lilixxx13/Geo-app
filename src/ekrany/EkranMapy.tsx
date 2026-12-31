@@ -32,7 +32,7 @@ function trudne(mapa: Mapa): string[] {
 export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
   const { mapa, blad, ponow } = useMapa()
   const cv = useRef<HTMLCanvasElement>(null), karta = useRef<HTMLElement>(null), pasek = useRef<HTMLElement>(null), pole = useRef<HTMLInputElement>(null), dalejRef = useRef<HTMLButtonElement>(null)
-  const g = useRef<Globus | null>(null), kolejka = useRef<string[]>([]), tlo = useRef<[Zakres, Warstwa]>([zakres, warstwa]), pisane = useRef(false), oddal = useRef(false)
+  const g = useRef<Globus | null>(null), kolejka = useRef<string[]>([]), tlo = useRef<[Zakres, Warstwa]>([zakres, warstwa]), pisane = useRef(false), oddal = useRef(false), dolKarty = useRef(0)
   const [gotowy, setGotowy] = useState(false)
   const [tryb, setTryb] = useState<Tryb>(powtorka && ostatniTryb === 'ogladaj' ? 'nazwij' : ostatniTryb)
   const [cel, setCel] = useState<Obiekt | null>(null), [wynik, setWynik] = useState<Wynik | null>(null), [wpis, setWpis] = useState(''), [uwaga, setUwaga] = useState('')
@@ -49,8 +49,11 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
     const uklad = () => {
       const W = innerWidth, vv = visualViewport, klaw = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0
       const k = karta.current?.getBoundingClientRect(), p = pasek.current?.getBoundingClientRect()
-      const szeroko = W > 760
-      gl.odstepy = szeroko ? { l: (k?.right ?? 0) + 8, t: (p?.bottom ?? 0) - 24, r: 0, b: klaw } : { l: 0, t: (k?.bottom ?? 0) - 4, r: 0, b: klaw }
+      // mapa zajmuje większą z dwóch wolnych części: obok karty albo pod nią
+      const prawa = k?.right ?? 0, gora = p?.bottom ?? 0, H = innerHeight - klaw
+      dolKarty.current = Math.max(dolKarty.current, k?.bottom ?? 0) // karta rośnie po odpowiedzi, a mapa ma przy tym nie skakać
+      const obok = Math.min(W - prawa, H - gora), pod = Math.min(W, H - dolKarty.current)
+      gl.odstepy = obok >= pod && W > 760 ? { l: prawa + 8, t: gora - 24, r: 0, b: klaw } : { l: 0, t: dolKarty.current - 4, r: 0, b: klaw }
       if (klaw > 0) scrollTo(0, 0)
       gl.rysuj()
     }
@@ -82,7 +85,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
   const zacznij = useCallback((t: Tryb) => {
     const gl = g.current
     if (!gl || !mapa) return
-    ostatniTryb = t
+    ostatniTryb = t; dolKarty.current = 0
     gl.stan = {}; gl.cel = null; gl.podpis = null
     setTryb(t); setKoniec(false); setWynik(null); setOgladane(null); setCel(null)
     const p = postep().p

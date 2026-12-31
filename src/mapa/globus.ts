@@ -36,6 +36,8 @@ export class Globus {
   z = 1
   maxZ = 80
   odstepy: Odstepy = { l: 0, t: 0, r: 0, b: 0 }
+  /** false: bez kropek przy małych krajach i bez obwódki wokół celu (globus na ekranie startowym) */
+  kropki = true
   stan: Record<string, Stan> = {}
   cel: string | null = null
   podpis: { t: string; p: [number, number] } | null = null
@@ -190,13 +192,13 @@ export class Globus {
       else if (!cel.punkt) wypelnij(cel, K.cel, K.linia, 1.6)
     }
     for (const f of akt) {
-      if (f === cel || !this.przod(f.p)) continue
+      if (!this.kropki || f === cel || !this.przod(f.p)) continue
       const maly = f.punkt || (!f.linia && Math.sqrt(f.A) * R < 7)
       if (!maly) continue
       const q = this.proj(f.p)!
       c.beginPath(); c.arc(q[0], q[1], f.punkt ? 5 : 3.6, 0, 7); c.fillStyle = kolor(f) ?? K.papier; c.fill(); c.strokeStyle = K.linia; c.lineWidth = f.punkt ? 1.5 : 1; c.stroke()
     }
-    if (cel && this.przod(cel.p)) {
+    if (cel && this.kropki && this.przod(cel.p)) {
       const q = this.proj(cel.p)!
       if (cel.punkt) { c.beginPath(); c.arc(q[0], q[1], 8, 0, 7); c.fillStyle = K.cel; c.fill(); c.strokeStyle = K.linia; c.lineWidth = 2; c.stroke() }
       else if (!cel.linia && Math.sqrt(cel.A) * R < 16) { c.beginPath(); c.arc(q[0], q[1], 17, 0, 7); c.strokeStyle = K.cel; c.lineWidth = 3; c.stroke() }

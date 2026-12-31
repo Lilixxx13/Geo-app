@@ -35,7 +35,7 @@ export function Start() {
   useEffect(() => {
     if (!mapa || !cv.current) return
     const g = new Globus(cv.current, mapa)
-    g.maxZ = 12; g.rot = [-19, -38]; g.z = 1.02
+    g.maxZ = 12; g.kropki = false; g.rot = [-19, -38]; g.z = 1.02
     g.ustawZestaw('panstwa', zestaw(mapa, 'S', 'panstwa'), false)
     const pokaz = (id: string | null) => { const o = id ? mapa.poId.get(id) : null; g.cel = o?.id ?? null; g.podpis = o ? { t: o.n, p: o.p } : null; g.rysuj() }
     g.onTap = (o) => pokaz(o?.id ?? null)
