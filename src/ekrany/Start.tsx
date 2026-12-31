@@ -49,7 +49,7 @@ export function Start() {
         <a className="logo" href="#/">Południk</a>
         <nav aria-label="Działy"><a href="#/mapa/E/panstwa">Mapa</a><a href="#/skaly">Skały</a><a href="#/postep">Postęp</a></nav>
         {konto.stan === 'wylogowany' ? <button className="guzik pusty maly" type="button" onClick={() => void zaloguj()}>Zaloguj przez Google</button>
-          : <a className="guzik pusty maly" href="#/konto">{konto.stan === 'zalogowany' ? 'Twoje konto' : 'Konto'}</a>}
+          : <a className="guzik pusty maly" href="#/konto">{konto.stan === 'zalogowany' || konto.stan === 'bezsieci' ? 'Twoje konto' : 'Konto'}</a>}
       </header>
       <main className="start">
         <div className="lewa">

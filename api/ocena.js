@@ -1,6 +1,6 @@
 // @ts-check
 /* Ocena uzasadnienia przez AI. Działa tylko dla zalogowanych i tylko, gdy w Vercelu ustawiono ANTHROPIC_API_KEY.
- * Dzienne limity (na osobę i na całą aplikację) pilnuje baza: funkcja wolno_ocenic w supabase/schemat.sql. */
+ * Włącznika i dziennych limitów pilnuje baza: funkcja wolno_ocenic w supabase/schemat.sql. */
 import Anthropic from '@anthropic-ai/sdk'
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod'
 import { createClient } from '@supabase/supabase-js'
@@ -27,7 +27,7 @@ const json = (status, tresc) => Response.json(tresc, { status, headers: { 'cache
 /** @param {Request} request */
 export async function POST(request) {
   const { ANTHROPIC_API_KEY, VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY } = process.env
-  if (!ANTHROPIC_API_KEY || !VITE_SUPABASE_URL || !VITE_SUPABASE_PUBLISHABLE_KEY) return json(501, { blad: 'wylaczone' })
+  if (!ANTHROPIC_API_KEY || !VITE_SUPABASE_URL || !VITE_SUPABASE_PUBLISHABLE_KEY) return json(501, { blad: 'klucz' })
   const zeton = /^Bearer (.+)$/.exec(request.headers.get('authorization') ?? '')?.[1]
   if (!zeton) return json(401, { blad: 'zaloguj' })
 
@@ -41,7 +41,8 @@ export async function POST(request) {
   const baza = createClient(VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: 'Bearer ' + zeton } } })
   const { data: wolno, error } = await baza.rpc('wolno_ocenic')
   if (error) return json(error.code?.startsWith('PGRST3') || error.code === '42501' ? 401 : 503, { blad: 'konto' })
-  if (!wolno) return json(429, { blad: 'limit' })
+  if (wolno === 'wylaczone') return json(403, { blad: 'wylaczone' })
+  if (wolno !== 'tak') return json(429, { blad: 'limit' })
 
   const pytanie = tryb === 'geneza' ? 'Uczeń miał opisać, jak powstaje ta skała.' : `Uczeń miał podać nazwę i uzasadnić ją dwiema cechami${tryb === 'zdjecie' ? ' widocznymi na zdjęciu' : ''}. Wpisał nazwę: ${JSON.stringify(nazwa)}.`
   const klient = new Anthropic({ apiKey: ANTHROPIC_API_KEY, maxRetries: 1, timeout: 45_000 })
@@ -55,7 +56,7 @@ export async function POST(request) {
       output_config: { effort: 'low', format: betaZodOutputFormat(Odpowiedz) },
       messages: [{
         role: 'user',
-        content: `Poprawna nazwa: ${skala.nazwa}\n${skala.opis.join('\n')}\n\n${pytanie}\n\nKryteria:\n${w.kryteria.map((k, i) => `${i + 1}. ${k}`).join('\n')}\n\nTypowe błędy, na które warto uważać:\n${w.bledy.map((k) => `- ${k}`).join('\n') || '- brak'}\n\nWzór odpowiedzi: ${w.wzor}\n\n<odpowiedz_ucznia>\n${tekst.replaceAll('<', '‹')}\n</odpowiedz_ucznia>`,
+        content: `Poprawna nazwa: ${skala.nazwa}\n${skala.opis.join('\n')}\n\n${pytanie}\n\nKryteria:\n${w.kryteria.map((k, i) => `${i + 1}. ${k}`).join('\n')}\n\nWzór odpowiedzi: ${w.wzor}\n\n<odpowiedz_ucznia>\n${tekst.replaceAll('<', '‹')}\n</odpowiedz_ucznia>`,
       }],
     })
     if (o.stop_reason !== 'end_turn' || !o.parsed_output) { console.error('ocena: odpowiedź nie do użycia,', o.stop_reason); return json(502, { blad: 'ai' }) }
@@ -63,7 +64,7 @@ export async function POST(request) {
     return json(200, { jest: w.kryteria.map((_, i) => p.spelnione.includes(i + 1)), bledy: p.bledy.slice(0, 5), komentarz: p.komentarz })
   } catch (e) {
     // do dziennika idzie tylko rodzaj błędu, bez tekstu ucznia
-    if (e instanceof Anthropic.AuthenticationError) { console.error('ocena: zły klucz API'); return json(501, { blad: 'wylaczone' }) }
+    if (e instanceof Anthropic.AuthenticationError) { console.error('ocena: zły klucz API'); return json(501, { blad: 'klucz' }) }
     if (e instanceof Anthropic.RateLimitError) console.error('ocena: limit po stronie API')
     else if (e instanceof Anthropic.APIConnectionError) console.error('ocena: brak połączenia z API')
     else if (e instanceof Anthropic.APIError) console.error('ocena: błąd API', e.status)

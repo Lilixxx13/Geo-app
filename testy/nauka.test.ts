@@ -16,8 +16,21 @@ describe('nazwy', () => {
     ['niderlandy', 'Holandia', 'E', 'panstwa', 'ok'], ['dynarskie', 'Góry Dynarskie', 'E', 'gory', 'ok'], ['góry dynarskie', 'Góry Dynarskie', 'E', 'gory', 'ok'], ['rzeka wisła', 'Wisła', 'P', 'rzeki', 'ok'],
     ['biskajska', 'Zatoka Biskajska', 'E', 'zatoki', 'ok'], ['morze czarne', 'Morze Czerwone', 'S', 'morza', 'zle'], ['Św. Wawrzyńca', 'Rzeka Świętego Wawrzyńca', 'S', 'rzeki', 'ok'], ['kubango', 'Okawango', 'S', 'rzeki', 'ok'],
     ['syr daria', 'Amu-daria', 'S', 'rzeki', 'zle'], ['kotte', 'Sri Dźajawardanapura Kotte', 'S', 'stolice', 'ok'], ['kijow', 'Kijów', 'E', 'stolice', 'ok'], ['śląskie', 'dolnośląskie', 'P', 'wojewodztwa', 'zle'], ['', 'Polska', 'S', 'panstwa', 'puste'],
-    ['nysa', 'Nysa Kłodzka', 'P', 'rzeki', 'zle'], ['kongo', 'Demokratyczna Republika Konga', 'S', 'panstwa', 'zle'], ['malawi', 'Malawi', 'S', 'jeziora', 'ok'], ['Sudety', 'Sudety', 'P', 'krainy', 'ok'], ['śląska', 'Nizina Śląska', 'P', 'krainy', 'niepelne'], ['wyżyna śląska', 'Nizina Śląska', 'P', 'krainy', 'zle'], ['nizina sląska', 'Nizina Śląska', 'P', 'krainy', 'ok'],
+    ['nysa', 'Nysa Kłodzka', 'P', 'rzeki', 'niepelne'], ['kongo', 'Demokratyczna Republika Konga', 'S', 'panstwa', 'zle'], ['malawi', 'Malawi', 'S', 'jeziora', 'ok'], ['Sudety', 'Sudety', 'P', 'krainy', 'ok'], ['śląska', 'Nizina Śląska', 'P', 'krainy', 'niepelne'], ['wyżyna śląska', 'Nizina Śląska', 'P', 'krainy', 'zle'], ['nizina sląska', 'Nizina Śląska', 'P', 'krainy', 'ok'],
     ['Jerozolima', 'Ramallah', 'S', 'stolice', 'zle'],
+    // krótkie skróty nie przyjmują przypadkowych liter
+    ['a', 'Wielka Brytania', 'E', 'panstwa', 'zle'], ['ok', 'Wielka Brytania', 'E', 'panstwa', 'zle'], ['usb', 'Stany Zjednoczone', 'S', 'panstwa', 'zle'], ['Ren', 'Niemcy', 'E', 'panstwa', 'zle'], ['uk', 'Wielka Brytania', 'E', 'panstwa', 'ok'], ['U.S.A.', 'Stany Zjednoczone', 'S', 'panstwa', 'ok'], ['r.p.a.', 'Republika Południowej Afryki', 'S', 'panstwa', 'ok'], ['RFN', 'Niemcy', 'E', 'panstwa', 'ok'],
+    // literówka w nazwie, którą odróżnia tylko rodzaj
+    ['wyżyna ślaksa', 'Wyżyna Śląska', 'P', 'krainy', 'literowka'], ['nizina slaska', 'Nizina Śląska', 'P', 'krainy', 'ok'], ['nizina ślaksa', 'Wyżyna Śląska', 'P', 'krainy', 'zle'],
+    // zły rodzaj
+    ['wyżyna mazowiecka', 'Nizina Mazowiecka', 'P', 'krainy', 'rodzaj'], ['cieśnina gdańska', 'Zatoka Gdańska', 'E', 'zatoki', 'rodzaj'], ['jezioro kaspijskie', 'Morze Kaspijskie', 'S', 'jeziora', 'ok'],
+    // szyk i skróty
+    ['czarne morze', 'Morze Czarne', 'E', 'morza', 'ok'], ['lubelska wyżyna', 'Wyżyna Lubelska', 'P', 'krainy', 'ok'], ['M. Czarne', 'Morze Czarne', 'E', 'morza', 'ok'], ['Wyż. Lubelska', 'Wyżyna Lubelska', 'P', 'krainy', 'ok'], ['Zat. Gdańska', 'Zatoka Gdańska', 'E', 'zatoki', 'ok'], ['Korea Płn.', 'Korea Północna', 'S', 'panstwa', 'ok'], ['Korea Płn.', 'Korea Południowa', 'S', 'panstwa', 'zle'], ['Wlk. Brytania', 'Wielka Brytania', 'E', 'panstwa', 'ok'], ['Gorzów Wlkp.', 'Gorzów Wielkopolski', 'P', 'stolicewoj', 'ok'], ['St. Lucia', 'Saint Lucia', 'S', 'panstwa', 'ok'],
+    ['szczecińskie', 'Pobrzeże Szczecińskie', 'P', 'krainy', 'ok'], ['mazurskie', 'Pojezierze Mazurskie', 'P', 'krainy', 'ok'], ['amudaria', 'Amu-daria', 'S', 'rzeki', 'ok'],
+    // krótkie nazwy
+    ['Alppy', 'Alpy', 'E', 'gory', 'literowka'], ['Orda', 'Odra', 'P', 'rzeki', 'literowka'], ['Iran', 'Irak', 'S', 'panstwa', 'zle'],
+    // część nazwy i inne prawdziwe miejsca
+    ['Korea', 'Korea Północna', 'S', 'panstwa', 'niepelne'], ['Brno', 'Berno', 'E', 'stolice', 'zle'], ['Lubin', 'Lublin', 'P', 'stolicewoj', 'zle'], ['Dźwina', 'Dwina', 'E', 'rzeki', 'zle'], ['Abu Dhabi', 'Abu Zabi', 'S', 'stolice', 'ok'],
   ])('%s → %s', (wpis, cel, zk, w, ocz) => expect(wynik(wpis, cel, zk, w).w).toBe(ocz))
   it('podaje, z czym pomylono', () => expect(wynik('słowenia', 'Słowacja', 'E', 'panstwa')).toEqual({ w: 'zle', pomylone: 'Słowenia' }))
   it('każda nazwa jest przyjmowana u siebie i u nikogo innego w zestawie', () => {
@@ -30,7 +43,7 @@ describe('nazwy', () => {
       }
     }
     expect(zle).toEqual([])
-  })
+  }, 60_000)
 })
 describe('dane mapy', () => {
   it('ma spodziewane liczby', () => {

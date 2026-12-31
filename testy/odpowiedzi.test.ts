@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { poId } from '../src/skaly/dane.ts'
-import { ocenUzasadnienie } from '../src/skaly/ocena.ts'
+import '../src/skaly/slownik.ts'
+import { ocen } from '../src/skaly/ocena.ts'
 
 /* Zdania pisane tak, jak pisze uczeń: skała, zadanie, tekst, najmniej punktów, najwięcej punktów, czy jest błąd rzeczowy */
 const ZDANIA: [string, 'cechy' | 'gen', string, number, number, number][] = [
@@ -79,7 +80,7 @@ const ZDANIA: [string, 'cechy' | 'gen', string, number, number, number][] = [
   ['glina', 'gen', 'lądolód zostawił osad po stopieniu', 1, 9, 0],
   ['tuf', 'gen', 'popiół wulkaniczny opadł i został sprasowany', 2, 9, 0],
   ['granit', 'cechy', 'kryształy widać dopiero pod mikroskopem', 0, 1, 1],
-  ['pumeks', 'cechy', 'w porównaniu do granitu jest ciemny', 0, 0, 0],
+  ['pumeks', 'cechy', 'w porównaniu do granitu jest ciemny', 0, 0, 1],
   ['granit', 'gen', 'magma wylała się podczas erupcji i szybko zastygła', 0, 0, 1],
   ['gips', 'cechy', 'białe przezroczyste kryształy, miękkie', 2, 9, 0],
   ['kwarc', 'cechy', 'przezroczyste kryształy w kształcie słupków', 2, 9, 0],
@@ -110,7 +111,7 @@ const ZDANIA: [string, 'cechy' | 'gen', string, number, number, number][] = [
 ]
 it.each(ZDANIA)('%s, %s: %s', (id, pole, tekst, min, max, blad) => {
   const s = poId.get(id)!
-  const o = ocenUzasadnienie(tekst, s[pole], pole === 'gen' ? s.genBledy : s.bledy, 2), n = o.jest.filter(Boolean).length
+  const o = ocen(tekst, s, pole === 'gen' ? 'geneza' : 'cechy'), n = o.jest.filter(Boolean).length
   expect(n).toBeGreaterThanOrEqual(min)
   expect(n).toBeLessThanOrEqual(max)
   expect(o.bledy.length > 0).toBe(!!blad)

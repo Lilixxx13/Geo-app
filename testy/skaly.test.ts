@@ -3,15 +3,16 @@ import { describe, expect, it } from 'vitest'
 import { plik } from '../dane/kryteria.ts'
 import { sprawdzNazwe } from '../src/nauka/nazwy.ts'
 import { SKALY, poId } from '../src/skaly/dane.ts'
-import { ocenUzasadnienie } from '../src/skaly/ocena.ts'
+import '../src/skaly/slownik.ts'
+import { ocen } from '../src/skaly/ocena.ts'
 
-const cechy = (id: string, t: string) => { const s = poId.get(id)!; return ocenUzasadnienie(t, s.cechy, s.bledy, 2) }
-const gen = (id: string, t: string) => { const s = poId.get(id)!; return ocenUzasadnienie(t, s.gen, s.genBledy, 2) }
+const zal = (t: string, id: string, tryb: 'cechy' | 'geneza') => { const o = ocen(t, poId.get(id)!, tryb); return { ...o, zaliczone: !o.bledy.length && o.jest.filter(Boolean).length >= 2 } }
+const cechy = (id: string, t: string) => zal(t, id, 'cechy'), gen = (id: string, t: string) => zal(t, id, 'geneza')
 
 describe('wzory odpowiedzi', () => {
   it.each(SKALY.map((s) => [s.id, s] as const))('%s: wzór zalicza się bez błędów', (_, s) => {
-    const o = ocenUzasadnienie(s.wz, s.cechy, s.bledy, 2); expect(o.bledy).toEqual([]); expect(o.zaliczone, JSON.stringify(o)).toBe(true)
-    if (s.gen.length) { const p = ocenUzasadnienie(s.genWz, s.gen, s.genBledy, s.gen.length); expect(p.bledy).toEqual([]); expect(p.jest.filter(Boolean).length, s.genWz + JSON.stringify(p.jest)).toBe(s.gen.length) }
+    const o = cechy(s.id, s.wz); expect(o.bledy).toEqual([]); expect(o.zaliczone, JSON.stringify(o)).toBe(true)
+    if (s.gen.length) { const p = gen(s.id, s.genWz); expect(p.bledy).toEqual([]); expect(p.jest.filter(Boolean).length, s.genWz + JSON.stringify(p.jest)).toBe(s.gen.length) }
   })
 })
 describe('uzasadnienia pisane po ludzku', () => {
@@ -30,11 +31,11 @@ describe('uzasadnienia pisane po ludzku', () => {
     ['wegiel-kamienny', 'Szczątki roślin rozkładały się bez dostępu tlenu pod dużym ciśnieniem', true], ['less', 'Nawiany przez wiatr na przedpolu lądolodu', true], ['less', 'naniesiony przez rzekę', false], ['sol', 'odparowanie wody morskiej i wytrącanie się soli', true],
     ['zlepieniec', 'cementacja żwiru', true], ['gnejs', 'metamorfizm granitu', true],
   ])('powstanie, %s: %s → %s', (id, t, ok) => expect(gen(id, t).zaliczone, JSON.stringify(gen(id, t))).toBe(ok))
-  it('pusty tekst nic nie zalicza', () => { for (const s of SKALY) expect(ocenUzasadnienie('  ', s.cechy, s.bledy, 1).zaliczone).toBe(false) })
+  it('pusty tekst nic nie zalicza', () => { for (const s of SKALY) expect(cechy(s.id, '  ').jest).not.toContain(true) })
   it('wzór innej skały zwykle nie przechodzi', () => {
     let przeszlo = 0, razem = 0
-    for (const a of SKALY) for (const b of SKALY) if (a.g !== b.g) { razem++; if (ocenUzasadnienie(b.wz, a.cechy, a.bledy, 2).zaliczone) przeszlo++ }
-    expect(przeszlo / razem).toBeLessThan(0.08)
+    for (const a of SKALY) for (const b of SKALY) if (a.g !== b.g) { razem++; if (cechy(a.id, b.wz).zaliczone) przeszlo++ }
+    expect(przeszlo / razem).toBeLessThan(0.02)
   })
 })
 it('nazwy skał nie wchodzą sobie w drogę', () => {

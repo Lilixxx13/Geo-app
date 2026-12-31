@@ -2,9 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import { sprawdzNazwe } from '../nauka/nazwy.ts'
 import { ulozKolejke } from '../nauka/powtorki.ts'
 import { postep, zapiszOdpowiedz } from '../nauka/zapis.ts'
-import { ocenaAI, type OcenaAI } from '../skaly/ai.ts'
+import { aiGotowa, ocenaAI, useAI, ustawZgode, type OcenaAI } from '../skaly/ai.ts'
 import { NAZWY_GRUP, POTRZEBA, SKALY, ZDJECIA, poId, wymagania, type Grupa, type Skala, type Tryb, type Zdjecie } from '../skaly/dane.ts'
-import { ocenUzasadnienie } from '../skaly/ocena.ts'
+import { ocen } from '../skaly/ocena.ts'
+import '../skaly/slownik.ts'
 import { Powrot } from './wspolne.tsx'
 
 const TRYBY: [Tryb, string][] = [['zdjecie', 'Rozpoznaj po wyglądzie'], ['cechy', 'Rozpoznaj po cechach'], ['geneza', 'Opisz powstanie']]
@@ -21,7 +22,7 @@ export function EkranSkal() {
   const kolejka = useRef<string[]>([]), [runda, setRunda] = useState({ ile: 0, zrobione: 0 })
   const [cel, setCel] = useState<{ s: Skala; foto?: Zdjecie } | null>(null)
   const [nazwa, setNazwa] = useState(''), [tekst, setTekst] = useState(''), [wynik, setWynik] = useState<Wynik | null>(null), [uwaga, setUwaga] = useState('')
-  const [ai, setAi] = useState<OcenaAI | 'czekam' | 'limit' | 'blad' | null>(null)
+  const [ai, setAi] = useState<OcenaAI | 'czekam' | 'limit' | 'klucz' | 'blad' | null>(null), stanAI = useAI()
   /** Odpowiedź czeka na zapis, dopóki można poprawić listę; zapisuje się przy przejściu dalej i przy wyjściu z ekranu. */
   const doZapisu = useRef<(() => void) | null>(null)
   const przerwij = useRef<AbortController | null>(null), gora = useRef<HTMLDivElement>(null)
@@ -49,20 +50,23 @@ export function EkranSkal() {
     if (tryb !== 'geneza') {
       const r = sprawdzNazwe(nazwa, s, SKALY)
       if (!nieWiem && r.w === 'puste') { setUwaga('Najpierw wpisz nazwę albo wybierz „Nie wiem”.'); return }
+      if (!nieWiem && r.w === 'niepelne') { setUwaga('Dobry początek, ale to nie cała nazwa. Dopisz resztę.'); return }
       nazwaOk = !nieWiem && (r.w === 'ok' || r.w === 'literowka')
       if (!nazwaOk && r.w === 'zle' && r.pomylone) pomylone = SKALY.find((x) => x.n === r.pomylone)?.id
       tytul = nazwaOk ? `Dobrze, to ${s.n.toLowerCase()}` : `To ${s.n.toLowerCase()}`
       opis = (r.w === 'literowka' ? 'Uwaga na pisownię. ' : !nazwaOk && nazwa.trim() ? `Twoja odpowiedź: ${nazwa.trim()}. ` : '') + `To ${NAZWY_GRUP[s.g]}.`
     } else if (!nieWiem && !tekst.trim()) { setUwaga('Najpierw napisz, jak powstaje, albo wybierz „Nie wiem”.'); return }
-    const o = ocenUzasadnienie(tekst, wym.kryteria, wym.bledy, POTRZEBA)
+    const o = ocen(tekst, s, tryb)
     setUwaga('')
     setWynik({ nazwaOk, tytul, opis, pomylone, bledy: o.bledy, zaznaczone: o.jest })
     gora.current?.scrollIntoView({ block: 'nearest' })
-    if (tekst.trim()) {
-      const c = new AbortController()
-      przerwij.current = c; setAi('czekam')
-      void ocenaAI(s.id, tryb, nazwa, tekst, c.signal).then((x) => { if (!c.signal.aborted) setAi(x) })
-    }
+    if (stanAI.zgoda) zapytajAI()
+  }
+  const zapytajAI = () => {
+    if (!s || !tekst.trim() || !aiGotowa()) return
+    const c = new AbortController()
+    przerwij.current = c; setAi('czekam')
+    void ocenaAI(s.id, tryb, nazwa, tekst, c.signal).then((x) => { if (!c.signal.aborted) setAi(x) })
   }
   const punkty = wynik ? wynik.zaznaczone.filter(Boolean).length : 0
   const uzasOk = !!wynik && !wynik.bledy.length && punkty >= POTRZEBA, zaliczone = !!wynik && wynik.nazwaOk && uzasOk
@@ -118,10 +122,17 @@ export function EkranSkal() {
                   <p className="cicho">Zaznaczone jest to, co widać w Twoim tekście. Jeśli czegoś brakuje, dotknij i popraw.</p>
                   <div className="punkty">{wym.kryteria.map((k, i) => <button key={k.t} type="button" aria-pressed={wynik.zaznaczone[i]} onClick={() => setWynik({ ...wynik, zaznaczone: wynik.zaznaczone.map((x, j) => (j === i ? !x : x)) })}><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5l3.4 3.4L13 5" /></svg></span><span>{k.t}</span></button>)}</div>
                 </div>
+                {!ai && stanAI.zgoda === null && tekst.trim() && aiGotowa() && (
+                  <div className="ocena-ai sekcja">
+                    <strong>Chcesz też ocenę AI?</strong>
+                    <p>AI przeczyta Twoje uzasadnienie i podpowie, co dopisać. Tekst trafi wtedy do firmy Anthropic, bez imienia i adresu. Możesz to później zmienić na ekranie Konto.</p>
+                    <div className="wybor"><button type="button" onClick={() => { ustawZgode(true); zapytajAI() }}>Tak, włącz</button><button type="button" onClick={() => ustawZgode(false)}>Nie, dziękuję</button></div>
+                  </div>
+                )}
                 {ai && (
                   <div className="ocena-ai sekcja" role="status">
                     <strong>Ocena AI</strong>
-                    <p>{ai === 'czekam' ? 'AI czyta Twój tekst. Nie musisz czekać, możesz iść dalej.' : ai === 'limit' ? 'Dzisiejszy limit ocen AI jest wykorzystany. Ocena powyżej działa bez niego.' : ai === 'blad' ? 'AI teraz nie odpowiada. Ocena powyżej działa bez niej.' : ai.komentarz}</p>
+                    <p>{ai === 'czekam' ? 'AI czyta Twój tekst. Nie musisz czekać, możesz iść dalej.' : ai === 'limit' ? 'Dzisiejszy limit ocen AI jest wykorzystany. Ocena powyżej działa bez niego.' : ai === 'klucz' ? 'Tylko Ty to widzisz: w Vercelu brakuje klucza ANTHROPIC_API_KEY albo klucz jest nieprawidłowy.' : ai === 'blad' ? 'AI teraz nie odpowiada. Ocena powyżej działa bez niej.' : ai.komentarz}</p>
                     {aiInaczej && <div className="wybor"><button type="button" onClick={wgAI}>Popraw listę według AI</button></div>}
                   </div>
                 )}

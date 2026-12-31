@@ -5,5 +5,5 @@
     "skipLibCheck": true, "isolatedModules": true, "noEmit": true, "resolveJsonModule": true, "allowImportingTsExtensions": true, "allowJs": true,
     "types": ["vite/client", "node", "vite-plugin-pwa/client"]
   },
-  "include": ["src", "api", "testy", "dane/kryteria.ts", "vite.config.ts"]
+  "include": ["src", "api", "testy", "dane/kryteria.ts", "dane/zwykle.ts", "vite.config.ts"]
 }

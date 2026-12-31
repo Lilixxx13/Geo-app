@@ -15,22 +15,12 @@ export default {
     "Widać kwarc, skalenie i ciemny łyszczyk (biotyt)",
     "Ziarna ułożone bezładnie, bez warstw i smug"
    ],
-   "bledy": [
-    "Ta skała ma strukturę jawnokrystaliczną, a nie skrytokrystaliczną",
-    "W tej skale nie ma warstw ani smug, ziarna leżą bezładnie",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała ma strukturę jawnokrystaliczną: gołym okiem widać ziarna kwarcu, skaleni i ciemnych łyszczyków. Ziarna są ułożone bezładnie, bez warstw."
   },
   "geneza": {
    "kryteria": [
     "Magma krzepnie pod powierzchnią Ziemi",
     "Stygnie powoli, więc duże kryształy zdążyły urosnąć"
-   ],
-   "bledy": [
-    "To skała głębinowa, więc magma stygła powoli, a nie szybko",
-    "Ta skała nie powstała na powierzchni z lawy",
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Magma krzepła głęboko pod powierzchnią Ziemi. Stygła powoli, dlatego kryształy zdążyły urosnąć."
   }
@@ -50,22 +40,12 @@ export default {
     "Nie zawiera kwarcu albo ma go bardzo mało",
     "Dużo skaleni i ciemnych amfiboli"
    ],
-   "bledy": [
-    "Ta skała ma strukturę jawnokrystaliczną, a nie skrytokrystaliczną",
-    "W tej skale nie ma warstw ani smug, ziarna leżą bezładnie",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała ma strukturę jawnokrystaliczną. Zawiera głównie skalenie i ciemne amfibole. Od granitu różni się tym, że nie ma w niej kwarcu."
   },
   "geneza": {
    "kryteria": [
     "Magma krzepnie pod powierzchnią Ziemi",
     "Stygnie powoli, więc duże kryształy zdążyły urosnąć"
-   ],
-   "bledy": [
-    "To skała głębinowa, więc magma stygła powoli, a nie szybko",
-    "Ta skała nie powstała na powierzchni z lawy",
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Magma uboga w krzemionkę krzepła pod powierzchnią Ziemi. Stygła powoli, dlatego kryształy zdążyły urosnąć."
   }
@@ -84,22 +64,12 @@ export default {
     "Czarno-biały wygląd: jasne plagioklazy i ciemne amfibole",
     "Ziarna ułożone bezładnie, bez warstw i smug"
    ],
-   "bledy": [
-    "Ta skała ma strukturę jawnokrystaliczną, a nie skrytokrystaliczną",
-    "W tej skale nie ma warstw ani smug, ziarna leżą bezładnie",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała ma strukturę jawnokrystaliczną. Widać jasne plagioklazy wymieszane z ciemnymi amfibolami, a ziarna leżą bezładnie."
   },
   "geneza": {
    "kryteria": [
     "Magma krzepnie pod powierzchnią Ziemi",
     "Stygnie powoli, więc duże kryształy zdążyły urosnąć"
-   ],
-   "bledy": [
-    "To skała głębinowa, więc magma stygła powoli, a nie szybko",
-    "Ta skała nie powstała na powierzchni z lawy",
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Magma krzepła głęboko pod powierzchnią Ziemi. Stygła powoli, dlatego kryształy są duże."
   }
@@ -120,22 +90,12 @@ export default {
     "Nie zawiera kwarcu",
     "Zawiera plagioklazy"
    ],
-   "bledy": [
-    "Ta skała ma strukturę jawnokrystaliczną, a nie skrytokrystaliczną",
-    "W tej skale nie ma warstw ani smug, ziarna leżą bezładnie",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała jest ciemna i ma strukturę jawnokrystaliczną. Zbudowana jest z piroksenów i plagioklazów, nie zawiera kwarcu."
   },
   "geneza": {
    "kryteria": [
     "Magma krzepnie pod powierzchnią Ziemi",
     "Stygnie powoli, więc duże kryształy zdążyły urosnąć"
-   ],
-   "bledy": [
-    "To skała głębinowa, więc magma stygła powoli, a nie szybko",
-    "Ta skała nie powstała na powierzchni z lawy",
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Zasadowa magma krzepła głęboko pod powierzchnią Ziemi. Stygła powoli, dlatego kryształy są duże."
   }
@@ -155,21 +115,12 @@ export default {
     "Czarna lub ciemnoszara barwa",
     "Pęka na słupy (cios słupowy)"
    ],
-   "bledy": [
-    "Kryształów tej skały nie widać gołym okiem",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała jest czarna i ma strukturę skrytokrystaliczną, więc ziaren nie widać gołym okiem. W odsłonięciu tworzy wielokątne słupy."
   },
   "geneza": {
    "kryteria": [
     "Lawa wydostaje się na powierzchnię Ziemi",
     "Zastyga szybko, więc kryształy nie zdążyły urosnąć"
-   ],
-   "bledy": [
-    "To skała wylewna, więc zastygała szybko, a nie powoli",
-    "Ta skała nie powstała głęboko pod ziemią",
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Lawa wypłynęła na powierzchnię Ziemi. Zastygła szybko, dlatego kryształy są bardzo małe."
   }
@@ -188,18 +139,12 @@ export default {
     "Szara barwa tła",
     "Widać kryształy plagioklazów lub amfiboli"
    ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała ma strukturę porfirową: w szarym, drobnym tle tkwią większe kryształy plagioklazów i amfiboli."
   },
   "geneza": {
    "kryteria": [
     "Lawa wydostaje się na powierzchnię Ziemi",
     "Zastyga szybko, więc kryształy nie zdążyły urosnąć"
-   ],
-   "bledy": [
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Lawa wydostała się na powierzchnię lub zatrzymała tuż pod nią. Zastygła szybko, a duże kryształy powstały wcześniej, jeszcze w głębi."
   }
@@ -218,18 +163,12 @@ export default {
     "Czerwonawa lub brunatna barwa",
     "Większe kryształy to skalenie i kwarc"
    ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała ma strukturę porfirową: w drobnym, czerwonobrunatnym tle widać pojedyncze większe kryształy skaleni i kwarcu."
   },
   "geneza": {
    "kryteria": [
     "Duże kryształy zaczęły rosnąć powoli w głębi",
     "Reszta lawy zastygła szybko na powierzchni"
-   ],
-   "bledy": [
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Najpierw w głębi powoli wyrosły duże kryształy. Potem lawa wydostała się na powierzchnię i reszta zastygła szybko."
   }
@@ -248,10 +187,6 @@ export default {
     "Bardzo lekka, pływa po wodzie",
     "Jasna barwa"
    ],
-   "bledy": [
-    "Pumeks jest lekki, a nie ciężki",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała jest jasna, bardzo porowata i tak lekka, że pływa po wodzie."
   },
   "geneza": {
@@ -259,11 +194,6 @@ export default {
     "Powstaje z lawy silnie nasyconej gazami podczas wybuchu wulkanu",
     "Zastyga szybko, więc kryształy nie zdążyły urosnąć",
     "Uchodzące gazy zostawiają pęcherzyki"
-   ],
-   "bledy": [
-    "To skała wylewna, więc zastygała szybko, a nie powoli",
-    "Ta skała nie powstała głęboko pod ziemią",
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Podczas wybuchu wulkanu z lawy gwałtownie uchodzą gazy i ją spieniają. Lawa zastyga tak szybko, że pęcherzyki zostają w skale."
   }
@@ -282,21 +212,12 @@ export default {
     "Przełam muszlowy i ostre krawędzie",
     "Czarna barwa i silny połysk"
    ],
-   "bledy": [
-    "W obsydianie nie ma kryształów",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała ma strukturę szklistą, bez kryształów. Jest czarna, błyszczy i pęka z przełamem muszlowym o ostrych krawędziach."
   },
   "geneza": {
    "kryteria": [
     "Lawa wydostaje się na powierzchnię Ziemi",
     "Zastyga szybko, więc kryształy nie zdążyły urosnąć"
-   ],
-   "bledy": [
-    "To skała wylewna, więc zastygała szybko, a nie powoli",
-    "Ta skała nie powstała głęboko pod ziemią",
-    "To skała magmowa, a nie osadowa ani przeobrażona"
    ],
    "wzor": "Lawa bogata w krzemionkę wydostała się na powierzchnię. Zastygła tak szybko, że kryształy nie zdążyły powstać."
   }
@@ -315,16 +236,12 @@ export default {
     "Jest porowata i lekka",
     "Jest dość miękka"
    ],
-   "bledy": [],
    "wzor": "Skała jest lekka i porowata. Widać w niej popiół z okruchami wulkanicznymi, dość miękka."
   },
   "geneza": {
    "kryteria": [
     "Wulkan wyrzuca popiół i okruchy",
     "Materiał opada, gromadzi się i zostaje scementowany"
-   ],
-   "bledy": [
-    "Tuf nie powstaje z płynnej lawy, tylko z popiołu"
    ],
    "wzor": "Podczas erupcji wulkan wyrzuca popiół i okruchy skał. Materiał opada na ziemię, a potem zostaje scementowany."
   }
@@ -343,18 +260,12 @@ export default {
     "Okruchy są obtoczone",
     "Jest luźna: ziarna nie są ze sobą sklejone"
    ],
-   "bledy": [
-    "Żwir jest luźny, a sklejony nazywa się zlepieńcem"
-   ],
    "wzor": "Okruchy są większe niż 2 mm i zaokrąglone. Skała jest luźna, bo okruchy nie są sklejone spoiwem."
   },
   "geneza": {
    "kryteria": [
     "Najpierw starsze skały wietrzeją i są niszczone",
     "Woda niesie okruchy, obtacza je i odkłada"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Starsze skały wietrzeją i rozpadają się na okruchy. Rzeka niesie je, obtacza i odkłada tam, gdzie płynie wolniej."
   }
@@ -373,19 +284,12 @@ export default {
     "Jest luźna: ziarna nie są ze sobą sklejone",
     "Składa się głównie z kwarcu"
    ],
-   "bledy": [
-    "Piasek jest luźny, a sklejony nazywa się piaskowcem",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała składa się z drobnych ziaren, głównie kwarcu, mniejszych niż 2 mm. Jest luźna i się przesypuje."
   },
   "geneza": {
    "kryteria": [
     "Najpierw starsze skały wietrzeją i są niszczone",
     "Woda, wiatr lub lądolód przenoszą ziarna i je odkładają"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Starsze skały wietrzeją i kruszą się. Woda i wiatr przenoszą ziarna, a potem je odkładają."
   }
@@ -405,18 +309,12 @@ export default {
     "Okruchy są zaokrąglone",
     "Okruchy są zlepione spoiwem"
    ],
-   "bledy": [
-    "Okruchy zlepieńca są sklejone, a nie luźne"
-   ],
    "wzor": "Widać duże, zaokrąglone okruchy różnych skał, które są zlepione spoiwem."
   },
   "geneza": {
    "kryteria": [
     "Woda obtacza okruchy skał i odkłada żwir",
     "Okruchy zostają ściśnięte i sklejone spoiwem (diageneza)"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Rzeka niesie okruchy skał, obtacza je i odkłada jako żwir. Potem osad zostaje ściśnięty i scementowany spoiwem."
   }
@@ -437,18 +335,12 @@ export default {
     "Składa się głównie z kwarcu",
     "Bywa warstwowana"
    ],
-   "bledy": [
-    "Ziarna piaskowca są sklejone, a nie luźne"
-   ],
    "wzor": "Widać drobne ziarna piasku, głównie kwarcu, które są sklejone spoiwem."
   },
   "geneza": {
    "kryteria": [
     "Woda lub wiatr odkłada piasek",
     "Okruchy zostają ściśnięte i sklejone spoiwem (diageneza)"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Woda lub wiatr odkłada warstwy piasku. Kolejne osady ściskają je, a spoiwo cementuje ziarna w twardą skałę."
   }
@@ -468,16 +360,12 @@ export default {
     "Dzieli się na cienkie warstewki",
     "Prawie nie przepuszcza wody"
    ],
-   "bledy": [],
    "wzor": "Ziarna są tak drobne, że ich nie widać. Skała jest miękka i dzieli się na cienkie warstewki."
   },
   "geneza": {
    "kryteria": [
     "Najdrobniejsze cząstki opadają na dno spokojnej wody",
     "Okruchy zostają ściśnięte i sklejone spoiwem (diageneza)"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Najdrobniejsze cząstki opadają na dno spokojnego zbiornika. Kolejne osady ściskają je i zamieniają w skałę."
   }
@@ -498,19 +386,12 @@ export default {
     "Tworzy pionowe ściany i wąwozy",
     "Burzy się pod wpływem kwasu solnego, bo zawiera węglan wapnia"
    ],
-   "bledy": [
-    "Less odłożył wiatr, a nie rzeka ani morze"
-   ],
    "wzor": "Skała jest żółtawa i składa się z drobnego pyłu. W odsłonięciu tworzy pionowe ściany."
   },
   "geneza": {
    "kryteria": [
     "Wiatr wywiewa pył i go przenosi",
     "Działo się to w zimnym, suchym klimacie na przedpolu lądolodu"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona",
-    "Less odłożył wiatr, a nie rzeka ani morze"
    ],
    "wzor": "W zimnym, suchym klimacie na przedpolu lądolodu wiatr wywiewał pył. Potem osadzał go grubą warstwą."
   }
@@ -530,18 +411,12 @@ export default {
     "Nie widać warstw",
     "Po zwilżeniu jest plastyczna"
    ],
-   "bledy": [
-    "Glina lodowcowa jest niewysortowana"
-   ],
    "wzor": "Okruchy różnej wielkości są wymieszane i niewysortowane. W drobnym materiale tkwią kamienie i głazy, nie widać warstw."
   },
   "geneza": {
    "kryteria": [
     "Materiał przyniósł lądolód",
     "Osadził go, gdy topniał"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Lądolód przyniósł okruchy różnej wielkości. Gdy topniał, zostawił je wymieszane na miejscu."
   }
@@ -562,18 +437,12 @@ export default {
     "Jasna barwa",
     "Ulega krasowieniu"
    ],
-   "bledy": [
-    "Ta skała burzy się z kwasem solnym"
-   ],
    "wzor": "Skała burzy się pod wpływem kwasu solnego, bo zawiera węglan wapnia. Jest jasna i widać w niej muszle."
   },
   "geneza": {
    "kryteria": [
     "Powstaje na dnie morza ze szkieletów i muszli organizmów",
     "Szczątki gromadzą się na dnie zbiornika i ulegają scementowaniu"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Na dnie ciepłego, płytkiego morza gromadziły się muszle i szkielety organizmów. Potem osad został scementowany."
   }
@@ -594,18 +463,12 @@ export default {
     "Burzy się pod wpływem kwasu solnego, bo zawiera węglan wapnia",
     "Drobnoziarnista: ziaren nie widać"
    ],
-   "bledy": [
-    "Ta skała burzy się z kwasem solnym"
-   ],
    "wzor": "Skała jest biała, miękka i brudzi palce. Burzy się pod wpływem kwasu solnego."
   },
   "geneza": {
    "kryteria": [
     "Powstaje na dnie morza ze szkieletów i muszli organizmów",
     "Szczątki gromadzą się na dnie zbiornika i ulegają scementowaniu"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Na dnie morza gromadziły się mikroskopijne szkielety planktonu zbudowane z węglanu wapnia. Osad został tylko lekko ściśnięty."
   }
@@ -626,9 +489,6 @@ export default {
     "Jest krucha i lekka",
     "Pali się"
    ],
-   "bledy": [
-    "Węgiel kamienny jest czarny, a brunatny jest węgiel brunatny"
-   ],
    "wzor": "Skała jest czarna, błyszczy, jest krucha i lekka."
   },
   "geneza": {
@@ -636,9 +496,6 @@ export default {
     "Powstaje ze szczątków roślin",
     "Szczątki rozkładają się bez dostępu tlenu, na przykład na podmokłym terenie",
     "Pod grubą warstwą osadów, w wysokim ciśnieniu i temperaturze, następuje uwęglenie"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Szczątki roślin z podmokłych lasów karbonu rozkładały się bez dostępu tlenu. Przykryły je grube osady i w wysokim ciśnieniu nastąpiło uwęglenie."
   }
@@ -659,9 +516,6 @@ export default {
     "Widać fragmenty drewna",
     "Jest krucha i lekka"
    ],
-   "bledy": [
-    "Węgiel brunatny jest matowy, a nie błyszczący"
-   ],
    "wzor": "Skała jest brunatna i matowa. Widać w niej fragmenty drewna."
   },
   "geneza": {
@@ -669,9 +523,6 @@ export default {
     "Powstaje ze szczątków roślin",
     "Szczątki rozkładają się bez dostępu tlenu, na przykład na podmokłym terenie",
     "Pod warstwą osadów rozpoczyna się uwęglenie"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Szczątki roślin na podmokłym terenie rozkładały się bez dostępu tlenu. Przykryły je młodsze osady i zaczęło się uwęglenie."
   }
@@ -690,16 +541,12 @@ export default {
     "Brązowa barwa",
     "Gąbczasta, chłonie wodę"
    ],
-   "bledy": [],
    "wzor": "Skała jest brązowa, włóknista i gąbczasta. Widać w niej resztki roślin."
   },
   "geneza": {
    "kryteria": [
     "Powstaje ze szczątków roślin",
     "Szczątki rozkładają się bez dostępu tlenu, na przykład na podmokłym terenie"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Szczątki roślin gromadzą się na podmokłym terenie. Rozkładają się tylko częściowo, bo brakuje tlenu."
   }
@@ -721,18 +568,12 @@ export default {
     "Łatwo rozpuszcza się w wodzie",
     "Pęka na sześciany"
    ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała ma słony smak, rozpuszcza się w wodzie i pęka na sześciany."
   },
   "geneza": {
    "kryteria": [
     "Woda morska lub słonego jeziora paruje",
     "Rozpuszczona substancja wytrąca się i osadza na dnie"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "W gorącym klimacie woda morska silnie parowała. Stężenie soli rosło, aż zaczęła się ona wytrącać i osadzać na dnie."
   }
@@ -753,18 +594,12 @@ export default {
     "Nie burzy się pod wpływem kwasu solnego",
     "Kryształy w kształcie jaskółczych ogonów"
    ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała jest miękka, daje się zarysować paznokciem. Nie burzy się pod wpływem kwasu solnego."
   },
   "geneza": {
    "kryteria": [
     "Woda morska lub słonego jeziora paruje",
     "Rozpuszczona substancja wytrąca się i osadza na dnie"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Woda płytkiego, zamkniętego morza parowała. Rozpuszczony siarczan wapnia wytrącał się i osadzał na dnie."
   }
@@ -784,18 +619,12 @@ export default {
     "Zawiera magnez",
     "Trochę twardsza od wapienia"
    ],
-   "bledy": [
-    "Dolomit reaguje z zimnym kwasem słabo, silnie burzy się wapień"
-   ],
    "wzor": "Z zimnym kwasem solnym skała reaguje słabo, dopiero po sproszkowaniu wyraźnie. Zawiera magnez i jest trochę twardsza od wapienia."
   },
   "geneza": {
    "kryteria": [
     "Powstaje z osadu wapiennego na dnie morza",
     "Magnez z wody zastępuje część wapnia"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Na dnie morza odkładał się osad wapienny. Magnez z wody morskiej zastąpił część wapnia."
   }
@@ -814,18 +643,12 @@ export default {
     "Burzy się pod wpływem kwasu solnego, bo zawiera węglan wapnia",
     "Jasna, kremowa barwa, często w smugi"
    ],
-   "bledy": [
-    "Ta skała burzy się z kwasem solnym"
-   ],
    "wzor": "Skała jest kremowa i porowata, z nieregularnymi dziurkami. Burzy się pod wpływem kwasu solnego."
   },
   "geneza": {
    "kryteria": [
     "Tworzy się przy źródłach, z wody bogatej w węglan wapnia",
     "Węglan wapnia wytrąca się z wody"
-   ],
-   "bledy": [
-    "To skała osadowa, a nie magmowa ani przeobrażona"
    ],
    "wzor": "Woda źródlana zawiera dużo rozpuszczonego węglanu wapnia. Gdy wypływa na powierzchnię, węglan się z niej wytrąca."
   }
@@ -845,19 +668,12 @@ export default {
     "Struktura jawnokrystaliczna: ziarna minerałów widać gołym okiem",
     "Zawiera kwarc, skalenie i łyszczyki"
    ],
-   "bledy": [
-    "W gnejsie ziarna układają się w smugi, a nie bezładnie",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Ziarna kwarcu, skaleni i łyszczyków widać gołym okiem. Jasne i ciemne minerały układają się w równoległe smugi, czym gnejs różni się od granitu."
   },
   "geneza": {
    "kryteria": [
     "Powstaje ze starszej skały, na przykład z granitu",
     "Działa na nią wysoka temperatura i wysokie ciśnienie"
-   ],
-   "bledy": [
-    "To skała przeobrażona: nie zastyga z magmy ani lawy"
    ],
    "wzor": "Starsza skała, na przykład granit, znalazła się głęboko w skorupie ziemskiej. Pod wpływem wysokiej temperatury i ciśnienia uległa przeobrażeniu."
   }
@@ -878,18 +694,12 @@ export default {
     "Ma żyłki lub smugi",
     "Można ją wypolerować"
    ],
-   "bledy": [
-    "Ta skała burzy się z kwasem solnym"
-   ],
    "wzor": "Skała burzy się pod wpływem kwasu solnego. Widać błyszczące ziarna kalcytu i żyłki innej barwy."
   },
   "geneza": {
    "kryteria": [
     "Powstaje z wapienia lub dolomitu",
     "Działa na nią wysoka temperatura i wysokie ciśnienie"
-   ],
-   "bledy": [
-    "To skała przeobrażona: nie zastyga z magmy ani lawy"
    ],
    "wzor": "Wapień znalazł się głęboko w skorupie ziemskiej. Pod wpływem wysokiej temperatury i ciśnienia uległ przeobrażeniu w marmur."
   }
@@ -908,19 +718,12 @@ export default {
     "Srebrzysty połysk",
     "Zawiera dużo łyszczyków"
    ],
-   "bledy": [
-    "Minerały łupka układają się równolegle, a nie bezładnie",
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała dzieli się na cienkie płytki i ma srebrzysty połysk, bo zawiera dużo łyszczyków."
   },
   "geneza": {
    "kryteria": [
     "Powstaje ze skał ilastych",
     "Działa na nią wysoka temperatura i wysokie ciśnienie"
-   ],
-   "bledy": [
-    "To skała przeobrażona: nie zastyga z magmy ani lawy"
    ],
    "wzor": "Skały ilaste znalazły się głęboko w skorupie ziemskiej. Pod wpływem temperatury i ciśnienia uległy przeobrażeniu, a blaszki łyszczyków ułożyły się równolegle."
   }
@@ -941,18 +744,12 @@ export default {
     "Nie burzy się pod wpływem kwasu solnego",
     "Zbita: ziarna są zrośnięte i trudno je odróżnić"
    ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Skała jest bardzo twarda i rysuje szkło, bo składa się prawie z samego kwarcu. Nie burzy się pod wpływem kwasu solnego."
   },
   "geneza": {
    "kryteria": [
     "Powstaje z piaskowca kwarcowego",
     "Działa na nią wysoka temperatura i wysokie ciśnienie"
-   ],
-   "bledy": [
-    "To skała przeobrażona: nie zastyga z magmy ani lawy"
    ],
    "wzor": "Piaskowiec kwarcowy znalazł się głęboko w skorupie ziemskiej. Pod wpływem wysokiej temperatury i ciśnienia uległ przeobrażeniu, a ziarna kwarcu się zrosły."
   }
@@ -975,9 +772,6 @@ export default {
     "Szklisty połysk",
     "Kryształy w kształcie sześciokątnych słupów"
    ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Minerał ma twardość 7, więc rysuje szkło. Nie burzy się pod wpływem kwasu solnego i nie ma łupliwości, pęka z przełamem muszlowym."
   },
   "geneza": null
@@ -997,9 +791,6 @@ export default {
     "Łupliwość w dwóch kierunkach",
     "Twardość 6"
    ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Minerał ma różową barwę, twardość 6 i dobrą łupliwość w dwóch kierunkach."
   },
   "geneza": null
@@ -1018,9 +809,6 @@ export default {
     "Jasna, srebrzysta barwa",
     "Miękki: rysuje go paznokieć"
    ],
-   "bledy": [
-    "Muskowit jest jasny, ciemny jest biotyt"
-   ],
    "wzor": "Minerał dzieli się na cienkie, sprężyste blaszki i ma jasną, srebrzystą barwę."
   },
   "geneza": null
@@ -1038,9 +826,6 @@ export default {
     "Dzieli się na cienkie blaszki",
     "Czarna lub ciemnobrązowa barwa",
     "Miękki"
-   ],
-   "bledy": [
-    "Biotyt jest ciemny, jasny jest muskowit"
    ],
    "wzor": "Minerał jest czarny i dzieli się na cienkie blaszki. Jest miękki."
   },
@@ -1061,9 +846,6 @@ export default {
     "Łupliwość w trzech kierunkach, pęka na romboedry",
     "Biały, bezbarwny lub żółtawy, ze szklistym połyskiem"
    ],
-   "bledy": [
-    "Ta skała burzy się z kwasem solnym"
-   ],
    "wzor": "Minerał burzy się pod wpływem kwasu solnego i ma twardość 3. Ma doskonałą łupliwość w trzech kierunkach."
   },
   "geneza": null
@@ -1083,9 +865,6 @@ export default {
     "Duża twardość",
     "Występuje w bazaltach"
    ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
-   ],
    "wzor": "Minerał ma oliwkowozieloną barwę i szklisty połysk. Jest twardy i występuje w bazaltach."
   },
   "geneza": null
@@ -1104,9 +883,6 @@ export default {
     "Czarna lub ciemnozielona barwa",
     "Wydłużone słupki",
     "Łupliwość w dwóch kierunkach"
-   ],
-   "bledy": [
-    "Kwas solny nie wywołuje tu burzenia"
    ],
    "wzor": "Minerał ma czarną barwę i tworzy wydłużone słupki. Ma łupliwość w dwóch kierunkach."
   },
@@ -1128,7 +904,6 @@ export default {
     "Kryształy w kształcie sześcianów",
     "Czarna rysa"
    ],
-   "bledy": [],
    "wzor": "Minerał ma mosiężnożółtą barwę, metaliczny połysk i kryształy w kształcie sześcianów."
   },
   "geneza": null

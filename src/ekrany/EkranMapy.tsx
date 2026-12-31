@@ -11,6 +11,11 @@ interface Wynik { ok: boolean; tytul: string; opis: string }
 interface Props { zakres: Zakres; warstwa: Warstwa; powtorka?: 'dzis' | 'trudne' }
 const NA_RAZ = 40
 const TRYBY: [Tryb, string][] = [['nazwij', 'Nazwij'], ['wskaz', 'Wskaż'], ['ogladaj', 'Oglądaj']]
+/** Słowa rodzaju z ogonkami, do podpowiedzi. */
+const RODZAJ_PL: Record<string, string> = {
+  masyw: 'masyw', pasmo: 'pasmo', lancuch: 'łańcuch', rzeka: 'rzeka', jezioro: 'jezioro', wyspa: 'wyspa', wyspy: 'wyspa', archipelag: 'archipelag', wyzyna: 'wyżyna', plaskowyz: 'płaskowyż', nizina: 'nizina', morze: 'morze', zatoka: 'zatoka',
+  ciesnina: 'cieśnina', kanal: 'kanał', polwysep: 'półwysep', przyladek: 'przylądek', kotlina: 'kotlina', pustynia: 'pustynia', row: 'rów', pobrzeze: 'pobrzeże', pojezierze: 'pojezierze', wojewodztwo: 'województwo', panstwo: 'państwo', kraj: 'kraj', republika: 'republika', miasto: 'miasto', stolica: 'stolica',
+}
 const PO_ILU = 3 // po tylu pytaniach wraca błędna odpowiedź
 let ostatniTryb: Tryb = 'nazwij'
 
@@ -135,7 +140,8 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
     if (!cel || !mapa) return
     const z = zestaw(mapa, ...tlo.current), r = sprawdzNazwe(wpis, cel, z)
     if (r.w === 'puste') { setUwaga('Najpierw wpisz nazwę albo wybierz „Nie wiem”.'); return }
-    if (r.w === 'niepelne') { setUwaga(`Dopisz, co to jest, na przykład „nizina” albo „wyżyna”.`); return }
+    if (r.w === 'niepelne') { setUwaga('Dobry początek, ale to nie cała nazwa. Dopisz resztę.'); return }
+    if (r.w === 'rodzaj') { setUwaga(`Nazwa się zgadza, ale to nie ${r.rodzaj === 'gory' ? 'są góry' : 'jest ' + RODZAJ_PL[r.rodzaj]}. Popraw i sprawdź jeszcze raz.`); return }
     const skad = cel.k && cel.z === 'stolice' ? ` (${cel.k})` : ''
     if (r.w === 'ok') ocen(true, 'Dobrze', `${cel.n}${skad}.`)
     else if (r.w === 'literowka') ocen(true, 'Dobrze, ale z literówką', `Poprawna pisownia: ${cel.n}.`)

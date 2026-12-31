@@ -6,7 +6,7 @@ import { SKALY, wymagania, type Tryb } from '../src/skaly/dane.ts'
 export function plik() {
   const w: Record<string, unknown> = {}
   for (const s of SKALY) {
-    const t = (x: Tryb) => { const y = wymagania(s, x); return { kryteria: y.kryteria.map((k) => k.t), bledy: y.bledy.map((k) => k.t), wzor: y.wzor } }
+    const t = (x: Tryb) => { const y = wymagania(s, x); return { kryteria: y.kryteria.map((k) => k.t), wzor: y.wzor } }
     w[s.id] = { nazwa: s.n, opis: s.opis.map(([a, b]) => `${a}: ${b}`), cechy: t('cechy'), geneza: s.gen.length ? t('geneza') : null }
   }
   return `// Plik tworzony automatycznie (npm run kryteria). Nie edytuj ręcznie.\nexport default ${JSON.stringify(w, null, 1)}\n`

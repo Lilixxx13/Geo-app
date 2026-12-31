@@ -1,28 +1,58 @@
-/* Sprawdzanie wpisanej nazwy: bez wielkości liter i ogonków, z tolerancją literówki. */
-export interface Nazwane { n: string; a: string[] }
+/* Sprawdzanie wpisanej nazwy: bez wielkości liter i ogonków, w dowolnym szyku, ze skrótami i z tolerancją literówki. */
+import ALIASY from './aliasy.json' with { type: 'json' }
+
+export interface Nazwane { n: string; a: string[]; /** warstwa mapy, np. „rzeki” */ z?: string }
 export type Wynik =
   | { w: 'puste' }
   | { w: 'ok' }
   | { w: 'literowka' }
-  /** wpis pasuje do kilku rzeczy z zestawu, np. „śląska” do niziny i wyżyny */
+  /** to tylko część nazwy, np. „śląska” (nizina czy wyżyna?) albo „Nysa” */
   | { w: 'niepelne' }
+  /** nazwa dobra, ale zły rodzaj, np. „wyżyna mazowiecka”; `rodzaj` to wpisane słowo */
+  | { w: 'rodzaj'; rodzaj: string }
   /** `pomylone` to inny obiekt z tego samego zestawu, którego nazwę wpisano */
   | { w: 'zle'; pomylone?: string }
 
-const INNE: Record<string, string[]> = {
-  'stany zjednoczone': ['usa', 'ameryka', 'stany zjednoczone ameryki'], 'wielka brytania': ['zjednoczone krolestwo', 'uk', 'anglia'], chiny: ['chrl', 'chinska republika ludowa'],
-  'demokratyczna republika konga': ['kongo kinszasa', 'dr konga', 'drk', 'demokratyczna republika kongo'], kongo: ['kongo brazzaville', 'republika konga'],
-  'macedonia polnocna': ['macedonia'], czechy: ['republika czeska'], 'bosnia i hercegowina': ['bosnia'], watykan: ['stolica apostolska', 'panstwo watykanskie'],
-  'zjednoczone emiraty arabskie': ['zea', 'emiraty arabskie'], 'republika poludniowej afryki': ['rpa', 'poludniowa afryka'], mjanma: ['birma'], eswatini: ['suazi'],
-  'wybrzeze kosci sloniowej': ['cote divoire', 'wks'], holandia: ['niderlandy'], 'republika zielonego przyladka': ['cabo verde', 'wyspy zielonego przyladka'],
-  'wyspy swietego tomasza i ksiazeca': ['sao tome i principe'], bialorus: ['bielarus'], 'timor wschodni': ['timor leste'],
-  'nysa luzycka': [], 'nysa klodzka': [], tatry: ['tatry polskie'],
+/** Słowa rodzaju; te same wartości oznaczają rodzaje, które można stosować zamiennie. */
+const RODZAJE: Record<string, string> = {
+  gory: 'gory', masyw: 'gory', pasmo: 'gory', lancuch: 'gory', rzeka: 'rzeka', jezioro: 'jezioro', wyspa: 'wyspa', wyspy: 'wyspa', archipelag: 'wyspa', wyzyna: 'wyzyna', plaskowyz: 'wyzyna', nizina: 'nizina', morze: 'morze',
+  zatoka: 'zatoka', ciesnina: 'ciesnina', kanal: 'ciesnina', polwysep: 'polwysep', przyladek: 'przyladek', kotlina: 'kotlina', pustynia: 'pustynia', row: 'row', pobrzeze: 'pobrzeze', pojezierze: 'pojezierze',
+  wojewodztwo: 'wojewodztwo', panstwo: 'panstwo', kraj: 'panstwo', republika: 'panstwo', miasto: 'miasto', stolica: 'miasto',
 }
-const RODZAJ = /^(gory|rzeka|jezioro|wyspa|wyspy|wyzyna|nizina|morze|zatoka|ciesnina|polwysep|kanal|przyladek|kotlina|pustynia|row|wojewodztwo|woj|republika|panstwo|miasto|masyw|plaskowyz|pasmo)\s+(?=\S)/
+const RODZAJ_WARSTWY: Record<string, string> = { panstwa: 'panstwo', stolice: 'miasto', stolicewoj: 'miasto', wojewodztwa: 'wojewodztwo', rzeki: 'rzeka', jeziora: 'jezioro', gory: 'gory', wyzyny: 'wyzyna', niziny: 'nizina', morza: 'morze', wyspy: 'wyspa', polwyspy: 'polwysep', ciesniny: 'ciesnina', zatoki: 'zatoka' }
+const SKROTY: Record<string, string> = { jez: 'jezioro', wyz: 'wyzyna', niz: 'nizina', zat: 'zatoka', plw: 'polwysep', polw: 'polwysep', ciesn: 'ciesnina', przyl: 'przyladek', kotl: 'kotlina', pust: 'pustynia', pojez: 'pojezierze', poj: 'pojezierze', pobrz: 'pobrzeze', rz: 'rzeka', wys: 'wyspa', plask: 'plaskowyz', woj: 'wojewodztwo', st: 'saint' }
+const NA_POCZATKU: Record<string, string> = { m: 'morze', g: 'gory', j: 'jezioro', r: 'rzeka' }
+/** Skróty, których końcówka zależy od nazwy: „Korea Płn.”, „Sudan Płd.”, „Gorzów Wlkp.”. */
+const KIERUNKI: Record<string, string> = { pln: 'polnocn', pld: 'poludniow', wsch: 'wschodn', zach: 'zachodn', wlk: 'wielk', w: 'wielk', wlkp: 'wielkopolsk' }
+/** Słowa, które same nic nie mówią o obiekcie. */
+const OGOLNE = /^(port|now[aey]|saint|san|santa|wielk.*|mal[aey]|polnocn.*|poludniow.*|wschodni.*|zachodni.*|srodkow.*|swietego|ziemia|morza|ameryki)$/
+
+/** Nazwy z całej mapy i kilka spoza niej: wpisana dokładnie taka nazwa to pomyłka, a nie literówka („Brno” zamiast „Berno”). */
+const znane = new Set(['brno', 'pinsk', 'lubin', 'wieprza', 'skandynawia', 'jawor', 'morze tasmana', 'olsztynek'])
+export function zapamietajNazwy(l: Nazwane[]) { for (const o of l) for (const v of [o.n, ...o.a]) znane.add(uprosc(v)) }
 
 export const uprosc = (s: string) =>
   s.toLowerCase().replace(/ł/g, 'l').replace(/ð/g, 'd').replace(/ø/g, 'o').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’`ʻ]/g, '').replace(/\bsw\b\.?/g, 'swietego').replace(/[^a-z0-9]+/g, ' ').trim()
-const bezRodzaju = (s: string) => uprosc(s).replace(RODZAJ, '')
+
+/** Słowa wpisu: skróty rozwinięte, „U.S.A.” sklejone. */
+function slowa(s: string): string[] {
+  const t = uprosc(s.replace(/(?<!\p{L})(?:\p{L}\.){2,}/gu, (x) => x.replaceAll('.', '')).replace(/&/g, ' i ')).split(' ').filter(Boolean)
+  if (t.length < 2) return t
+  return t.map((x, i) => SKROTY[x] ?? (i === 0 ? NA_POCZATKU[x] : undefined) ?? x)
+}
+interface Forma { t: string[]; /** słowo rodzaju, jeśli było */ r?: string; /** bez słowa rodzaju */ k: string[] }
+const forma = (t: string[]): Forma => {
+  if (t.length > 1) {
+    if (t[0] in RODZAJE) return { t, r: t[0], k: t.slice(1) }
+    const o = t[t.length - 1]
+    if (o in RODZAJE) return { t, r: o, k: t.slice(0, -1) }
+  }
+  return { t, k: t }
+}
+const razem = (t: string[]) => t.join(''), posort = (t: string[]) => t.filter((x) => x !== 'i').sort().join(' ')
+const rowne = (a: string[], b: string[]) => razem(a) === razem(b) || posort(a) === posort(b)
+/** Dopasowuje skróty kierunków do porównywanej nazwy. */
+const rozwin = (t: string[], wzor: string[]) => (t.some((x) => x in KIERUNKI) ? t.map((x) => (x in KIERUNKI && !wzor.includes(x) ? wzor.find((y) => y.startsWith(KIERUNKI[x])) ?? x : x)) : t)
 
 export function odleglosc(a: string, b: string): number {
   if (Math.abs(a.length - b.length) > 3) return 9 // i tak za daleko na literówkę
@@ -37,33 +67,61 @@ export function odleglosc(a: string, b: string): number {
   }
   return p[b.length]
 }
-const pamiec = new WeakMap<Nazwane, string[]>()
-function warianty(o: Nazwane) {
-  const z = pamiec.get(o)
-  if (z) return z
-  const w = new Set<string>()
-  for (const n of [o.n, ...o.a, ...(INNE[uprosc(o.n)] ?? [])]) { w.add(uprosc(n)); w.add(bezRodzaju(n)) }
-  const l = [...w]
-  pamiec.set(o, l)
-  return l
+const pamiec = new WeakMap<Nazwane, Forma[]>()
+/** Wszystkie przyjmowane nazwy obiektu. */
+function nazwy(o: Nazwane): Forma[] {
+  let w = pamiec.get(o)
+  if (!w) {
+    const dodatkowe = (ALIASY as Record<string, Record<string, string[] | undefined>>)[o.z ?? '']?.[o.n] ?? []
+    // „republika” w długiej nazwie państwa to jej część, a nie słowo do pominięcia
+    w = [o.n, ...o.a, ...dodatkowe].map((n) => { const f = forma(slowa(n)); return f.r === 'republika' || f.r === 'panstwo' ? { t: f.t, k: f.t } : f })
+    pamiec.set(o, w)
+  }
+  return w
 }
-/** Najmniejsza liczba błędnych liter względem dowolnego wariantu, liczona osobno dla formy pełnej i skróconej. */
-const naj = (wpis: string[], war: string[]) => Math.min(...war.flatMap((v) => wpis.map((w) => odleglosc(w, v))))
+const pelna = (w: Forma, o: Nazwane) => nazwy(o).some((v) => rowne(rozwin(w.t, v.t), v.t))
+const skrocona = (w: Forma, o: Nazwane) => nazwy(o).some((v) => rowne(rozwin(w.k, v.k), v.k) || rowne(rozwin(w.t, v.k), v.k) || rowne(rozwin(w.k, v.t), v.t))
+const zlyRodzaj = (w: Forma, o: Nazwane) => {
+  if (!w.r) return false
+  const dobre = [...nazwy(o).map((v) => v.r && RODZAJE[v.r]), RODZAJ_WARSTWY[o.z ?? '']].filter(Boolean)
+  return dobre.length > 0 && !dobre.includes(RODZAJE[w.r])
+}
+/** Ile błędnych liter wolno zrobić w nazwie tej długości. */
+const prog = (n: number) => (n >= 9 ? 2 : n >= 5 ? 1 : 0)
+/** Liczba błędnych liter: [najmniejsza, najmniejsza dla pełnych nazw, najmniejsza spośród dopuszczalnych]. */
+function litery(w: Forma, o: Nazwane): [number, number, number] {
+  let d = 99, pelne = 99, wolno = 99
+  for (const v of nazwy(o)) {
+    const t = rozwin(w.t, v.t).join(' '), k = rozwin(w.k, v.k).join(' '), vt = v.t.join(' '), vk = v.k.join(' ')
+    const dt = Math.min(odleglosc(t, vt), w.t.length > 1 && w.t.length === v.t.length ? odleglosc(posort(rozwin(w.t, v.t)), posort(v.t)) : 99), x = Math.min(dt, odleglosc(k, vk), odleglosc(t, vk))
+    d = Math.min(d, x); pelne = Math.min(pelne, dt)
+    if (x <= prog(vk.length) || (vk.length < 5 && krotka(k, vk))) wolno = Math.min(wolno, x)
+  }
+  return [d, pelne, wolno]
+}
+/** W nazwach do 4 liter przechodzi tylko podwojona litera i, przy czterech, przestawienie sąsiednich. */
+const krotka = (a: string, b: string) => b.length > 2 && a !== b && (a.replace(/(.)\1+/g, '$1') === b.replace(/(.)\1+/g, '$1') || (b.length === 4 && a.length === 4 && odleglosc(a, b) === 1 && [...a].sort().join('') === [...b].sort().join('')))
 
 export function sprawdzNazwe(wpis: string, cel: Nazwane, zestaw: Nazwane[] = []): Wynik {
-  const w = [...new Set([uprosc(wpis), bezRodzaju(wpis)])]
-  if (!w[0]) return { w: 'puste' }
-  const dobre = warianty(cel)
-  const inne = zestaw.filter((o) => o.n !== cel.n), pelne = (o: Nazwane) => [o.n, ...o.a].some((n) => uprosc(n) === w[0])
-  if (pelne(cel)) return { w: 'ok' }
-  const pelna = inne.find(pelne)
-  if (pelna) return { w: 'zle', pomylone: pelna.n }
-  if (w.some((x) => dobre.includes(x))) return w.length === 1 && inne.some((o) => warianty(o).includes(w[0])) ? { w: 'niepelne' } : { w: 'ok' }
-  const dokladnie = inne.find((o) => { const v = warianty(o); return w.some((x) => v.includes(x)) })
-  if (dokladnie) return { w: 'zle', pomylone: dokladnie.n }
-  const d = naj(w, dobre), dl = bezRodzaju(cel.n).length, prog = dl >= 9 ? 2 : dl >= 5 ? 1 : 0
-  let blizszy: string | undefined, nd = Infinity
-  for (const o of inne) { const x = naj(w, warianty(o)); if (x < nd) { nd = x; blizszy = o.n } }
-  if (d <= prog && d < nd) return { w: 'literowka' }
-  return nd <= 1 && w[0].length >= 5 ? { w: 'zle', pomylone: blizszy } : { w: 'zle' }
+  const w = forma(slowa(wpis))
+  if (!w.t.length) return { w: 'puste' }
+  if (pelna(w, cel)) return { w: 'ok' }
+  const inne = zestaw.filter((o) => o.n !== cel.n), innaPelna = inne.find((o) => pelna(w, o))
+  if (innaPelna) return { w: 'zle', pomylone: innaPelna.n }
+  if (skrocona(w, cel)) {
+    if (zlyRodzaj(w, cel)) return { w: 'rodzaj', rodzaj: w.r! }
+    return !w.r && inne.some((o) => skrocona(w, o)) ? { w: 'niepelne' } : { w: 'ok' }
+  }
+  const inna = inne.find((o) => skrocona(w, o))
+  if (inna) return { w: 'zle', pomylone: inna.n }
+  // część nazwy: „Nysa”, „Korea”, „Trynidad”
+  const czesc = (o: Nazwane) => [o.n, ...o.a].some((n) => { const t = slowa(n); return t.length > w.k.length && w.k.every((x) => t.includes(x)) && w.k.some((x) => x.length > 3 && !(x in RODZAJE) && !OGOLNE.test(x)) })
+  if (czesc(cel) && !zlyRodzaj(w, cel)) return { w: 'niepelne' }
+  if (znane.has(w.t.join(' ')) || (w.r && znane.has(w.k.join(' ')))) return { w: 'zle' }
+
+  const [, dp, d] = litery(w, cel)
+  let blizszy: string | undefined, nd = 99, np = 99
+  for (const o of inne) { const [x, y] = litery(w, o); if (x < nd || (x === nd && y < np)) { nd = x; np = y; blizszy = o.n } }
+  if (d < nd || (d === nd && d < 99 && dp < np)) return zlyRodzaj(w, cel) ? { w: 'rodzaj', rodzaj: w.r! } : { w: 'literowka' }
+  return nd <= 1 && razem(w.t).length >= 5 ? { w: 'zle', pomylone: blizszy } : { w: 'zle' }
 }

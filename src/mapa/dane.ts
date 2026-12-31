@@ -1,4 +1,5 @@
 import type { Geometry, Position } from 'geojson'
+import { zapamietajNazwy } from '../nauka/nazwy.ts'
 
 export type Zakres = 'P' | 'E' | 'S'
 export type Warstwa =
@@ -67,6 +68,7 @@ export function zlozMape(s: any): Mapa {
   }
   for (const w of s.woj) dodaj({ z: 'wojewodztwa', n: w.n, a: [], p: w.p, g: w.g, zakresy: 'P' })
   for (const o of s.obiekty) dodaj({ z: o.z, n: o.n, a: o.a, p: o.p, g: o.g, k: o.k, u: o.u || undefined, zakresy: o.z === 'stolice' && europejskie.has(o.k) ? 'SE' : o.o })
+  zapamietajNazwy(obiekty)
   return { ...s, obiekty, poId: new Map(obiekty.map((o) => [o.id, o])) }
 }
 
