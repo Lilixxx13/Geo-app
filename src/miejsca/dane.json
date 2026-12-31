@@ -3,8 +3,8 @@
   "id": "Nigeria",
   "opisy": [
    {
-    "t": "To najludniejsze państwo kontynentu leży nad zatoką Oceanu Atlantyckiego, a językiem urzędowym jest tu angielski. Islam i chrześcijaństwo mają zbliżoną liczbę wyznawców. Ropa naftowa i gaz ziemny z delty dużej rzeki oraz paliwa dają razem ponad 80% wartości eksportu.",
-    "klucz": "Przesądza połączenie największej liczby ludności w Afryce z ropą naftową w delcie rzeki. Równowaga islamu i chrześcijaństwa wyklucza Egipt, w którym zdecydowanie przeważa islam."
+    "t": "To najludniejsze państwo kontynentu leży nad zatoką Oceanu Atlantyckiego, a językiem urzędowym jest tu angielski. Ponad połowa ludności wyznaje islam, a ponad 40% chrześcijaństwo. Ropa naftowa i gaz ziemny z delty dużej rzeki oraz paliwa dają razem ponad 80% wartości eksportu.",
+    "klucz": "Przesądza połączenie największej liczby ludności w Afryce z ropą naftową w delcie rzeki. Duży udział chrześcijan obok wyznawców islamu wyklucza Egipt, w którym zdecydowanie przeważa islam."
    },
    {
     "t": "W tym państwie żyje ponad 250 grup etnicznych, a językiem urzędowym pozostał język dawnej metropolii, czyli angielski. Wybrzeże jest gęsto zaludnione dzięki delcie rzeki i złożom ropy naftowej. Na eksport trafia też kakao, ale jego udział jest niewielki.",
@@ -49,7 +49,7 @@
    },
    {
     "k": "ludnosc",
-    "t": "Islam i chrześcijaństwo mają zbliżoną liczbę wyznawców.",
+    "t": "Ponad połowa ludności wyznaje islam, a ponad 40% chrześcijaństwo.",
     "d": "Taka struktura wyznaniowa odróżnia ten kraj od państw Afryki Północnej, w których zdecydowanie przeważa islam."
    },
    {
@@ -113,7 +113,7 @@
    },
    {
     "k": "rolnictwo",
-    "t": "Rolnictwo zużywa ponad 80% wykorzystywanej wody z Nilu.",
+    "t": "Rolnictwo zużywa ponad trzy czwarte wody wykorzystywanej w kraju.",
     "d": "Wzrost liczby ludności zwiększa zapotrzebowanie na żywność i wodę, więc zmniejszenie przepływu rzeki jest dla kraju zagrożeniem."
    },
    {
@@ -149,7 +149,7 @@
     "w": "Większość kraju ma klimat zwrotnikowy suchy, a cytrusy rosną dzięki nawadnianiu wodą z Nilu."
    },
    {
-    "t": "Napełnianie wielkiego zbiornika na Nilu Błękitnym w Etiopii może zmniejszyć ilość wody dostępnej dla rolnictwa tego kraju.",
+    "t": "Wielka zapora na Nilu Błękitnym w Etiopii może zmniejszyć ilość wody dostępnej dla rolnictwa tego kraju, zwłaszcza w czasie suszy.",
     "p": true,
     "w": "Kraj leży w dolnym biegu Nilu, więc zatrzymanie wody w górze rzeki wpływa na jego nawadnianie."
    },
@@ -168,7 +168,8 @@
    "https://earthobservatory.nasa.gov/images/79807/city-lights-illuminate-the-nile",
    "https://www.eia.gov/international/content/analysis/countries_long/Egypt/pdf/Egypt.pdf",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2023/Geografia/MGEP-R0-100-2305-zasady.pdf",
-   "https://www.spglobal.com/energy/en/news-research/latest-news/lng/011426-egypts-2025-lng-imports-hit-record-high-as-energy-appetite-grows"
+   "https://www.spglobal.com/energy/en/news-research/latest-news/lng/011426-egypts-2025-lng-imports-hit-record-high-as-energy-appetite-grows",
+   "https://www.aljazeera.com/news/2023/9/10/filling-of-grand-renaissance-dam-on-the-nile-complete-ethiopia-says"
   ]
  },
  {
@@ -263,7 +264,7 @@
   "id": "Algieria",
   "opisy": [
    {
-    "t": "Większą część tego rozległego państwa zajmuje pustynia, a lasy pokrywają mniej niż 1% powierzchni. Ludność skupia się na północy, a obok urzędowych języków arabskiego i berberyjskiego powszechnie używa się francuskiego. Ropa naftowa i gaz ziemny, wysyłany do Europy gazociągami, dają ponad 90% wartości eksportu towarów.",
+    "t": "Większą część tego rozległego państwa zajmuje pustynia, a lasy pokrywają mniej niż 1% powierzchni. Ludność skupia się na północy, a obok urzędowych języków arabskiego i berberyjskiego powszechnie używa się francuskiego. Ropa naftowa i gaz ziemny, wysyłany do Europy gazociągami, dają około 90% wartości eksportu towarów.",
     "klucz": "Przesądza gaz ziemny przesyłany gazociągami do Europy razem z językiem francuskim i berberyjskim. W Maroku występują te same języki, ale eksport opiera się na nawozach i samochodach."
    },
    {
@@ -289,7 +290,7 @@
    },
    {
     "k": "surowce",
-    "t": "Ropa naftowa i gaz ziemny dają ponad 90% wartości eksportu towarów.",
+    "t": "Ropa naftowa i gaz ziemny dają około 90% wartości eksportu towarów.",
     "d": "Budżet państwa zależy od cen surowców, więc ich spadek ogranicza wydatki publiczne."
    },
    {
@@ -322,7 +323,7 @@
    {
     "t": "Eksport opiera się na wielu różnych towarach, dlatego spadek cen ropy naftowej i gazu ma niewielki wpływ na gospodarkę.",
     "p": false,
-    "w": "Węglowodory dają ponad 90% wartości eksportu towarów, więc gospodarka jest bardzo wrażliwa na zmiany ich cen."
+    "w": "Węglowodory dają około 90% wartości eksportu towarów, więc gospodarka jest bardzo wrażliwa na zmiany ich cen."
    }
   ],
   "nie_myl": {
@@ -417,11 +418,11 @@
   "id": "Angola",
   "opisy": [
    {
-    "t": "Językiem urzędowym jest portugalski, a większość mieszkańców wyznaje chrześcijaństwo. Ropa naftowa wydobywana głównie z dna oceanu daje ponad 90% wartości eksportu, a uzupełniają ją diamenty. Południe kraju i wybrzeże są półsuche, choć północ ma klimat tropikalny.",
+    "t": "Językiem urzędowym jest portugalski, a większość mieszkańców wyznaje chrześcijaństwo. Ropa naftowa, wydobywana głównie z dna oceanu, i gaz ziemny dają razem ponad 90% wartości eksportu, a uzupełniają je diamenty. Południe kraju i wybrzeże są półsuche, choć północ ma klimat tropikalny.",
     "klucz": "Przesądza połączenie języka portugalskiego z ropą naftową i diamentami. W Nigerii, która też żyje z ropy, językiem urzędowym jest angielski."
    },
    {
-    "t": "Jedna z prowincji tego państwa jest eksklawą oddzieloną od reszty kraju terytorium sąsiada. Wojna domowa trwająca od 1975 do 2002 roku zahamowała rozwój, a dziś o dochodach decyduje ropa naftowa. Wzdłuż wybrzeża płynie zimny prąd morski, dlatego nie powstają tu cyklony tropikalne.",
+    "t": "Jedna z prowincji tego państwa jest eksklawą oddzieloną od reszty kraju terytorium sąsiada. Wojna domowa trwająca od 1975 do 2002 roku zahamowała rozwój, a dziś o dochodach decyduje ropa naftowa. Wzdłuż wybrzeża płynie zimny prąd morski, co utrudnia powstawanie cyklonów tropikalnych.",
     "klucz": "Eksklawa i ropa naftowa nad oceanem wskazują na Angolę z Kabindą. Zimny Prąd Benguelski potwierdza położenie na zachodnim wybrzeżu południowej Afryki."
    }
   ],
@@ -429,7 +430,7 @@
    {
     "k": "przyroda",
     "t": "Wzdłuż wybrzeża płynie zimny Prąd Benguelski.",
-    "d": "Chłodna woda słabo paruje, dlatego opady na wybrzeżu są małe, a cyklony tropikalne tu nie powstają."
+    "d": "Chłodna woda słabo paruje, dlatego opady na wybrzeżu są małe, a warunki do powstawania cyklonów tropikalnych są niekorzystne."
    },
    {
     "k": "przyroda",
@@ -438,17 +439,17 @@
    },
    {
     "k": "surowce",
-    "t": "Ropa naftowa, wydobywana głównie z dna oceanu, daje ponad 90% wartości eksportu.",
+    "t": "Ropa naftowa, wydobywana głównie z dna oceanu, i gaz ziemny dają razem ponad 90% wartości eksportu.",
     "d": "Gospodarka jest surowcowa, więc spadek cen ropy zmniejsza dochody państwa i spowalnia rozwój."
    },
    {
     "k": "surowce",
-    "t": "Diamenty są drugim ważnym surowcem eksportowym.",
+    "t": "Diamenty są także ważnym surowcem eksportowym, choć dają znacznie mniej niż ropa naftowa i gaz ziemny.",
     "d": "W czasie wojny domowej handel diamentami pomagał finansować walki."
    },
    {
     "k": "rolnictwo",
-    "t": "Około połowy pracujących utrzymuje się z rolnictwa, głównie samozaopatrzeniowego, a dużą część żywności kraj importuje.",
+    "t": "Dużą część ludności utrzymuje rolnictwo, głównie samozaopatrzeniowe, a wiele żywności kraj importuje.",
     "d": "Długa wojna domowa zahamowała rozwój wsi, a dochody z ropy ułatwiają zakup żywności za granicą."
    },
    {
@@ -476,7 +477,7 @@
    {
     "t": "Duże wydobycie ropy naftowej sprawiło, że większość ludności pracuje w przemyśle wydobywczym.",
     "p": false,
-    "w": "Wydobycie ropy wymaga niewielu pracowników. Najwięcej osób, około połowy pracujących, utrzymuje się z rolnictwa, głównie samozaopatrzeniowego."
+    "w": "Wydobycie ropy wymaga niewielu pracowników. Znacznie więcej osób pracuje w rolnictwie, głównie samozaopatrzeniowym, i w handlu."
    },
    {
     "t": "Kolonialna przeszłość wpłynęła na język urzędowy i strukturę wyznaniową tego kraju.",
@@ -493,14 +494,15 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/angola",
    "https://www.trade.gov/country-commercial-guides/angola-market-overview",
    "https://documents1.worldbank.org/curated/en/337691552357946557/pdf/angola-scd-03072019-636877656084587895.pdf",
-   "https://ceicdata.com/en/angola/employment-and-unemployment"
+   "https://ceicdata.com/en/angola/employment-and-unemployment",
+   "https://expansao.co.ao/economia/detalhe/gas-ja-pesa-11-nas-exportacoes-angolanas-e-vale-quase-o-dobro-dos-diamantes-70567.html"
   ]
  },
  {
   "id": "Madagaskar",
   "opisy": [
    {
-    "t": "Część mieszkańców tego wyspiarskiego państwa ma przodków z Azji Południowo-Wschodniej, a jedną z głównych upraw jest ryż. Na eksport uprawia się przede wszystkim wanilię. Wypalanie lasów pod pola powoduje erozję gleb i zagraża licznym gatunkom endemicznym.",
+    "t": "Część mieszkańców tego wyspiarskiego państwa ma przodków z Azji Południowo-Wschodniej, a jedną z głównych upraw jest ryż. Na eksport uprawia się między innymi wanilię i goździki. Wypalanie lasów pod pola powoduje erozję gleb i zagraża licznym gatunkom endemicznym.",
     "klucz": "Przesądza wanilia uprawiana na wyspie o wyjątkowo dużej liczbie gatunków endemicznych. Pochodzenie części ludności tłumaczy znaczenie ryżu w kraju leżącym obok Afryki."
    },
    {
@@ -575,7 +577,8 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/madagascar/",
    "https://openknowledge.worldbank.org/server/api/core/bitstreams/f73e5aca-e3f3-5ddf-bf65-13706606cf3f/content",
    "https://documents1.worldbank.org/curated/en/099032424233135653/pdf/P17027419430cf08b18e671563dbd6cce04.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/Geografia/MGEP-R0-100-A-2505-arkusz.pdf",
+   "https://newsmada.com/?p=189574"
   ]
  },
  {
@@ -742,7 +745,7 @@
   "id": "Somalia",
   "opisy": [
    {
-    "t": "Susze, plagi szarańczy i wojna domowa wielokrotnie doprowadzały w tym państwie do głodu. Większość wpływów z eksportu daje zwykle sprzedaż zwierząt, zwłaszcza owiec i kóz. Słaba władza centralna sprzyjała piractwu na pobliskim szlaku morskim.",
+    "t": "Susze, plagi szarańczy i wojna domowa wielokrotnie doprowadzały w tym państwie do głodu. Ważnych wpływów z eksportu dostarcza sprzedaż zwierząt, zwłaszcza owiec i kóz. Słaba władza centralna sprzyjała piractwu na pobliskim szlaku morskim.",
     "klucz": "Przesądza piractwo morskie połączone z suszą i wojną domową. Dominacja zwierząt w eksporcie potwierdza znaczenie pasterstwa."
    },
    {
@@ -763,8 +766,8 @@
    },
    {
     "k": "gospodarka",
-    "t": "Zwierzęta gospodarskie dają większość wartości eksportu.",
-    "d": "Długa susza zmniejsza liczebność stad i może ograniczyć eksport o ponad połowę."
+    "t": "Zwierzęta gospodarskie należą do głównych towarów eksportowych.",
+    "d": "Długa susza zmniejsza liczebność stad i ogranicza eksport."
    },
    {
     "k": "ludnosc",
@@ -791,7 +794,7 @@
    {
     "t": "Susza zmniejsza wpływy z eksportu, ponieważ kraj sprzedaje za granicę głównie zwierzęta.",
     "p": true,
-    "w": "Brak wody i paszy zmniejsza liczebność stad, a zwierzęta dają większość wartości eksportu."
+    "w": "Brak wody i paszy zmniejsza liczebność stad, a zwierzęta należą do głównych towarów eksportowych."
    },
    {
     "t": "Głód w tym kraju ma wyłącznie przyczyny przyrodnicze.",
@@ -1084,12 +1087,12 @@
    },
    {
     "k": "przyroda",
-    "t": "Lato jest gorące i suche, zima łagodna i wilgotna, a w głębi kraju klimat jest ostrzejszy.",
-    "d": "Wybrzeża mają dzięki temu dobre warunki do uprawy fig i do rozwoju turystyki."
+    "t": "Nad Morzem Śródziemnym i Egejskim lato jest gorące i suche, a zima łagodna i wilgotna. W głębi kraju klimat jest ostrzejszy.",
+    "d": "Te wybrzeża mają dzięki temu dobre warunki do uprawy fig i do rozwoju turystyki."
    },
    {
     "k": "rolnictwo",
-    "t": "Kraj dostarcza ponad połowę światowych zbiorów orzechów laskowych.",
+    "t": "Kraj zwykle dostarcza ponad połowę światowych zbiorów orzechów laskowych.",
     "d": "Uprawa skupia się na wybrzeżu Morza Czarnego, gdzie klimat jest łagodny i wilgotny."
    },
    {
@@ -1150,7 +1153,8 @@
    "https://www.fas.usda.gov/data/gain-report/2025/09/Tree%20Nuts%20Annual_Ankara_Turkiye_TU2025-0052.pdf",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-2605-zasady.pdf",
    "https://www.usgs.gov/news/featured-story/magnitude-78-earthquake-nurdagi-turkey",
-   "https://minorityrights.org/communities/kurds-2/"
+   "https://minorityrights.org/communities/kurds-2/",
+   "https://climatestotravel.com/climate/turkey/rize"
   ]
  },
  {
@@ -1184,7 +1188,7 @@
    {
     "k": "gospodarka",
     "t": "Spotkanie ciepłego prądu Kuro Siwo z zimnym Oja Siwo tworzy u wybrzeży zasobne łowiska.",
-    "d": "Mieszanie się wód sprzyja rozwojowi planktonu, którym żywią się ryby, a duże połowy zaspokajają popyt mieszkańców."
+    "d": "Mieszanie się wód sprzyja rozwojowi planktonu, którym żywią się ryby, ale krajowe połowy pokrywają tylko około połowy potrzeb, więc dużo ryb się importuje."
    },
    {
     "k": "surowce",
@@ -1232,7 +1236,8 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/japan/",
    "https://www.stat.go.jp/english/data/handbook/pdf/2026half_1.pdf",
    "https://www.fao.org/4/i1500e/japan.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-2605-zasady.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-2605-zasady.pdf",
+   "https://www.jfa.maff.go.jp/j/kikaku/wpaper/attach/pdf/index-12.pdf"
   ]
  },
  {
@@ -1359,7 +1364,7 @@
    },
    {
     "k": "surowce",
-    "t": "Kraj ma duże złoża gazu ziemnego, ale niewiele ropy naftowej i węgiel słabej jakości.",
+    "t": "Kraj ma złoża gazu ziemnego, które się wyczerpują, niewiele ropy naftowej i węgiel słabej jakości.",
     "d": "Skromne zasoby ropy zwiększają znaczenie gazu ziemnego jako krajowego źródła energii."
    },
    {
@@ -1415,7 +1420,7 @@
     "klucz": "Przesądza skrajne ubóstwo wywołane długą wojną w górzystym kraju bez dostępu do morza. Mongolia też ma suchy klimat i pasterstwo, ale jej eksport opiera się na węglu i miedzi."
    },
    {
-    "t": "Wysoki przyrost naturalny wskazuje, że to państwo przechodzi z drugiej do trzeciej fazy cyklu demograficznego. Dominuje tu islam, a nielegalna uprawa maku przez lata zaopatrywała światowy rynek opium. Brak dostępu do morza oraz sankcje nałożone po 2021 r. utrudniają handel i rozwój gospodarki.",
+    "t": "Wysoki przyrost naturalny wskazuje, że to państwo przechodzi z drugiej do trzeciej fazy cyklu demograficznego. Dominuje tu islam, a nielegalna uprawa maku przez lata zaopatrywała światowy rynek opium. Brak dostępu do morza oraz sankcje i zamrożenie rezerw państwa od 2021 r. utrudniają handel i rozwój gospodarki.",
     "klucz": "Przesądza uprawa maku na opium połączona z sankcjami po 2021 r. Sąsiedni Pakistan też jest krajem muzułmańskim, ale ma dostęp do morza i duży przemysł włókienniczy."
    }
   ],
@@ -1447,7 +1452,7 @@
    },
    {
     "k": "gospodarka",
-    "t": "Większość pracujących utrzymuje się z rolnictwa, które wytwarza tylko około jednej trzeciej PKB.",
+    "t": "Około połowy pracujących utrzymuje się z rolnictwa, które wytwarza tylko około jednej trzeciej PKB.",
     "d": "Świadczy to o niskiej wydajności pracy w rolnictwie i słabym rozwoju przemysłu oraz usług."
    },
    {
@@ -1468,9 +1473,9 @@
     "w": "Towary trzeba przewozić przez terytorium sąsiadów, co podnosi koszty i uzależnia kraj od ich polityki."
    },
    {
-    "t": "Rolnictwo Afganistanu wytwarza większość PKB, ponieważ pracuje w nim większość ludności.",
+    "t": "Rolnictwo Afganistanu wytwarza większość PKB, ponieważ pracuje w nim około połowy zatrudnionych.",
     "p": false,
-    "w": "Większość ludności pracuje w rolnictwie, ale daje ono tylko około jednej trzeciej PKB, bo wydajność pracy jest niska."
+    "w": "W rolnictwie pracuje około połowy zatrudnionych, ale daje ono tylko około jednej trzeciej PKB, bo wydajność pracy jest niska."
    },
    {
     "t": "Afganistan zakończył przejście demograficzne i ma niski przyrost naturalny.",
@@ -1487,7 +1492,8 @@
    "https://www.unodc.org/unodc/en/press/releases/2026/October/new-unodc-survey_-afghanistan-opium-production-resumes-with-fivefold-year-on-year-increase.html",
    "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/afghanistan",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2025/zasady_oceniania/MGEP-R0-100-2505-zasady.pdf",
-   "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS?locations=AFG"
+   "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS?locations=AFG",
+   "https://www.theglobaleconomy.com/Afghanistan/Employment_in_agriculture/"
   ]
  },
  {
@@ -1541,7 +1547,7 @@
    {
     "k": "ludnosc",
     "t": "Kilka lat po uzyskaniu niepodległości przeniesiono stolicę do innego miasta.",
-    "d": "Kraj ogłosił niepodległość bez działań zbrojnych, co odróżnia go od wielu innych młodych państw."
+    "d": "Dawna stolica, Ałmaty, leży na skraju kraju i w strefie trzęsień ziemi, a Astana znajduje się bliżej środka państwa."
    }
   ],
   "pf": [
@@ -1570,7 +1576,8 @@
    "https://world-nuclear.org/information-library/country-profiles/countries-g-n/kazakhstan",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2016/formula_od_2015/MGE-R1_1P-162.pdf",
    "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-2605-zasady.pdf",
-   "https://en.wikipedia.org/wiki/North_Aral_Sea"
+   "https://en.wikipedia.org/wiki/North_Aral_Sea",
+   "https://en.wikipedia.org/wiki/Capital_relocation_in_Kazakhstan"
   ]
  },
  {
@@ -1651,7 +1658,7 @@
    {
     "t": "Duży udział Chin w światowym pogłowiu trzody chlewnej wiąże się między innymi z chowem przyzagrodowym w wielu małych gospodarstwach.",
     "p": true,
-    "w": "Rozdrobnione gospodarstwa prowadzą chów przyzagrodowy, a wieprzowina nie jest objęta religijnym zakazem."
+    "w": "Chów przyzagrodowy ma w małych gospodarstwach długą tradycję, choć dziś przeważają duże fermy. Wieprzowina nie jest objęta religijnym zakazem."
    }
   ],
   "nie_myl": {
@@ -1765,7 +1772,7 @@
     "klucz": "Przesądza ogromna gęstość zaludnienia w monsunowej delcie połączona z dominacją islamu. Juta potwierdza, że chodzi o ujście Gangesu i Brahmaputry."
    },
    {
-    "t": "Ponad 80% wartości eksportu tego kraju przynosi odzież, choć dawniej najważniejszym towarem eksportowym była juta. Około dwóch trzecich powierzchni leży niżej niż 5 m nad poziomem morza, dlatego wybrzeżu zagrażają cyklony tropikalne. Wielu mieszkańców wyjeżdża do pracy do państw Zatoki Perskiej.",
+    "t": "Ponad 80% wartości eksportu tego kraju przynosi odzież, choć dawniej najważniejszym towarem eksportowym była juta. Około dwóch trzecich powierzchni leży niżej niż 5 m nad poziomem morza, dlatego fale sztormowe podczas cyklonów tropikalnych łatwo zalewają wybrzeże. Wielu mieszkańców wyjeżdża do pracy do państw Zatoki Perskiej.",
     "klucz": "Przesądza niezwykle duży udział odzieży w eksporcie bardzo nisko położonego kraju. Pakistan też eksportuje wyroby włókiennicze, ale jest w większości suchy, a na północy ma wysokie góry."
    }
   ],
@@ -1783,7 +1790,7 @@
    {
     "k": "przyroda",
     "t": "Około dwóch trzecich powierzchni leży niżej niż 5 m nad poziomem morza.",
-    "d": "Wybrzeżu zagrażają cyklony tropikalne, a podnoszenie się poziomu oceanu zwiększa ryzyko zalania pól i osiedli."
+    "d": "Fale sztormowe podczas cyklonów tropikalnych łatwo zalewają wybrzeże, a podnoszenie się poziomu oceanu zwiększa ryzyko zalania pól i osiedli."
    },
    {
     "k": "rolnictwo",
@@ -2023,12 +2030,12 @@
   "id": "Wietnam",
   "opisy": [
    {
-    "t": "Państwo ciągnie się wzdłuż morza przez kilkanaście stopni szerokości geograficznej, a na jego południu wielka rzeka tworzy deltę. Po reformach rynkowych kraj przestał importować ryż i stał się jednym z największych jego eksporterów. Jest też drugim po Brazylii producentem kawy na świecie.",
+    "t": "Państwo ciągnie się wzdłuż morza przez kilkanaście stopni szerokości geograficznej, a na jego południu wielka rzeka tworzy deltę. Po reformach rynkowych kraj, który wcześniej musiał importować ryż, stał się jednym z największych jego eksporterów. Jest też drugim po Brazylii producentem kawy na świecie.",
     "klucz": "Przesądza drugie miejsce w produkcji kawy połączone z eksportem ryżu. Kształt wydłużony z północy na południe i delta Mekongu potwierdzają, że chodzi o Wietnam."
    },
    {
     "t": "Krajem tym nadal rządzi partia komunistyczna, ale gospodarka otworzyła się na zagranicznych inwestorów. Eksport napędzają elektronika, odzież i obuwie, a wśród zbóż zdecydowanie dominuje ryż. Do połowy XX w. była to kolonia francuska, a dziś kraj liczy ponad 100 mln mieszkańców.",
-    "klucz": "Rozstrzyga połączenie rządów partii komunistycznej z przeszłością kolonii francuskiej. W Chinach też rządzi partia komunistyczna, ale kraj ten jest kilkanaście razy ludniejszy."
+    "klucz": "Rozstrzyga połączenie rządów partii komunistycznej, przeszłości kolonii francuskiej i ponad 100 mln mieszkańców. Laos też był we władaniu Francji i rządzi w nim partia komunistyczna, ale ma tylko około 8 mln mieszkańców. W Chinach też rządzi partia komunistyczna, ale kraj ten jest kilkanaście razy ludniejszy."
    }
   ],
   "cechy": [
@@ -2098,7 +2105,9 @@
    "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/vietnam/",
    "https://documents1.worldbank.org/curated/en/099740005122628080/pdf/IDU-2ee874ce-e0c0-462b-9571-99e553ef83c9.pdf",
    "https://documents1.worldbank.org/curated/en/622581468776113788/pdf/278400vol1050Vietnam0Logistics.pdf",
-   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-A-2605-arkusz.pdf"
+   "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Geografia/MGEP-R0-100-A-2605-arkusz.pdf",
+   "https://vietnamnews.vn/Economy/1722987/rice-exports-up-but-surplus-down.html",
+   "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/laos"
   ]
  },
  {
@@ -2397,11 +2406,11 @@
    {
     "k": "surowce",
     "t": "Kraj jest największym producentem soli potasowych i jednym z największych producentów uranu.",
-    "d": "Z soli potasowych wytwarza się nawozy, a uran jest paliwem elektrowni jądrowych, więc popyt na te surowce jest stały."
+    "d": "Z soli potasowych wytwarza się nawozy, a uran jest paliwem elektrowni jądrowych, dlatego oba surowce kupuje wiele państw świata."
    },
    {
     "k": "ludnosc",
-    "t": "Około 90% mieszkańców żyje nie dalej niż 160 km od południowej granicy.",
+    "t": "Około dwie trzecie mieszkańców żyje nie dalej niż 100 km od południowej granicy.",
     "d": "Na południu klimat jest łagodniejszy, jest więcej ziemi uprawnej i blisko stąd do rynku Stanów Zjednoczonych."
    },
    {
@@ -2419,7 +2428,7 @@
    {
     "t": "Ogromna powierzchnia kraju sprawia, że ludność jest rozmieszczona rzadko, ale równomiernie.",
     "p": false,
-    "w": "Ludność jest rozmieszczona bardzo nierównomiernie. Około 90% mieszkańców żyje blisko południowej granicy, gdzie klimat jest łagodniejszy."
+    "w": "Ludność jest rozmieszczona bardzo nierównomiernie. Około dwie trzecie mieszkańców żyje nie dalej niż 100 km od południowej granicy, gdzie klimat jest łagodniejszy."
    },
    {
     "t": "Liczba ludności rośnie głównie dzięki imigracji, a nie dzięki wysokiej dzietności.",
@@ -2440,14 +2449,15 @@
    "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
    "https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/potash-facts",
    "https://energy-information.canada.ca/en/energy-facts/oil-natural-gas-coal",
-   "https://www150.statcan.gc.ca/n1/pub/96-325-x/2021001/article/00008-eng.htm"
+   "https://www150.statcan.gc.ca/n1/pub/96-325-x/2021001/article/00008-eng.htm",
+   "https://www.statcan.gc.ca/o1/en/plus/3250-canada-and-united-states-numbers-unique-relationship"
   ]
  },
  {
   "id": "Stany Zjednoczone",
   "opisy": [
    {
-    "t": "To trzecie pod względem liczby ludności państwo świata ma bardzo wydajne rolnictwo, które wytwarza zaledwie około 1% PKB. Na równinach w centrum kraju uprawia się kukurydzę i soję, a na cieplejszym południu bawełnę. Rośnie udział ludności hiszpańskojęzycznej, co wynika z imigracji.",
+    "t": "To trzecie pod względem liczby ludności państwo świata ma bardzo wydajne rolnictwo, które wytwarza zaledwie około 1% PKB. Na równinach w centrum kraju uprawia się kukurydzę i soję, a na cieplejszym południu bawełnę. Rośnie udział ludności hiszpańskojęzycznej, co wynika z imigracji i z dużej liczby urodzeń w tej grupie.",
     "klucz": "Rozstrzyga układ stref upraw, czyli kukurydza w centrum i bawełna na południu, przy bardzo małym udziale rolnictwa w PKB. Napływ ludności hiszpańskojęzycznej potwierdza, że chodzi o sąsiada Meksyku."
    },
    {
@@ -2494,7 +2504,7 @@
    {
     "k": "gospodarka",
     "t": "Usługi wytwarzają prawie 80% PKB, a kraj przoduje w zaawansowanych technologiach.",
-    "d": "Rozwój technologii i mechanizacja zmniejszają udział rolnictwa i przemysłu w strukturze PKB."
+    "d": "Wraz z bogaceniem się społeczeństwa rośnie popyt na usługi, dlatego udział rolnictwa i przemysłu w PKB maleje."
    }
   ],
   "pf": [
@@ -2705,7 +2715,7 @@
     "klucz": "Rozstrzygają żyzne stepy, czyli Pampa, oraz suche i chłodne południe, czyli Patagonia. Pochodzenie ludności z Włoch i Hiszpanii oraz bardzo duża stolica potwierdzają wybór."
    },
    {
-    "t": "Na południu tego państwa leży sucha wyżyna, na której hoduje się owce, ponieważ wysokie góry na zachodzie zatrzymują wilgoć znad oceanu. Najważniejszym towarem eksportowym jest śruta sojowa. Językiem urzędowym jest hiszpański, a ponad 90% ludności mieszka w miastach.",
+    "t": "Na południu tego państwa leży sucha wyżyna, na której hoduje się owce, ponieważ wysokie góry na zachodzie zatrzymują wilgoć znad oceanu. Jednym z najważniejszych towarów eksportowych jest śruta sojowa. Językiem urzędowym jest hiszpański, a ponad 90% ludności mieszka w miastach.",
     "klucz": "Przesądza sucha wyżyna w cieniu opadowym Andów połączona z eksportem przetworów z soi. W Chile góry leżą na wschodzie kraju, a głównym towarem eksportowym jest miedź."
    }
   ],
@@ -2727,7 +2737,7 @@
    },
    {
     "k": "rolnictwo",
-    "t": "Najważniejszymi towarami eksportowymi są śruta sojowa i kukurydza.",
+    "t": "Do najważniejszych towarów eksportowych należą śruta sojowa i kukurydza.",
     "d": "Przetwarzanie soi na śrutę i olej w kraju podnosi wartość eksportu."
    },
    {
@@ -2776,19 +2786,21 @@
    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json",
    "https://www.bpb.de/themen/migration-integration/regionalprofile/english-version-country-profiles/203942/historical-developments-of-immigration-and-emigration/",
    "https://ebsco.com/research-starters/agriculture-and-agribusiness/argentinas-agricultural-land",
-   "https://journals.uair.arizona.edu/index.php/rangelands/article/download/19244/18907"
+   "https://journals.uair.arizona.edu/index.php/rangelands/article/download/19244/18907",
+   "https://www.rionegro.com.ar/energia/el-petroleo-paso-al-frente-de-las-exportaciones-argentinas-supero-al-maiz-y-a-la-soja-en-el-primer-semestre-de-2026-4664666/?amp=1",
+   "https://www.iprofesional.com/economia/472235-inedito-argentina-ya-le-vende-al-mundo-mas-petroleo-que-harina-de-soja"
   ]
  },
  {
   "id": "Chile",
   "opisy": [
    {
-    "t": "Państwo ciągnie się wąskim pasem przez prawie 40 stopni szerokości geograficznej, dlatego na północy leży skrajnie sucha pustynia, a na południu jest chłodno i wilgotno. Wydobywa się tu najwięcej miedzi na świecie. Około 90% ludności mieszka w środkowej części kraju, w klimacie śródziemnomorskim.",
+    "t": "Państwo ciągnie się wąskim pasem przez prawie 40 stopni szerokości geograficznej, dlatego na północy leży skrajnie sucha pustynia, a na południu jest chłodno i wilgotno. Wydobywa się tu najwięcej miedzi na świecie. Większość ludności mieszka w środkowej części kraju, w klimacie śródziemnomorskim.",
     "klucz": "Rozstrzyga południkowy, wąski kształt państwa połączony z pierwszym miejscem w wydobyciu miedzi. Peru też ma miedź i pustynię na wybrzeżu, ale nie ma klimatu śródziemnomorskiego."
    },
    {
     "t": "Płyta oceaniczna podsuwa się tu pod kontynentalną, co powoduje bardzo silne trzęsienia ziemi i tsunami. W środkowej części kraju, gdzie lato jest suche, a zima deszczowa, uprawia się winorośl i inne owoce na eksport. Najwięcej dochodów z eksportu przynosi miedź.",
-    "klucz": "Klimat z suchym latem i deszczową zimą, winorośl i eksport miedzi występują razem tylko w Chile. Argentyna także uprawia winorośl, ale eksportuje głównie produkty rolne i nie ma dostępu do Oceanu Spokojnego."
+    "klucz": "Klimat z suchym latem i deszczową zimą, winorośl i pierwsze miejsce miedzi w eksporcie występują razem tylko w Chile. Argentyna także uprawia winorośl, ale eksportuje głównie produkty rolne i nie ma dostępu do Oceanu Spokojnego."
    }
   ],
   "cechy": [
@@ -2858,7 +2870,8 @@
    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ci.json",
    "https://www.usgs.gov/centers/national-minerals-information-center/chile",
    "https://www.climate.gov/news-features/event-tracker/flooding-atacama-desert-how-did-happen",
-   "https://ui.adsabs.harvard.edu/abs/2010E&PSL.292...39G"
+   "https://ui.adsabs.harvard.edu/abs/2010E&PSL.292...39G",
+   "https://energymining.sa.gov.au/home/news/latest/maximising-south-australias-copper-opportunity"
   ]
  },
  {
@@ -3193,7 +3206,7 @@
   "opisy": [
    {
     "t": "To jedno z najstarszych demograficznie społeczeństw świata, w którym umiera więcej osób, niż się rodzi. Na północy, w dolinie największej rzeki, skupiają się przemysł i uprawa ryżu, natomiast południe jest wyraźnie uboższe. Większość mieszkańców to katolicy.",
-    "klucz": "Rozstrzyga silny kontrast między uprzemysłowioną północą a uboższym południem oraz uprawa ryżu w dolinie Padu. Hiszpania również się starzeje, ale nie ma takiego podziału na północ i południe."
+    "klucz": "Rozstrzyga silny kontrast między uprzemysłowioną północą a uboższym południem oraz uprawa ryżu w dolinie Padu. Hiszpania również się starzeje, ale zbiera mniej ryżu, a jej najbogatszy region, Madryt, leży w środku kraju."
    },
    {
     "t": "Na półwyspie i wyspach tego państwa działają wulkany, a w górach zdarzają się niszczące trzęsienia ziemi. Kraj należy do czołowych producentów winogron i oliwek, a w Unii Europejskiej zbiera najwięcej ryżu. Duże dochody przynosi turystyka.",
@@ -3223,7 +3236,7 @@
    },
    {
     "k": "ludnosc",
-    "t": "Prawie co czwarty mieszkaniec ma co najmniej 65 lat.",
+    "t": "Co czwarty mieszkaniec ma co najmniej 65 lat.",
     "d": "Przyczyną są niska dzietność i długie życie, a skutkiem brak rąk do pracy i rosnące wydatki na emerytury."
    },
    {
@@ -3267,14 +3280,15 @@
    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/it.json",
    "https://www.fas.usda.gov/data/italy-italian-rice-overview",
    "https://blogs.lse.ac.uk/economichistory/2022/09/30/the-origins-of-italys-north-south-divide",
-   "https://zpe.gov.pl/a/europa-poludniowa---cechy-srodowiska-przyrodniczego/DdNpdpfs"
+   "https://zpe.gov.pl/a/europa-poludniowa---cechy-srodowiska-przyrodniczego/DdNpdpfs",
+   "https://www.istat.it/comunicato-stampa/indicatori-demografici-anno-2025/"
   ]
  },
  {
   "id": "Rosja",
   "opisy": [
    {
-    "t": "W tym ogromnym państwie większość ludności mieszka na zachodzie, a wieloletnia zmarzlina obejmuje około dwóch trzecich obszaru. Liczba ludności maleje, ponieważ zgonów jest więcej niż urodzeń, a mężczyźni żyją średnio o około 10 lat krócej niż kobiety. Eksport opiera się na ropie naftowej i gazie ziemnym.",
+    "t": "W tym ogromnym państwie większość ludności mieszka na zachodzie, a wieloletnia zmarzlina obejmuje około dwóch trzecich obszaru. Liczba ludności maleje, ponieważ zgonów jest więcej niż urodzeń, a mężczyźni żyją średnio o ponad 10 lat krócej niż kobiety. Eksport opiera się na ropie naftowej i gazie ziemnym.",
     "klucz": "Rozstrzyga bardzo duża różnica długości życia kobiet i mężczyzn przy malejącej liczbie ludności. Kanada też ma zmarzlinę i dużą powierzchnię, ale liczba jej ludności rośnie."
    },
    {
@@ -3349,7 +3363,8 @@
    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
    "https://www.osw.waw.pl/pl/publikacje/komentarze-osw/2024-07-03/dorazna-stabilnosc-dlugofalowe-problemy-sytuacja-demograficzna",
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10247633",
-   "https://link.springer.com/chapter/10.1007/978-3-030-77451-6_1"
+   "https://link.springer.com/chapter/10.1007/978-3-030-77451-6_1",
+   "https://istories.media/news/2026/12/01/prodolzhitelnost-zhizni-sredi-muzhchin-upala-do-65-let-nizhe-chem-vo-vremya-pandemii-i-na-urovne-ugandi/"
   ]
  },
  {
@@ -3442,7 +3457,7 @@
     "klucz": "Rozstrzyga położenie na grzbiecie śródoceanicznym, gdzie płyty się rozsuwają. Japonia, Filipiny i Indonezja też są wyspiarskie i wulkaniczne, ale leżą w strefach subdukcji i mają wielokrotnie więcej ludności."
    },
    {
-    "t": "Tania energia elektryczna przyciągnęła do tego kraju huty aluminium, choć nie wydobywa się tu rud tego metalu. Drugim ważnym towarem eksportowym są ryby. Lasy zajmują mniej niż 1% powierzchni, a duże obszary pokrywają lodowce.",
+    "t": "Tania energia elektryczna przyciągnęła do tego kraju huty aluminium, choć nie wydobywa się tu rud tego metalu. Równie ważnym towarem eksportowym są ryby. Lasy zajmują mniej niż 1% powierzchni, a duże obszary pokrywają lodowce.",
     "klucz": "Przesądzają huty aluminium działające dzięki taniej energii w kraju bez rud tego metalu i prawie bez lasów. Norwegia również eksportuje aluminium i ryby, ale lasy zajmują tam około jednej trzeciej powierzchni."
    }
   ],
@@ -3649,7 +3664,7 @@
    },
    {
     "k": "gospodarka",
-    "t": "Kraj eksportuje głównie samochody i części do nich.",
+    "t": "Ważnymi towarami eksportowymi są samochody, części do nich i sprzęt elektryczny.",
     "d": "Niższe koszty pracy i członkostwo w Unii Europejskiej przyciągnęły zagranicznych inwestorów."
    }
   ],
@@ -3679,14 +3694,15 @@
    "https://www.osw.waw.pl/en/publikacje/osw-commentary/2025-03-21/thirty-years-crisis-romanias-demographic-situation",
    "https://worldheritageoutlook.iucn.org/node/1054",
    "https://agerpres.ro/english/2026/03/31/romania-ranks-1st-in-eu-for-sunflower-agricultural-crop-production-rises-across-all-crops-in-2025--1542760",
-   "https://www.romania-insider.com/romania-resident-population-ins-january-2026"
+   "https://www.romania-insider.com/romania-resident-population-ins-january-2026",
+   "https://tradingeconomics.com/romania/exports-by-category"
   ]
  },
  {
   "id": "śląskie",
   "opisy": [
    {
-    "t": "Województwo to ma najwyższą gęstość zaludnienia w Polsce, a większość mieszkańców żyje w miastach tworzących rozległą konurbację. Rozwój przemysłu zaczął się tu od wydobycia węgla kamiennego i hutnictwa, które po 1989 r. przeszły głęboką restrukturyzację. Dziś ważne miejsce zajmuje produkcja samochodów i części do nich.",
+    "t": "Województwo to ma najwyższą gęstość zaludnienia w Polsce, a większość mieszkańców żyje w miastach, z których wiele tworzy rozległą konurbację. Rozwój przemysłu zaczął się tu od wydobycia węgla kamiennego i hutnictwa, które po 1989 r. przeszły głęboką restrukturyzację. Dziś ważne miejsce zajmuje produkcja samochodów i części do nich.",
     "klucz": "Przesądza połączenie wielkiej konurbacji z wydobyciem węgla kamiennego. Drugie czynne zagłębie tego surowca w Polsce leży w regionie rolniczym i słabo zurbanizowanym."
    },
    {
@@ -3937,7 +3953,7 @@
     "klucz": "Przesądzają rudy miedzi i hutnictwo miedzi, ponieważ wydobycie tego surowca w Polsce skupia się w jednym okręgu. Długi okres wegetacyjny potwierdza położenie na południowym zachodzie."
    },
    {
-    "t": "Na południu wznoszą się stare góry zrębowe, w których działa najwięcej uzdrowisk w kraju. Region dostarcza największą część krajowego wydobycia kamieni łamanych i blocznych. Na jego krańcu, przy granicy z dwoma państwami, elektrownia spala węgiel brunatny z sąsiedniej odkrywki.",
+    "t": "Na południu wznoszą się stare góry zrębowe, a uzdrowisk jest w regionie najwięcej w kraju. Region dostarcza największą część krajowego wydobycia kamieni łamanych i blocznych. Na jego krańcu, przy granicy z dwoma państwami, elektrownia spala węgiel brunatny z sąsiedniej odkrywki.",
     "klucz": "Rozstrzyga zestaw: góry zrębowe z uzdrowiskami, surowce skalne i węgiel brunatny przy granicy dwóch państw. Drugi wielki producent kamienia leży w głębi kraju i nie ma takiej elektrowni."
    }
   ],
@@ -3969,7 +3985,7 @@
    },
    {
     "k": "przyroda",
-    "t": "W Sudetach działa najwięcej uzdrowisk w Polsce.",
+    "t": "W województwie działa najwięcej uzdrowisk w Polsce, głównie w Sudetach.",
     "d": "Wody mineralne wypływają wzdłuż uskoków, które powstały podczas zrębowego wypiętrzania gór."
    },
    {
@@ -4356,7 +4372,7 @@
    {
     "k": "przyroda",
     "t": "Przeważają gleby płowe, brunatne i bielicowe na utworach polodowcowych.",
-    "d": "Dlatego plony pszenicy bywają niższe niż na czarnoziemach i rędzinach wschodniej Polski."
+    "d": "Powstały na glinach i piaskach pozostawionych przez lądolód, dlatego ich żyzność bardzo się różni."
    },
    {
     "k": "przyroda",
@@ -4396,7 +4412,7 @@
     "w": "Skroplony gaz przywożą statki z różnych części świata, więc można wybierać dostawców."
    },
    {
-    "t": "Plony pszenicy są w zachodniopomorskim wyższe niż w lubelskim, ponieważ dominują tu czarnoziemy na lessach.",
+    "t": "W zachodniopomorskim uprawia się pszenicę, ponieważ dominują tu czarnoziemy na lessach.",
     "p": false,
     "w": "Czarnoziemy na lessach występują w lubelskim, a w zachodniopomorskim przeważają gleby na utworach polodowcowych."
    }
@@ -4420,7 +4436,7 @@
     "klucz": "Przesądzają uprawy chmielu i malin na żyznych glebach połączone z najniższym PKB na mieszkańca. Inne regiony z dobrymi glebami, na przykład na południowym zachodzie, są znacznie bogatsze."
    },
    {
-    "t": "W jednej czynnej kopalni wydobywa się węgiel kamienny z osadów karbonu, a mimo to energii elektrycznej tu brakuje. Największym zakładem przemysłowym są azoty, które dostarczają nawozy rolnikom w całym kraju. Region graniczy z dwoma państwami spoza Unii Europejskiej, a w rolnictwie pracuje bardzo duża część ludności.",
+    "t": "W jednej czynnej kopalni wydobywa się węgiel kamienny z osadów karbonu, a mimo to energii elektrycznej tu brakuje. Do największych zakładów przemysłowych należą azoty, które dostarczają nawozy rolnikom w całym kraju. Region graniczy z dwoma państwami spoza Unii Europejskiej, a w rolnictwie pracuje bardzo duża część ludności.",
     "klucz": "Rozstrzyga jedna kopalnia węgla kamiennego w regionie rolniczym przy wschodniej granicy. W drugim zagłębiu węglowym kopalń jest wiele, a rolnictwo ma małe znaczenie."
    }
   ],
@@ -4491,7 +4507,8 @@
    "https://zpe.gov.pl/a/przeczytaj/DiHSeQUMW",
    "https://www.gov.pl/web/rolnictwo/analizy-rynkowe10",
    "https://strategia.lubelskie.pl/rot/news/2021.01.21.pdf",
-   "https://www.pgi.gov.pl/surowce/energetyczne/wegiel-kamienny.html"
+   "https://www.pgi.gov.pl/surowce/energetyczne/wegiel-kamienny.html",
+   "https://lw.com.pl/pracownicy"
   ]
  },
  {
@@ -4833,7 +4850,7 @@
     "klucz": "Przesądza pierwsze miejsce w hodowli trzody chlewnej połączone z najniższym bezrobociem. O wynikach rolnictwa decyduje wysoka kultura rolna, a nie wyjątkowo żyzne gleby."
    },
    {
-    "t": "Złoża węgla brunatnego we wschodniej części się wyczerpują, dlatego kopalnie i elektrownie ogranicza się i zamyka. Sól kamienną wydobywa się w kopalni podziemnej, a jednym z największych pracodawców jest fabryka samochodów dostawczych. Rolnicy osiągają dobre wyniki mimo częstych susz.",
+    "t": "Złoża węgla brunatnego we wschodniej części się wyczerpały, dlatego w 2026 r. zakończono stałe wydobycie, a elektrownie się zamyka. Sól kamienną wydobywa się w kopalni podziemnej, a jednym z największych pracodawców jest fabryka samochodów dostawczych. Rolnicy osiągają dobre wyniki mimo częstych susz.",
     "klucz": "Rozstrzyga zestaw: gasnące zagłębie węgla brunatnego, podziemna kopalnia soli i fabryka samochodów dostawczych. W regionie z największą elektrownią na węgiel brunatny nie ma takiej kopalni soli."
    }
   ],
@@ -4855,8 +4872,8 @@
    },
    {
     "k": "surowce",
-    "t": "W okolicach Konina kończy się wydobycie węgla brunatnego.",
-    "d": "Złoża się wyczerpują, a rosnące koszty emisji CO2 obniżają opłacalność elektrowni."
+    "t": "W okolicach Konina w 2026 r. zakończono stałe wydobycie węgla brunatnego.",
+    "d": "Złoża się wyczerpały, a rosnące koszty emisji CO2 obniżyły opłacalność elektrowni."
    },
    {
     "k": "surowce",
@@ -4904,7 +4921,8 @@
    "https://zpe.gov.pl/a/przeczytaj/DiHSeQUMW",
    "https://katowice.stat.gov.pl/files/gfx/katowice/pl/defaultstronaopisowa/1185/1/2/produkt_krajowy_brutto_i_wartosc_dodana_brutto_w_przekroju_regionow_w_2023_r._2.pdf",
    "https://www.pgi.gov.pl/surowce/chemiczne/sol-kamienna.html",
-   "https://biznes.interia.pl/praca/news-zwodnicza-mapa-polskiego-bezrobocia-suche-liczby-nie-pokazuj,nId,22546937"
+   "https://biznes.interia.pl/praca/news-zwodnicza-mapa-polskiego-bezrobocia-suche-liczby-nie-pokazuj,nId,22546937",
+   "https://www.parkiet.com/energetyka/art45205921-mniejsze-zatrudnienie-i-wiekszy-dlug-ze-pak-podsumowuje-pierwsze-polrocze"
   ]
  },
  {
@@ -4957,13 +4975,13 @@
    },
    {
     "k": "ludnosc",
-    "t": "Liczba ludności maleje, a dzietność jest niska.",
+    "t": "Liczba ludności maleje, a urodzeń jest mało.",
     "d": "Brak pracy poza rolnictwem skłania młodych do wyjazdu, więc rodziny zakładają w innych regionach."
    }
   ],
   "pf": [
    {
-    "t": "Niska dzietność w województwie świętokrzyskim ma związek z wyjazdami młodych ludzi do innych regionów.",
+    "t": "Mała liczba urodzeń w województwie świętokrzyskim ma związek z wyjazdami młodych ludzi do innych regionów.",
     "p": true,
     "w": "Osoby w wieku rozrodczym szukają pracy w dużych aglomeracjach i tam zakładają rodziny."
    },
