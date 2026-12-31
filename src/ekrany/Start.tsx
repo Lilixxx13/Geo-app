@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useKonto, zaloguj } from '../konto/konto.ts'
 import { NAZWY_WARSTW, ZAKRESY, zestaw, type Mapa } from '../mapa/dane.ts'
 import { Globus } from '../mapa/globus.ts'
+import { NAZWA } from '../nazwa.ts'
 import { doPowtorki, dzienMatury, numerDnia, odmiana, type Wpis } from '../nauka/powtorki.ts'
 import { usePostep } from '../nauka/zapis.ts'
 import { SKALY } from '../skaly/dane.ts'
@@ -46,7 +47,7 @@ export function Start() {
   return (
     <div className="strona">
       <header className="gora">
-        <a className="logo" href="#/">Południk</a>
+        <a className="logo" href="#/">{NAZWA}</a>
         <nav aria-label="Działy"><a href="#/mapa/E/panstwa">Mapa</a><a href="#/skaly">Skały</a><a href="#/postep">Postęp</a></nav>
         {konto.stan === 'wylogowany' ? <button className="guzik pusty maly" type="button" onClick={() => void zaloguj()}>Zaloguj przez Google</button>
           : <a className="guzik pusty maly" href="#/konto">{konto.stan === 'zalogowany' || konto.stan === 'bezsieci' ? 'Twoje konto' : 'Konto'}</a>}
