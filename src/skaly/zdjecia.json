@@ -1,1 +1,555 @@
-{}
+{
+ "granit": [
+  {
+   "plik": "granit-1.jpg",
+   "autor": "Piotr Sosnowski",
+   "licencja": "CC BY-SA 4.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#000001"
+  },
+  {
+   "plik": "granit-2.jpg",
+   "autor": "Piotr Sosnowski",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT",
+   "tlo": "#030305"
+  }
+ ],
+ "dioryt": [
+  {
+   "plik": "dioryt-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3e0bab099-6bc1-4a75-a38f-24b0f4b97f20",
+   "przyciete": true,
+   "tlo": "#fdfdfd"
+  }
+ ],
+ "gabro": [
+  {
+   "plik": "gabro-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3133ae0c1-d7d6-4a20-abc6-452b4842d426",
+   "przyciete": true,
+   "tlo": "#fdfdfd"
+  },
+  {
+   "plik": "gabro-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3bf1fda57-df0a-4e87-a60d-2f8fd6a9a7f4",
+   "przyciete": true,
+   "tlo": "#ffffff"
+  }
+ ],
+ "bazalt": [
+  {
+   "plik": "bazalt-1.jpg",
+   "autor": "James St. John",
+   "licencja": "CC BY 2.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "zrodlo": "https://www.flickr.com/photos/jsjgeology/48674617291",
+   "tlo": "#bab8bb"
+  },
+  {
+   "plik": "bazalt-2.jpg",
+   "autor": "James St. John",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT",
+   "tlo": "#1c140b"
+  }
+ ],
+ "andezyt": [
+  {
+   "plik": "andezyt-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/39f36efa3-1362-4fe0-bef4-407b4aed2de6",
+   "przyciete": true,
+   "tlo": "#1b274a"
+  }
+ ],
+ "pumeks": [
+  {
+   "plik": "pumeks-1.jpg",
+   "autor": "Benjamint444",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#f9f8fa"
+  },
+  {
+   "plik": "pumeks-2.jpg",
+   "autor": "James St. John",
+   "licencja": "CC BY 2.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#686157"
+  }
+ ],
+ "obsydian": [
+  {
+   "plik": "obsydian-1.jpg",
+   "autor": "Krassotkin",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#ffffff"
+  },
+  {
+   "plik": "obsydian-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3e661d1c8-109e-41a5-8098-24491103281d",
+   "przyciete": true,
+   "tlo": "#d2a179"
+  }
+ ],
+ "tuf": [
+  {
+   "plik": "tuf-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3ad4a852d-05e8-4e24-af8d-f84e2e1a47b8",
+   "przyciete": true,
+   "tlo": "#eee9f0"
+  },
+  {
+   "plik": "tuf-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/33b9325bf-9c5f-448e-94ee-15bf6b9ebd62",
+   "przyciete": true,
+   "tlo": "#d7d8dc"
+  }
+ ],
+ "zwir": [
+  {
+   "plik": "zwir-1.jpg",
+   "autor": "Seian",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT"
+  }
+ ],
+ "piasek": [
+  {
+   "plik": "piasek-1.jpg",
+   "autor": "Amada44",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV"
+  },
+  {
+   "plik": "piasek-2.jpg",
+   "autor": "Manfred Morgner",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT"
+  }
+ ],
+ "zlepieniec": [
+  {
+   "plik": "zlepieniec-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/336d63300-81fe-4966-8365-80b37a4b7efe",
+   "przyciete": true,
+   "tlo": "#f6f4f5"
+  },
+  {
+   "plik": "zlepieniec-2.jpg",
+   "autor": "James St. John",
+   "licencja": "CC BY 2.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV"
+  }
+ ],
+ "piaskowiec": [
+  {
+   "plik": "piaskowiec-1.jpg",
+   "autor": "Zumthie",
+   "licencja": "domena publiczna",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#c07839"
+  },
+  {
+   "plik": "piaskowiec-2.jpg",
+   "autor": "James St. John",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT",
+   "tlo": "#938d79"
+  }
+ ],
+ "ilowiec": [
+  {
+   "plik": "ilowiec-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/39c801626-1041-4738-b8ba-196b739ea8cd",
+   "przyciete": true,
+   "tlo": "#f5f6f8"
+  }
+ ],
+ "less": [
+  {
+   "plik": "less-1.jpg",
+   "autor": "Ji-Elle",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#000000"
+  }
+ ],
+ "glina": [
+  {
+   "plik": "glina-1.jpg",
+   "autor": "Jared Tarbell",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT"
+  },
+  {
+   "plik": "glina-2.jpg",
+   "autor": "Sten",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV"
+  }
+ ],
+ "wapien": [
+  {
+   "plik": "wapien-1.jpg",
+   "autor": "Piotr Sosnowski",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT",
+   "tlo": "#010102"
+  },
+  {
+   "plik": "wapien-2.jpg",
+   "autor": "Stadtmuseum Berlin",
+   "licencja": "CC BY 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#0d0f0f"
+  }
+ ],
+ "kreda": [
+  {
+   "plik": "kreda-1.jpg",
+   "autor": "Superagent001",
+   "licencja": "CC BY-SA 4.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#7e8286"
+  }
+ ],
+ "wegiel-kamienny": [
+  {
+   "plik": "wegiel-kamienny-1.jpg",
+   "autor": "Piotr Sosnowski",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT",
+   "tlo": "#0c0c12"
+  }
+ ],
+ "wegiel-brunatny": [
+  {
+   "plik": "wegiel-brunatny-1.jpg",
+   "autor": "Prissantenbär",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT"
+  }
+ ],
+ "sol": [
+  {
+   "plik": "sol-1.jpg",
+   "autor": "Piotr Sosnowski",
+   "licencja": "CC BY-SA 4.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "zrodlo": "https://commons.wikimedia.org/wiki/File:Halit_2.JPG",
+   "tlo": "#010103"
+  },
+  {
+   "plik": "sol-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3a57d1ea6-ff1e-4586-8428-29c8d1304c70",
+   "przyciete": true,
+   "tlo": "#00022b"
+  },
+  {
+   "plik": "sol-3.jpg",
+   "autor": "emememy (Pixabay)",
+   "licencja": "domena publiczna",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PuNhGps57"
+  }
+ ],
+ "gips": [
+  {
+   "plik": "gips-1.jpg",
+   "autor": "Lanzi",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#1e2828"
+  },
+  {
+   "plik": "gips-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3e7627d20-299e-443e-b64a-8f3feb28c872",
+   "przyciete": true,
+   "tlo": "#000113"
+  }
+ ],
+ "trawertyn": [
+  {
+   "plik": "trawertyn-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3c2923b9d-ef8b-4946-b785-8b9ad86d4308",
+   "przyciete": true,
+   "tlo": "#fbfbfb"
+  },
+  {
+   "plik": "trawertyn-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/33f525248-69a1-4de5-8bfd-72a6fecce588",
+   "przyciete": true,
+   "tlo": "#fbfbfb"
+  }
+ ],
+ "gnejs": [
+  {
+   "plik": "gnejs-1.jpg",
+   "autor": "Piotr Sosnowski",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT",
+   "tlo": "#010103"
+  },
+  {
+   "plik": "gnejs-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/370e679a4-6b76-40c4-91a5-06f0c7ee8922",
+   "przyciete": true
+  }
+ ],
+ "marmur": [
+  {
+   "plik": "marmur-1.jpg",
+   "autor": "Piotr Sosnowski",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT",
+   "tlo": "#050409"
+  },
+  {
+   "plik": "marmur-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3185236f7-101e-4ac4-8eff-cd9e480d2c35",
+   "przyciete": true
+  }
+ ],
+ "lupek": [
+  {
+   "plik": "lupek-1.jpg",
+   "autor": "Michael C. Rygel",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/PkQaHFTtT",
+   "tlo": "#000000"
+  },
+  {
+   "plik": "lupek-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3ba0a4455-3232-4269-b67b-859c8b9b5cca",
+   "przyciete": true,
+   "tlo": "#691e01"
+  }
+ ],
+ "kwarcyt": [
+  {
+   "plik": "kwarcyt-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/380eb858d-66fb-4e82-902f-8d39bc941d33",
+   "przyciete": true,
+   "tlo": "#f6f6f8"
+  }
+ ],
+ "kwarc": [
+  {
+   "plik": "kwarc-1.jpg",
+   "autor": "Rob Lavinsky",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://commons.wikimedia.org/wiki/File:Quartz-qtzrl-14ab.jpg",
+   "tlo": "#000000"
+  },
+  {
+   "plik": "kwarc-2.jpg",
+   "autor": "Thomas Bresson",
+   "licencja": "CC BY 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#b5b1aa"
+  }
+ ],
+ "ortoklaz": [
+  {
+   "plik": "ortoklaz-1.jpg",
+   "autor": "Didier Descouens",
+   "licencja": "CC BY-SA 4.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "zrodlo": "https://commons.wikimedia.org/wiki/File:OrthoclaseBresil.jpg",
+   "tlo": "#000000"
+  },
+  {
+   "plik": "ortoklaz-2.jpg",
+   "autor": "James St. John",
+   "licencja": "domena publiczna",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "zrodlo": "https://www.flickr.com/photos/jsjgeology/32499528651",
+   "tlo": "#aaabb4"
+  }
+ ],
+ "muskowit": [
+  {
+   "plik": "muskowit-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/302ddb703-030b-4a5c-8e22-31e2004c2391",
+   "przyciete": true,
+   "tlo": "#fcfcfc"
+  },
+  {
+   "plik": "muskowit-2.jpg",
+   "autor": "James St. John",
+   "licencja": "CC BY 2.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#636264"
+  }
+ ],
+ "biotyt": [
+  {
+   "plik": "biotyt-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3986246fc-f40d-46ba-966d-a006f1050d51",
+   "przyciete": true,
+   "tlo": "#a77458"
+  }
+ ],
+ "kalcyt": [
+  {
+   "plik": "kalcyt-1.jpg",
+   "autor": "Rob Lavinsky",
+   "licencja": "CC BY-SA 3.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "zrodlo": "https://commons.wikimedia.org/wiki/File:Calcite-20188.jpg",
+   "tlo": "#000000"
+  },
+  {
+   "plik": "kalcyt-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/38dca857a-d1e7-413e-a343-4fbaf1c1e960",
+   "przyciete": true,
+   "tlo": "#666e80"
+  }
+ ],
+ "oliwin": [
+  {
+   "plik": "oliwin-1.jpg",
+   "autor": "autor niepodany",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "https://commons.wikimedia.org/wiki/File:Papakolea_Beach_sand_high_mag_052915.jpg"
+  }
+ ],
+ "amfibol": [
+  {
+   "plik": "amfibol-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3a7d5c618-3105-4d06-afa2-5b718b7ff8a6",
+   "przyciete": true,
+   "tlo": "#d2d2d2"
+  },
+  {
+   "plik": "amfibol-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/32c75bcab-da2c-489b-ae17-1fdaf91baf77",
+   "przyciete": true,
+   "tlo": "#fefefe"
+  },
+  {
+   "plik": "amfibol-3.jpg",
+   "autor": "James St. John",
+   "licencja": "CC BY 2.0",
+   "licencjaUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "zrodlo": "https://zpe.gov.pl/pdf/POai8qhrV",
+   "tlo": "#dcd7c0"
+  }
+ ],
+ "piryt": [
+  {
+   "plik": "piryt-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/38b752552-5d41-4865-bb6d-99a67335ee7d",
+   "przyciete": true,
+   "tlo": "#ffffff"
+  },
+  {
+   "plik": "piryt-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/30e1bfa9e-8f77-4944-8362-0634c24fe021",
+   "przyciete": true,
+   "tlo": "#01010d"
+  }
+ ]
+}

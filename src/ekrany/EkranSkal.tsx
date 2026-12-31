@@ -86,7 +86,7 @@ export function EkranSkal() {
       <aside className="obraz">
         <Powrot />
         {cel?.foto && (tryb !== 'cechy' || wynik) ? (
-          <div className="foto" key={cel.foto.plik}>
+          <div className={'foto' + (cel.foto.tlo ? ' cale' : '')} style={{ background: cel.foto.tlo }} key={cel.foto.plik}>
             <img src={'/skaly/' + cel.foto.plik} alt={wynik || tryb === 'geneza' ? cel.s.n : `Zdjęcie do rozpoznania: ${mineral ? 'minerał' : 'skała'}`} />
             <p className="podpis-foto">Fot. {cel.foto.autor}, {cel.foto.licencjaUrl ? <a href={cel.foto.licencjaUrl} target="_blank" rel="noreferrer">{cel.foto.licencja}</a> : cel.foto.licencja}{wynik && <>, <a href={cel.foto.zrodlo} target="_blank" rel="noreferrer">źródło</a></>}</p>
           </div>

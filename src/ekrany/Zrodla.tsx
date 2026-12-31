@@ -1,6 +1,9 @@
 import { SKALY, ZDJECIA } from '../skaly/dane.ts'
 import { Powrot } from './wspolne.tsx'
 
+const STRONY: [string, string][] = [['wikimedia.org', 'Wikimedia Commons'], ['flickr.com', 'Flickr'], ['zpe.gov.pl', 'materiał na zpe.gov.pl']]
+const strona = (u: string) => STRONY.find(([h]) => u.includes(h))?.[1] ?? 'karta okazu w muzeum'
+
 export function Zrodla() {
   return (
     <main className="kolumna">
@@ -11,7 +14,7 @@ export function Zrodla() {
       <section>
         <h2>Zdjęcia skał i minerałów</h2>
         <ul className="zrodla">
-          {SKALY.flatMap((s) => (ZDJECIA[s.id] ?? []).map((z) => <li key={z.plik}><strong>{s.n}</strong>: {z.autor}, {z.licencjaUrl ? <a href={z.licencjaUrl} target="_blank" rel="noreferrer">{z.licencja}</a> : z.licencja}, <a href={z.zrodlo} target="_blank" rel="noreferrer">Wikimedia Commons</a>. Zdjęcie zmniejszone{z.przyciete ? ' i przycięte' : ''}.</li>))}
+          {SKALY.flatMap((s) => (ZDJECIA[s.id] ?? []).map((z) => <li key={z.plik}><strong>{s.n}</strong>: {z.autor}, {z.licencjaUrl ? <a href={z.licencjaUrl} target="_blank" rel="noreferrer">{z.licencja}</a> : z.licencja}, <a href={z.zrodlo} target="_blank" rel="noreferrer">{strona(z.zrodlo)}</a>. Zdjęcie zmniejszone{z.przyciete ? ' i przycięte' : ''}.</li>))}
         </ul>
       </section>
     </main>

@@ -4,7 +4,8 @@ import zdjecia from './zdjecia.json' with { type: 'json' }
 export type Grupa = 'glebinowa' | 'wylewna' | 'okruchowa' | 'organiczna' | 'chemiczna' | 'przeobrazona' | 'mineral'
 /** zdjecie: rozpoznaj po wyglądzie, cechy: rozpoznaj po opisie, geneza: opisz, jak powstaje */
 export type Tryb = 'zdjecie' | 'cechy' | 'geneza'
-export interface Zdjecie { przyciete?: boolean; plik: string; autor: string; licencja: string; licencjaUrl: string; zrodlo: string }
+/** tlo: kolor tła okazu, wtedy zdjęcie widać w całości; bez niego zdjęcie wypełnia panel */
+export interface Zdjecie { przyciete?: boolean; tlo?: string; plik: string; autor: string; licencja: string; licencjaUrl: string; zrodlo: string }
 export interface Skala {
   id: string
   n: string
