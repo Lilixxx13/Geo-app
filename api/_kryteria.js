@@ -153,14 +153,14 @@ export default {
   "nazwa": "Porfir",
   "opis": [
    "Struktura: porfirowa: duże kryształy w drobnym tle",
-   "Barwa: czerwonobrunatna, fioletowawa",
+   "Barwa: czerwonobrunatna, fioletowawa, czasem szara",
    "Skład: skalenie i kwarc",
    "W Polsce: okolice Krzeszowic (Miękinia, Zalas), Góry Kamienne"
   ],
   "cechy": {
    "kryteria": [
     "Struktura porfirowa: pojedyncze większe kryształy w drobnym tle skalnym",
-    "Czerwonawa lub brunatna barwa",
+    "Tło najczęściej czerwonawe lub brunatne, czasem szare",
     "Większe kryształy to skalenie i kwarc"
    ],
    "wzor": "Skała ma strukturę porfirową: w drobnym, czerwonobrunatnym tle widać pojedyncze większe kryształy skaleni i kwarcu."

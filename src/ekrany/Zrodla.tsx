@@ -1,7 +1,7 @@
 import { SKALY, ZDJECIA } from '../skaly/dane.ts'
 import { Powrot } from './wspolne.tsx'
 
-const STRONY: [string, string][] = [['wikimedia.org', 'Wikimedia Commons'], ['flickr.com', 'Flickr'], ['zpe.gov.pl', 'materiał na zpe.gov.pl']]
+const STRONY: [string, string][] = [['wikimedia.org', 'Wikimedia Commons'], ['flickr.com', 'Flickr'], ['zpe.gov.pl', 'materiał na zpe.gov.pl'], ['usgs.gov', 'USGS']]
 const strona = (u: string) => STRONY.find(([h]) => u.includes(h))?.[1] ?? 'karta okazu w muzeum'
 
 export function Zrodla() {

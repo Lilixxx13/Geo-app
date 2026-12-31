@@ -535,5 +535,41 @@
    "przyciete": true,
    "tlo": "#01010d"
   }
+ ],
+ "porfir": [
+  {
+   "plik": "porfir-1.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3d5a01fed-2920-4c8c-b581-db0e7d8f9ee5",
+   "przyciete": true
+  },
+  {
+   "plik": "porfir-2.jpg",
+   "autor": "Smithsonian National Museum of Natural History",
+   "licencja": "CC0 1.0",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "zrodlo": "http://n2t.net/ark:/65665/3551e5275-33d6-4359-898c-7ecbd116a9ea",
+   "przyciete": true
+  }
+ ],
+ "torf": [
+  {
+   "plik": "torf-1.jpg",
+   "autor": "U.S. Geological Survey",
+   "licencja": "domena publiczna",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "zrodlo": "https://www.usgs.gov/media/images/soil-core-sample-2",
+   "przyciete": true
+  },
+  {
+   "plik": "torf-2.jpg",
+   "autor": "U.S. Geological Survey",
+   "licencja": "domena publiczna",
+   "licencjaUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "zrodlo": "https://www.usgs.gov/media/images/marsh-peat-auger-sediment-core-containing-peat-above-gray-clayey-silt",
+   "przyciete": true
+  }
  ]
 }
