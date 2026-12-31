@@ -1,0 +1,118 @@
+:root { --tlo: #f7f0e1; --papier: #fffaf0; --czern: #1b1916; --szary: #5c5445; --linia: #d9ccb0; --pole: #efe5cf; --slup: #e3d7bd; --akcent: #ff5a1f; --ok: #1d7a5f; --zle: #b3261e; --nagl: 'Familjen Grotesk', system-ui, sans-serif; --tekst: 'Instrument Sans', system-ui, sans-serif }
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--tlo); color: var(--czern); font: 400 16px/1.45 var(--tekst); touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+h1, h2, h3, p, ul { margin: 0 }
+h1, h2, .pytanie { font-family: var(--nagl); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance }
+h1 { font-size: clamp(32px, 4.4vw, 52px) }
+h2 { font-weight: 600; font-size: 20px; letter-spacing: -.01em }
+a { color: inherit }
+button, input, textarea { font: inherit; color: inherit }
+button { cursor: pointer }
+:is(a, button, input, textarea):focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px }
+.cicho { color: var(--szary) }
+.guzik { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 24px; border: 1.5px solid var(--czern); border-radius: 26px; background: var(--czern); color: var(--papier); font-weight: 600; text-decoration: none; text-align: center }
+.guzik.pusty { background: transparent; color: var(--czern) }
+.guzik:disabled { opacity: .5; cursor: default }
+.guzik.maly { min-height: 44px; padding: 6px 18px; font-size: 15px }
+.kolo { flex: none; width: 46px; height: 46px; border: 1.5px solid var(--czern); border-radius: 50%; background: var(--papier); display: grid; place-items: center; color: var(--czern); padding: 0 }
+.kolo.ciemne { background: var(--czern); color: var(--papier) }
+.para { display: flex; gap: 8px } .para > :first-child { flex: 1 }
+.blad { display: flex; flex-direction: column; gap: 12px }
+
+/* mapa */
+.mapa { position: fixed; inset: 0; overflow: hidden }
+.mapa canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none }
+.pasek { position: absolute; inset: 0 0 auto 0; padding: calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 14px calc(20px + env(safe-area-inset-left)); display: flex; align-items: center; gap: 8px 12px; pointer-events: none }
+.pasek > * { pointer-events: auto }
+.tytul-paska { font: 700 22px/1.1 var(--nagl); letter-spacing: -.02em; background: var(--papier); border: 1.5px solid var(--czern); border-radius: 23px; padding: 9px 18px }
+.zakresy { flex: none; display: flex; padding: 3px; border-radius: 24px; background: var(--czern) }
+.zakresy a { padding: 8px 14px; border-radius: 20px; color: var(--papier); text-decoration: none; font-weight: 600; font-size: 15px }
+.zakresy a[aria-current] { background: var(--papier); color: var(--czern) }
+.zestawy { flex: 0 1 auto; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px }
+.zestawy::-webkit-scrollbar { display: none }
+.zestawy a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid var(--czern); background: var(--papier); text-decoration: none; font-weight: 600; font-size: 15px }
+.zestawy a[aria-current] { background: var(--czern); color: var(--papier) }
+.karta { position: absolute; left: calc(20px + env(safe-area-inset-left)); top: calc(80px + env(safe-area-inset-top)); width: 348px; max-height: calc(100% - 100px); overflow-y: auto; padding: 18px; border-radius: 20px; background: var(--papier); border: 1.5px solid var(--czern); box-shadow: 0 14px 30px -12px rgba(70, 52, 20, .45); display: flex; flex-direction: column; gap: 14px }
+.karta form { display: flex; flex-direction: column; gap: 12px }
+.tryby { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: var(--pole) }
+.tryby[data-ile='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.tryby button { min-height: 44px; border: 0; border-radius: 11px; background: transparent; font-weight: 600; font-size: 15px; padding: 0 4px }
+.tryby button[aria-pressed='true'] { background: var(--papier); box-shadow: 0 1px 3px rgba(70, 52, 20, .3) }
+.pytanie { font-size: 28px; overflow-wrap: anywhere }
+.pytanie small { display: block; margin-bottom: 5px; font: 400 15px/1.3 var(--tekst); letter-spacing: 0; color: var(--szary) }
+.pytanie .dopisek { display: block; margin-top: 8px; font: 400 15px/1.45 var(--tekst); letter-spacing: 0 }
+input:not([type]), input[type='text'], textarea { width: 100%; border: 1.5px solid var(--czern); border-radius: 12px; background: #fff; appearance: none }
+input:not([type]), input[type='text'] { height: 52px; padding: 0 16px; font-size: 18px; font-weight: 500 }
+textarea { padding: 13px 16px; font-size: 17px; line-height: 1.45; resize: vertical; min-height: 104px }
+::placeholder { color: #7a715f; opacity: 1 }
+input[data-ok='true'] { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok) }
+input[data-ok='false'] { border-color: var(--zle); box-shadow: inset 0 0 0 1px var(--zle) }
+.uwaga { font-size: 15px; font-weight: 500; padding: 10px 14px; border-radius: 12px; background: var(--pole) }
+.wynik { padding: 14px 16px; border-radius: 12px; background: var(--zle); color: #fff; font-size: 15px }
+.wynik[data-ok='true'] { background: var(--ok) }
+.wynik strong { display: block; font-size: 18px }
+.licznik { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--szary); font-variant-numeric: tabular-nums; white-space: nowrap }
+.slupek { flex: 1; display: block; height: 6px; border-radius: 3px; background: var(--slup); overflow: hidden }
+.slupek span { display: block; height: 100%; background: var(--czern); border-radius: 3px }
+.licznik .slupek span { background: var(--ok); transition: width .3s }
+.przyblizanie { position: absolute; right: calc(18px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px }
+
+/* start */
+.strona { min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+.gora { display: flex; align-items: center; gap: 8px 20px; padding: 16px 32px }
+.logo { font: 700 24px/1 var(--nagl); letter-spacing: -.02em; text-decoration: none }
+.gora nav { display: flex; gap: 2px; margin-left: auto }
+.gora nav a { padding: 11px 12px; text-decoration: none; font-weight: 500 } .gora nav a:hover { text-decoration: underline; text-underline-offset: 4px }
+.start { flex: 1; display: flex; flex-wrap: wrap }
+.start .lewa { flex: 1 1 470px; min-width: 0; padding: 12px 32px 28px; display: flex; flex-direction: column; gap: 24px }
+.wstep { display: flex; flex-direction: column; align-items: flex-start; gap: 14px } .wstep p { font-size: 17px; max-width: 44ch; color: #4a4437 }
+.start .glob { flex: 1 1 480px; min-width: 0; min-height: 340px; position: relative }
+.glob canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab }
+.lista h2 { margin-bottom: 6px }
+.rzad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, 110px) 84px; gap: 14px; align-items: center; min-height: 46px; padding: 4px 0; border-top: 1px solid var(--linia); text-decoration: none; font-weight: 500 }
+.rzad:hover { background: var(--pole) }
+.rzad > :last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 400; color: var(--szary) }
+
+/* postęp, konto, źródła */
+.kolumna { padding: 16px 32px 40px; display: flex; flex-direction: column; gap: 28px; max-width: 1240px; width: 100%; margin: 0 auto }
+.naglowek { display: flex; align-items: center; gap: 16px } .naglowek h1 { font-size: clamp(28px, 3.4vw, 38px) }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-bottom: 12px; font-size: 15px } .legenda span { display: inline-flex; align-items: center; gap: 8px } .legenda i { width: 16px; height: 16px; border-radius: 4px }
+.wiersz { display: grid; grid-template-columns: 250px minmax(0, 1fr) 84px; gap: 6px 18px; align-items: center; padding: 11px 0; border-top: 1px solid var(--linia) }
+.wiersz > :first-child { font-weight: 600 } .wiersz > :last-child { text-align: right; font-variant-numeric: tabular-nums }
+.pas { display: flex; height: 20px; border-radius: 6px; overflow: hidden; background: var(--slup) }
+.dwie { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start } .dwie > section { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px } .dwie h2, .kolumna h2 { font-size: 22px }
+.pary { list-style: none; padding: 0 } .pary li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--linia); font-weight: 500 } .pary li span:last-child { color: var(--szary); font-weight: 400; text-align: right }
+.dni { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 150px; text-align: center; font-variant-numeric: tabular-nums } .dni div { display: flex; flex-direction: column; gap: 4px } .dni b { font-weight: 600 } .dni i { border-radius: 6px; background: #cbbb98 } .dni div:first-child i { background: var(--czern) } .dni small { font-size: 14px; color: var(--szary) }
+.od-lewej { align-self: flex-start }
+.akapity { display: flex; flex-direction: column; gap: 14px; max-width: 62ch }
+
+/* skały */
+.skaly { min-height: 100dvh; display: flex; flex-wrap: wrap; align-items: stretch }
+.obraz { flex: 1 1 480px; min-width: 0; min-height: 420px; position: relative; overflow: hidden; background: #1b1916; color: var(--papier) }
+.obraz .foto { position: sticky; top: 0; height: 100dvh; max-height: 100%; min-height: 420px } .obraz img { width: 100%; height: 100%; object-fit: cover; display: block }
+.obraz .kolo { position: absolute; z-index: 2; left: calc(20px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); border-color: var(--papier) }
+.podpis-foto { position: absolute; right: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 5px 10px; border-radius: 9px; background: rgba(255, 250, 240, .92); color: var(--czern); font-size: 12px; line-height: 1.35 }
+.mohs { position: sticky; top: 0; height: 100dvh; max-height: 100%; min-height: 420px; padding: 84px 32px 32px; display: flex; flex-direction: column; gap: 14px } .mohs > strong { font: 700 24px/1.1 var(--nagl) }
+.mohs ol { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 5px } .mohs li { flex: 1; min-height: 0; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 15px } .mohs li > b { text-align: right; font-weight: 600 } .mohs li > span { display: flex; align-items: center; gap: 12px; height: 100% } .mohs i { flex: none; height: 72%; border-radius: 5px }
+.podzial { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 22px } .podzial strong { display: block; font: 600 20px/1.2 var(--nagl) } .podzial span { color: #d8cdb6 }
+.tresc { flex: 1 1 440px; min-width: 0; padding: calc(20px + env(safe-area-inset-top)) 36px 36px; display: flex; flex-direction: column; gap: 18px } .tresc h1 { font-size: 36px } .tresc form { display: flex; flex-direction: column; gap: 14px } .tresc label { font-weight: 600; display: flex; flex-direction: column; gap: 6px }
+.wybor { display: flex; flex-wrap: wrap; gap: 8px } .wybor button { min-height: 44px; padding: 6px 16px; border-radius: 22px; border: 1.5px solid var(--czern); background: var(--papier); font-weight: 600; font-size: 15px } .wybor button[aria-pressed='true'] { background: var(--czern); color: var(--papier) }
+.cechy { margin: 0; display: flex; flex-direction: column } .cechy div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--linia) } .cechy dt { color: var(--szary) } .cechy dd { margin: 0; font-weight: 500 }
+.punkty { display: flex; flex-direction: column } .punkty button { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 48px; padding: 9px 0; border: 0; border-top: 1px solid var(--linia); background: transparent; text-align: left } .punkty button > span:first-child { width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid var(--czern); background: #fff; display: grid; place-items: center; color: transparent } .punkty button[aria-pressed='true'] > span:first-child { background: var(--ok); border-color: var(--ok); color: #fff }
+.wzor { padding: 14px 18px; border-radius: 14px; background: var(--pole) }
+.blad-tresci { padding: 14px 18px; border-radius: 14px; border: 1.5px solid var(--zle) } .blad-tresci ul { padding-left: 20px }
+.ocena-ai { padding: 14px 18px; border-radius: 14px; border: 1.5px solid var(--czern); background: var(--papier) }
+.sekcja { display: flex; flex-direction: column; gap: 6px } .sekcja p { overflow-wrap: anywhere }
+.zrodla { list-style: none; padding: 0; font-size: 15px } .zrodla li { padding: 8px 0; border-top: 1px solid var(--linia); overflow-wrap: anywhere }
+
+@media (max-width: 760px) {
+  .pasek { flex-wrap: wrap; padding: calc(10px + env(safe-area-inset-top)) 12px 0 } .zakresy { flex: 1 } .zakresy a { flex: 1; text-align: center; padding: 8px } .zestawy { flex-basis: 100% }
+  .karta { left: 12px; right: 12px; width: auto; top: calc(122px + env(safe-area-inset-top)); padding: 12px; gap: 10px; border-radius: 18px; max-height: 62% } .pytanie { font-size: 24px }
+  .mapa[data-powtorka] .karta { top: calc(68px + env(safe-area-inset-top)) }
+  .gora { padding: 12px 16px; flex-wrap: wrap } .gora nav { order: 3; margin: 0; width: 100%; justify-content: space-between } .gora nav a { padding: 8px 0 } .gora .guzik { margin-left: auto }
+  .start .glob { order: -1; flex-basis: 100%; min-height: 300px } .start .lewa { padding: 8px 16px 24px }
+  .kolumna { padding: 12px 16px 32px } .wiersz { grid-template-columns: minmax(0, 1fr) auto } .wiersz .pas { grid-column: 1 / -1; order: 3 }
+  .obraz { flex-basis: 100%; min-height: 0 } .obraz .foto { position: relative; height: 44dvh; min-height: 260px } .mohs { position: relative; height: auto; min-height: 380px; padding: 72px 20px 20px } .tresc { padding: 18px 16px 32px } .tresc h1 { font-size: 28px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

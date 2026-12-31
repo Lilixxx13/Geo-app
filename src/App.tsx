@@ -1,0 +1,27 @@
+import { useEffect, useSyncExternalStore } from 'react'
+import { Konto } from './ekrany/Konto.tsx'
+import { EkranMapy } from './ekrany/EkranMapy.tsx'
+import { EkranPostepu } from './ekrany/EkranPostepu.tsx'
+import { EkranSkal } from './ekrany/EkranSkal.tsx'
+import { Start } from './ekrany/Start.tsx'
+import { uruchomKonto } from './konto/konto.ts'
+import { ZAKRESY, type Warstwa, type Zakres } from './mapa/dane.ts'
+
+const adres = () => location.hash.replace(/^#\/?/, '')
+const naAdres = (f: () => void) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }
+
+export function App() {
+  const a = useSyncExternalStore(naAdres, adres), [ekran, b, c] = a.split('/')
+  useEffect(() => uruchomKonto(), [])
+  useEffect(() => { scrollTo(0, 0) }, [ekran])
+  if (ekran === 'mapa') {
+    const z = ZAKRESY.find((x) => x.k === b) ?? ZAKRESY[1]
+    const w = z.warstwy.includes(c as Warstwa) ? (c as Warstwa) : z.warstwy[0]
+    return <EkranMapy zakres={z.k as Zakres} warstwa={w} />
+  }
+  if (ekran === 'powtorka') return <EkranMapy key="powtorka" powtorka={b === 'trudne' ? 'trudne' : 'dzis'} zakres="E" warstwa="panstwa" />
+  if (ekran === 'skaly') return <EkranSkal />
+  if (ekran === 'postep') return <EkranPostepu />
+  if (ekran === 'konto') return <Konto />
+  return <Start />
+}
