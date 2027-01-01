@@ -2,6 +2,7 @@
 const KLUCZ = 'geo-app-odswiezono'
 /** Najwyżej raz na minutę, żeby błąd serwera nie odświeżał strony w kółko. Zwraca false, gdy trzeba pokazać komunikat. */
 function odswiez() {
+  if (!navigator.onLine && !navigator.serviceWorker?.controller) return false // bez internetu i bez kopii na urządzeniu zostałaby strona błędu
   try {
     if (Date.now() - Number(sessionStorage.getItem(KLUCZ) ?? 0) < 60_000) return false
     sessionStorage.setItem(KLUCZ, String(Date.now()))

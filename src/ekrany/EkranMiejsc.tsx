@@ -11,6 +11,8 @@ import { BladMapy, Powrot, useMapa } from './wspolne.tsx'
 
 const RODZAJE: [RodzajMiejsca, string, string][] = [['panstwa', 'Państwa', 'Które to państwo?'], ['wojewodztwa', 'Województwa', 'Które to województwo?']]
 const PO_ILU = 3
+/** Wraca do widoku całego kraju, gdy ktoś przybliżył mapę palcami. */
+const calaPolska = (g: Globus, nagle = false) => g.dolec(ZAKRESY.find((x) => x.k === 'P')!.rot, 16, nagle)
 /** Jak w arkuszu: do wyboru są tylko litery na mapie, bez nazw. */
 let tylkoLitery = false
 
@@ -36,9 +38,9 @@ export function EkranMiejsc({ rodzaj, karta }: { rodzaj: RodzajMiejsca; karta?: 
     const g = gl.current
     if (!g || !mapa || !gotowy) return
     g.ustawZestaw(rodzaj, zestaw(mapa, rodzaj === 'panstwa' ? 'S' : 'P', rodzaj), rodzaj === 'wojewodztwa')
-    const z = ZAKRESY.find((x) => x.k === (rodzaj === 'panstwa' ? 'S' : 'P'))!
     g.tylko = new Set(nazwyRodzaju(rodzaj).filter((n) => poNazwie.has(n)).map((n) => `${rodzaj}:${n}`))
-    g.cel = null; g.litery = {}; g.stan = {}; g.podpis = null; g.dolec(z.rot, rodzaj === 'panstwa' ? z.z : 16, true)
+    g.cel = null; g.litery = {}; g.stan = {}; g.podpis = null
+    if (rodzaj === 'panstwa') { const s = ZAKRESY.find((x) => x.k === 'S')!; g.dolec(s.rot, s.z, true) } else calaPolska(g, true)
   }, [mapa, gotowy, rodzaj])
 
   return (
@@ -78,7 +80,7 @@ function Quiz({ rodzaj, powtorka, mapa, g, tap }: { rodzaj: RodzajMiejsca; powto
     setQ({ m, wybor, opis: ((ile?.o ?? 0) + (ile?.z ?? 0)) % m.opisy.length })
     g.cel = null; g.podpis = null
     g.litery = Object.fromEntries(wybor.map((o, i) => [o.id, LITERY[i]])); g.stan = Object.fromEntries(wybor.map((o) => [o.id, 'kand']))
-    if (rodzaj === 'panstwa') g.obejmij(wybor); else g.rysuj()
+    if (rodzaj === 'panstwa') g.obejmij(wybor); else calaPolska(g)
   }, [g, mapa, rodzaj])
   const zacznij = useCallback(() => {
     const p = postep().p, nazwy = powtorka ? doPowtorzenia(rodzaj) : nazwyRodzaju(rodzaj).filter((n) => poNazwie.has(n))
@@ -194,7 +196,7 @@ function Karta({ m, mapa, rodzaj, g, tap }: { m: Miejsce; mapa: Mapa; rodzaj: Ro
   useEffect(() => {
     const o = obiektMiejsca(mapa, rodzaj, m.id)!, inne = obiektMiejsca(mapa, rodzaj, m.nie_myl.z)
     g.litery = {}; g.stan = {}; g.cel = o.id; g.podpis = { t: o.n, p: o.p }
-    if (rodzaj === 'panstwa') { if (inne) g.obejmij([o, inne], false, 5); else g.lecDo(o, 1, 5) } else g.rysuj()
+    if (rodzaj === 'panstwa') { if (inne) g.obejmij([o, inne], false, 5); else g.lecDo(o, 1, 5) } else calaPolska(g)
     tap.current = (x) => { if (poNazwie.has(x.n)) location.hash = `#/miejsca/${rodzaj}/${encodeURIComponent(x.n)}` }
     scrollTo(0, 0)
     return () => { tap.current = () => {}; g.cel = null; g.podpis = null }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import { KRAINY_PARKOW, LEGENDY, NAZWY_WARSTW, PYTANIA, SKALNE, SUROWCE, ZAKRESY, surowiecZloza, zestaw, type Mapa, type Obiekt, type Warstwa, type Zakres } from '../mapa/dane.ts'
 import { Globus } from '../mapa/globus.ts'
 import { sprawdzNazwe, uprosc } from '../nauka/nazwy.ts'
-import { ochrona, wstrzymaj } from './ochrona.ts'
+import { ochrona, wstrzymaj, zaWczesnie } from './ochrona.ts'
 import { doPowtorki, kiedyWroci, numerDnia, ulozKolejke } from '../nauka/powtorki.ts'
 import { postep, zapiszOdpowiedz } from '../nauka/zapis.ts'
 import { BladMapy, Powrot, useMapa } from './wspolne.tsx'
@@ -94,7 +94,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
     if (!gl || !mapa) return
     ostatniTryb = t; dolKarty.current = 0
     gl.stan = {}; gl.cel = null; gl.podpis = null
-    setTryb(t); setKoniec(false); setWynik(null); setOgladane(null); setCel(null)
+    setTryb(t); setKoniec(false); setWynik(null); setOgladane(null); setCel(null); setUwaga('')
     const p = postep().p
     let ids: string[]
     if (powtorka) {
@@ -134,7 +134,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
     setWynik({ ok, tytul, opis: [opis, o.u, ok ? kiedyWroci(w) : 'Zapytam jeszcze raz za chwilę.'].filter(Boolean).join(' ') })
     setUwaga('')
   }
-  const dalej = () => { zadaj(kolejka.current[0], tryb); if (pisane.current) pole.current?.focus({ preventScroll: true }) }
+  const dalej = () => { wstrzymaj(); zadaj(kolejka.current[0], tryb); if (pisane.current) pole.current?.focus({ preventScroll: true }) }
   const sprawdz = (e: FormEvent) => {
     e.preventDefault()
     pisane.current = document.activeElement === pole.current
@@ -154,6 +154,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
     else ocen(false, 'To jest: ' + cel.n, `Twoja odpowiedź: ${wpis.trim()}.`, r.pomylone)
   }
   const tap = (o: Obiekt | null, trafione: Obiekt[]) => {
+    if (zaWczesnie()) return // drugie tapnięcie w „Dalej”, gdy pod palcem jest już mapa
     const gl = g.current!
     if (tryb === 'ogladaj') { gl.podpis = o ? { t: o.n, p: o.p } : null; gl.cel = o?.id ?? null; gl.rysuj(); setOgladane(o); return }
     if (wynik || !cel || koniec) return

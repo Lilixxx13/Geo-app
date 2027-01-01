@@ -56,6 +56,26 @@ describe('nowe warstwy mapy', () => {
     for (const [k, [n]] of Object.entries(KRAINY_PARKOW)) expect(p(n, k), k).toBe('zle')
     expect(p('Woliński', 'Wołyński')).toBe('zle'); expect(p('Poleski', 'polski')).toBe('zle'); expect(p('Woliński', 'wolinski')).toBe('ok'); expect(p('Tatrzański', 'TPN')).toBe('ok')
   })
+  it('podobna nazwa czegoś innego nie przechodzi jako literówka, także z „Park Narodowy”', () => {
+    const p = (n: string, x: string) => sprawdzNazwe(x, w('parki').find((o) => o.a[0] === n)!, w('parki')).w
+    for (const [n, x] of [['Magurski', 'Mazurski'], ['Poleski', 'Podlaski'], ['Poleski', 'Polski'], ['Woliński', 'Wołyński'], ['Wigierski', 'Węgierski']]) for (const k of ['', ' Park Narodowy', ' PN', ' park narodowy']) expect(p(n, x + k), x + k).toBe('zle')
+    for (const [n, x] of [['Magurski', 'Magurski Park Narodowy'], ['Magurski', 'magurski pn'], ['Poleski', 'Park Narodowy Poleski'], ['Ujście Warty', 'Park Narodowy Ujście Warty'], ['Ujście Warty', 'ujscie warty']]) expect(p(n, x), x).toBe('ok')
+    expect(p('Magurski', 'Magursky Park Narodowy')).toBe('literowka')
+    const prad = (n: string, x: string) => sprawdzNazwe(x, w('prady').find((o) => o.n === n)!, w('prady')).w
+    expect(prad('Prąd Wschodniogrenlandzki', 'Prąd Zachodniogrenlandzki')).toBe('zle'); expect(prad('Prąd Wschodniogrenlandzki', 'Prąd Wschodnogrenlandzki')).toBe('literowka')
+    for (const x of ['grafit', 'granat']) expect(sprawdzNazwe(x, surowiecZloza(w('surowce').find((o) => o.n === 'Strzegom')!)!, SUROWCE).w, x).toBe('zle')
+  })
+  it('dwie nazwy jednego prądu, z drugą w nawiasie', () => {
+    const prad = (n: string, x: string) => sprawdzNazwe(x, w('prady').find((o) => o.n === n)!, w('prady')).w
+    for (const [n, x] of [['Prąd Zatokowy', 'Prąd Zatokowy (Golfsztrom)'], ['Prąd Zatokowy', 'Golfsztrom (Prąd Zatokowy)'], ['Kuro Siwo', 'Kuro Siwo (Prąd Japoński)'], ['Prąd Peruwiański', 'Peruwiański (Humboldta)']]) expect(prad(n, x), x).toBe('ok')
+    expect(prad('Prąd Zatokowy', 'Prąd Zatokowy (Labradorski)')).not.toBe('ok')
+  })
+  it('przymiotnik bez ostatniej litery to literówka, choć tak nazywa się park', () => {
+    for (const [z, n, x] of [['wojewodztwa', 'wielkopolskie', 'wielkopolski'], ['wojewodztwa', 'podlaskie', 'podlaski'], ['wojewodztwa', 'świętokrzyskie', 'świętokrzyski'], ['morza', 'Morze Norweskie', 'Morze Norweski']]) {
+      const l = mapa.obiekty.filter((o) => o.z === z); expect(sprawdzNazwe(x, l.find((o) => o.n === n)!, l).w, x).toBe('literowka')
+    }
+    const usa = mapa.obiekty.filter((o) => o.z === 'panstwa'); expect(sprawdzNazwe('U.S.A.', usa.find((o) => o.n === 'Stany Zjednoczone')!, usa).w).toBe('ok')
+  })
   it('surowce: przyjmuje potoczne nazwy, a kredę tylko w Chełmie', () => {
     const p = (n: string, x: string) => ok(sprawdzNazwe(x, surowiecZloza(w('surowce').find((o) => o.n === n)!)!, SUROWCE))
     for (const [n, x] of [['Olkusz', 'rudy cynkowo-ołowiowe'], ['Opole', 'wapień i margiel'], ['Kielce', 'skały wapienne'], ['Podhale', 'źródła geotermalne'], ['Dębno', 'ropa naftowa i gaz ziemny'], ['Dębno', 'ropa'], ['Chełm', 'kreda'], ['Nowogrodziec', 'kaolinit'], ['Przemyśl', 'metan']]) expect(p(n, x), x).toBe(true)

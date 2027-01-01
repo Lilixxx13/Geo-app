@@ -24,8 +24,6 @@ export function EkranObliczen({ dzial }: { dzial?: string }) {
   const pole = useRef<HTMLInputElement>(null), tytul = useRef<HTMLHeadingElement>(null), nastepne = useRef<HTMLButtonElement>(null), swieze = useRef(false)
 
   const zadaj = (nowy: IdDzialu, krok: number) => {
-    // adres idzie za działem, żeby po odświeżeniu wrócić w to samo miejsce
-    if (nowy !== id) history.replaceState(null, '', location.pathname + location.search + '#/obliczenia/' + nowy)
     setId(nowy); setZ(losuj(nowy, krok, z)); setTekst(''); setWynik(null); setUwaga(''); scrollTo(0, 0)
   }
   useEffect(() => { const d = DZIALY_OBLICZEN.find((x) => x.id === dzial)?.id; if (d && d !== id) zadaj(d, stany[d]?.krok ?? 0) /* tylko gdy zmienia się adres */ }, [dzial])
@@ -56,7 +54,7 @@ export function EkranObliczen({ dzial }: { dzial?: string }) {
         </div>
       </aside>
       <div className="tresc">
-        <div className="wybor dzialy" role="group" aria-label="Dział obliczeń">{DZIALY_OBLICZEN.map((d) => <button key={d.id} type="button" aria-pressed={d.id === id} onClick={() => zadaj(d.id, stany[d.id]?.krok ?? 0)}>{d.n}</button>)}</div>
+        <div className="wybor dzialy" role="group" aria-label="Dział obliczeń">{DZIALY_OBLICZEN.map((d) => <button key={d.id} type="button" aria-pressed={d.id === id} onClick={() => (d.id === dzial ? zadaj(d.id, stan.krok) : location.replace('#/obliczenia/' + d.id)) /* adres idzie za działem, żeby po odświeżeniu wrócić w to samo miejsce */}>{d.n}</button>)}</div>
         <h1 ref={tytul} tabIndex={-1}>{z.tytul}</h1>
         <p className="zadanie">{skl(z.tresc)}</p>
         {!wynik ? (
