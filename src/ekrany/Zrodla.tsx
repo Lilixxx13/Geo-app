@@ -7,7 +7,7 @@ const strona = (u: string) => STRONY.find(([h]) => u.includes(h))?.[1] ?? 'karta
 export function Zrodla() {
   return (
     <main className="kolumna">
-      <header className="naglowek"><Powrot /><h1>Źródła map i zdjęć</h1></header>
+      <header className="naglowek"><Powrot doKonta /><h1>Źródła map i zdjęć</h1></header>
       <div className="akapity">
         <p>Granice, rzeki, jeziora i część krain: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> (domena publiczna). Pozostałe krainy, zatoki i cieśniny są narysowane ręcznie, więc ich zasięg jest przybliżony.</p>
         <p>Położenie prądów, parków narodowych, złóż i elektrowni jest zaznaczone punktem albo linią i ma charakter poglądowy. Opisy opierają się na materiałach <a href="https://zpe.gov.pl/" target="_blank" rel="noreferrer">zpe.gov.pl</a>, Państwowego Instytutu Geologicznego i Wikipedii.</p>

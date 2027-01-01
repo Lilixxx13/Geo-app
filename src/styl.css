@@ -80,7 +80,7 @@ input[data-ok='false'] { border-color: var(--zle); box-shadow: inset 0 0 0 1px v
 .naglowek { display: flex; align-items: center; gap: 16px } .naglowek h1 { font-size: clamp(28px, 3.4vw, 38px) }
 .legenda { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-bottom: 12px; font-size: 15px } .legenda span { display: inline-flex; align-items: center; gap: 8px } .legenda i { width: 16px; height: 16px; border-radius: 4px }
 .wiersz { display: grid; grid-template-columns: 250px minmax(0, 1fr) 84px; gap: 6px 18px; align-items: center; padding: 11px 0; border-top: 1px solid var(--linia) }
-.wiersz > :first-child { font-weight: 600 } .wiersz > :last-child { text-align: right; font-variant-numeric: tabular-nums }
+a.wiersz { text-decoration: none; min-height: 46px } a.wiersz > :first-child { text-decoration: underline; text-underline-offset: 3px } .wiersz > :first-child { font-weight: 600 } .wiersz > :last-child { text-align: right; font-variant-numeric: tabular-nums }
 .pas { display: flex; height: 20px; border-radius: 6px; overflow: hidden; background: var(--slup) }
 .dwie { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start } .dwie > section { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px } .dwie h2, .kolumna h2 { font-size: 22px }
 .pary { list-style: none; padding: 0 } .pary li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--linia); font-weight: 500 } .pary li span:last-child { color: var(--szary); font-weight: 400; text-align: right }
@@ -107,6 +107,10 @@ input[data-ok='false'] { border-color: var(--zle); box-shadow: inset 0 0 0 1px v
 .sekcja { display: flex; flex-direction: column; gap: 6px } .sekcja p { overflow-wrap: anywhere }
 .zrodla { list-style: none; padding: 0; font-size: 15px } .zrodla li { padding: 8px 0; border-top: 1px solid var(--linia); overflow-wrap: anywhere }
 
+/* iPad w pionie i telefon: zdjęcie na górze, pytanie od razu pod nim */
+@media (max-width: 960px) {
+  .skaly { align-content: flex-start } .obraz { flex: 1 1 100%; min-height: 0 } .tresc { flex-basis: 100% } .obraz .foto { position: relative; height: 44dvh } .mohs { position: relative; height: auto; min-height: 380px }
+}
 @media (max-width: 760px) {
   .pasek { flex-wrap: wrap; padding: calc(10px + env(safe-area-inset-top)) 12px 0 } .zakresy { flex: 1 } .zakresy a { flex: 1; text-align: center; padding: 8px } .zestawy { flex-basis: 100% }
   .karta { left: 12px; right: 12px; width: auto; top: calc(122px + env(safe-area-inset-top)); padding: 12px; gap: 10px; border-radius: 18px; max-height: 62% } .pytanie { font-size: 24px }
@@ -115,6 +119,6 @@ input[data-ok='false'] { border-color: var(--zle); box-shadow: inset 0 0 0 1px v
   .start .glob { order: -1; flex-basis: 100%; min-height: 300px } .start .lewa { padding: 8px 16px 24px }
   .rzad { grid-template-columns: minmax(0, 1fr) 56px 68px; gap: 12px }
   .kolumna { padding: 12px 16px 32px } .wiersz { grid-template-columns: minmax(0, 1fr) auto } .wiersz .pas { grid-column: 1 / -1; order: 3 }
-  .obraz { flex-basis: 100%; min-height: 0 } .obraz .foto { position: relative; height: 44dvh; min-height: 260px } .mohs { position: relative; height: auto; min-height: 380px; padding: 72px 20px 20px } .tresc { padding: 18px 16px 32px } .tresc h1 { font-size: 28px }
+  .mohs { padding: 72px 20px 20px } .mohs:has(.podzial) { min-height: 0; gap: 10px } .podzial { gap: 9px } .podzial strong { font-size: 17px } .mohs .podzial li { font-size: 14px; line-height: 1.35 } .obraz .foto { min-height: 260px } .tresc { padding: 18px 16px 32px } .tresc h1 { font-size: 28px }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }

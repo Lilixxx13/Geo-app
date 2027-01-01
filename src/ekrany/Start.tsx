@@ -68,7 +68,7 @@ export function Start() {
                 <div className="wybor">
                   {naMapie > 0 && <a className="guzik" href="#/powtorka">{skaly || doMiejsc ? `Powtórz mapę (${naMapie})` : 'Zacznij powtórkę'}</a>}
                   {doMiejsc > 0 && <a className={'guzik' + (naMapie ? ' pusty' : '')} href={miejscaHref}>{`Powtórz miejsca (${doMiejsc})`}</a>}
-                  {skaly > 0 && <a className={'guzik' + (naMapie || doMiejsc ? ' pusty' : '')} href="#/skaly">{`Powtórz skały (${skaly})`}</a>}
+                  {skaly > 0 && <a className={'guzik' + (naMapie || doMiejsc ? ' pusty' : '')} href="#/skaly/powtorka">{`Powtórz skały (${skaly})`}</a>}
                   {!razem && nowe && <a className="guzik" href={nowe.href}>{pierwszyRaz ? 'Zaczynam' : nowe.n}</a>}
                 </div>
               </>

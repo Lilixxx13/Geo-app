@@ -27,6 +27,15 @@ export function poOdpowiedzi(w: Wpis | undefined, dobrze: boolean, dzis = numerD
 }
 export const doPowtorki = (w: Wpis | undefined, dzis = numerDnia()) => !!w && w.d <= dzis
 
+/** Po ilu pytaniach wraca pomyłka w tej samej rundzie: przy kolejnych coraz później, żeby kilka trudnych rzeczy nie zasłoniło reszty. */
+export const poIlu = (bledy: number) => [3, 3, 7, 15][Math.min(3, bledy)]
+/** Przesuwa pytanie w kolejce: dobre znika, złe wraca po chwili. `bledy` liczy pomyłki w tej rundzie. */
+export function popraw(kolejka: string[], id: string, ok: boolean, bledy: Record<string, number>): string[] {
+  const w = kolejka.filter((x) => x !== id)
+  if (!ok) { bledy[id] = (bledy[id] ?? 0) + 1; w.splice(poIlu(bledy[id]), 0, id) }
+  return w
+}
+
 function potasuj<T>(a: T[], los = Math.random): T[] {
   const w = [...a]
   for (let i = w.length - 1; i > 0; i--) { const j = Math.floor(los() * (i + 1)); [w[i], w[j]] = [w[j], w[i]] }
@@ -44,5 +53,6 @@ export function odmiana(n: number, jedna: string, dwie: string, piec: string) {
 }
 export function kiedyWroci(w: Wpis, dzis = numerDnia()) {
   const n = w.d - dzis
+  if (w.d > dzienMatury && dzis <= dzienMatury) return 'Przed maturą już nie musi wracać.'
   return n <= 0 ? 'Wróci jeszcze dziś.' : n === 1 ? 'Wróci jutro.' : `Wróci za ${odmiana(n, 'dzień', 'dni', 'dni')}.`
 }

@@ -23,7 +23,7 @@ const RODZAJ_WARSTWY: Record<string, string> = { panstwa: 'panstwo', stolice: 'm
 const SKROTY: Record<string, string> = { jez: 'jezioro', wyz: 'wyzyna', niz: 'nizina', zat: 'zatoka', plw: 'polwysep', polw: 'polwysep', ciesn: 'ciesnina', przyl: 'przyladek', kotl: 'kotlina', pust: 'pustynia', pojez: 'pojezierze', poj: 'pojezierze', pobrz: 'pobrzeze', rz: 'rzeka', wys: 'wyspa', plask: 'plaskowyz', woj: 'wojewodztwo', st: 'saint' }
 const NA_POCZATKU: Record<string, string> = { m: 'morze', g: 'gory', j: 'jezioro', r: 'rzeka' }
 /** Skróty, których końcówka zależy od nazwy: „Korea Płn.”, „Sudan Płd.”, „Gorzów Wlkp.”. */
-const KIERUNKI: Record<string, string> = { pln: 'polnocn', pld: 'poludniow', wsch: 'wschodn', zach: 'zachodn', wlk: 'wielk', w: 'wielk', wlkp: 'wielkopolsk' }
+const KIERUNKI: Record<string, string> = { pln: 'polnocn', pld: 'poludniow', pn: 'polnocn', pd: 'poludniow', wsch: 'wschodn', zach: 'zachodn', wlk: 'wielk', w: 'wielk', wlkp: 'wielkopolsk' }
 /** Słowa, które same nic nie mówią o obiekcie. */
 const OGOLNE = /^(port|now[aey]|saint|san|santa|wielk.*|mal[aey]|polnocn.*|poludniow.*|wschodni.*|zachodni.*|srodkow.*|swietego|ziemia|morza|ameryki)$/
 
@@ -114,7 +114,18 @@ const krotka = (a: string, b: string) => b.length > 2 && a !== b && (a.replace(/
 const PRZY_ELEKTROWNI = /^(elektrowni\w*|elektrocieplowni\w*|farma|wodna|cieplna|weglowa|szczytowo|pompowa|szczytowopompowa|jadrowa|atomowa|nuklearna|wiatrowa|morska|zapora|planowana|w|we)$/
 /** Przy parku liczy się przymiotnik; inaczej długie „Park Narodowy” dawałoby prawo do dwóch błędnych liter. */
 const PRZY_PARKU = /^(park\w*|narodow\w*|pn)$/
-const bezDodatkow = (s: string, dodatek: RegExp) => { const t = uprosc(s).split(' '), r = t.filter((x) => !dodatek.test(x)); return r.length ? r.join(' ') : s }
+const bezDodatkow = (s: string, dodatek: RegExp, tez: string[] = []) => { const t = uprosc(s).split(' '), r = t.filter((x) => !dodatek.test(x) && !(x.length > 3 && tez.some((y) => odleglosc(x, y) < 2))); return r.length ? r.join(' ') : s }
+
+/** Słowo rodzaju z literówką („Przylądk Horn”, „Wypsa Man”) na początku albo na końcu wpisu, zamienione na poprawne. */
+function poprawRodzaj(t: string[]): string[] | null {
+  if (t.length < 2) return null
+  for (const i of [0, t.length - 1]) {
+    if (t[i].length < 4 || t[i] in RODZAJE) continue
+    const r = Object.keys(RODZAJE).find((x) => x.length >= 5 && odleglosc(t[i], x) <= (x.length >= 9 ? 2 : 1))
+    if (r) return t.map((x, j) => (j === i ? r : x))
+  }
+  return null
+}
 
 export function sprawdzNazwe(wpis: string, cel: Nazwane, zestaw: Nazwane[] = []): Wynik {
   const caly = sprawdzJedna(wpis, cel, zestaw), m = /^([^()]+)\(([^()]+)\)\s*$/.exec(wpis)
@@ -124,7 +135,7 @@ export function sprawdzNazwe(wpis: string, cel: Nazwane, zestaw: Nazwane[] = [])
   return czesci.some((c) => c.w === 'ok') && !czesci.some((c) => c.w === 'zle' && c.pomylone) ? { w: 'ok' } : caly
 }
 function sprawdzJedna(wpis: string, cel: Nazwane, zestaw: Nazwane[]): Wynik {
-  if (cel.z === 'elektrownie') wpis = bezDodatkow(wpis, PRZY_ELEKTROWNI)
+  if (cel.z === 'elektrownie') wpis = bezDodatkow(wpis, PRZY_ELEKTROWNI, ['morska', 'farma', 'wiatrowa', 'wodna', 'jadrowa', 'atomowa', 'weglowa', 'cieplna'])
   if (cel.z === 'parki') wpis = bezDodatkow(wpis, PRZY_PARKU)
   const w = forma(slowa(wpis))
   if (!w.t.length) return { w: 'puste' }
@@ -144,6 +155,10 @@ function sprawdzJedna(wpis: string, cel: Nazwane, zestaw: Nazwane[]): Wynik {
   if (cel.z === 'prady' && w.k.length === 1 && w.k[0].length > 6 && nazwy(cel).some((v) => v.k.some((x) => x.length > w.k[0].length && x.endsWith(w.k[0])))) return { w: 'niepelne' }
   if (cel.z === 'parki' && NIE_PARKI.has(w.t.join(' '))) return { w: 'zle' }
   if (znane.has(w.t.join(' ')) || (w.r && znane.has(w.k.join(' ')))) return { w: 'zle' }
+
+  // literówka tylko w słowie „przylądek” czy „wyspa” nie przekreśla bezbłędnej nazwy, nawet bardzo krótkiej
+  const rodzajOk = poprawRodzaj(w.t), r = rodzajOk && sprawdzJedna(rodzajOk.join(' '), cel, zestaw)
+  if (r && (r.w !== 'zle' || r.pomylone)) return r.w === 'ok' ? { w: 'literowka' } : r
 
   const [, dp, d] = litery(w, cel)
   let blizszy: string | undefined, nd = 99, np = 99

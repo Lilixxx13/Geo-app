@@ -1,7 +1,7 @@
 import { dzienMatury, numerDnia, odmiana } from '../nauka/powtorki.ts'
 import { usePostep } from '../nauka/zapis.ts'
 import { poId as skalaPoId } from '../skaly/dane.ts'
-import { BladMapy, Powrot, Wiersz, policzDzialy, useMapa } from './wspolne.tsx'
+import { BladMapy, Powrot, policzDzialy, useMapa } from './wspolne.tsx'
 
 const DNI = ['nd.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.']
 
@@ -25,11 +25,11 @@ export function EkranPostepu() {
       <section>
         <div className="legenda" aria-hidden="true"><span><i style={{ background: '#1b1916' }} />umiesz</span><span><i style={{ background: '#ff8a5c' }} />w trakcie nauki</span><span><i style={{ background: '#e3d7bd' }} />jeszcze nie było</span></div>
         {dzialy.map((d) => (
-          <Wiersz key={d.n}>
-            <a href={d.href}>{d.n}</a>
+          <a className="wiersz" key={d.n} href={d.href}>
+            <span>{d.n}</span>
             <span className="pas" role="img" aria-label={`umiesz ${d.umie}, w trakcie nauki ${d.wTrakcie}, razem ${d.ids.length}`}><span style={{ width: proc(d.umie, d.ids.length), background: '#1b1916' }} /><span style={{ width: proc(d.wTrakcie, d.ids.length), background: '#ff8a5c' }} /></span>
             <span>{d.umie} / {d.ids.length}</span>
-          </Wiersz>
+          </a>
         ))}
         <p className="cicho" style={{ paddingTop: 10 }}>„Umiesz” znaczy: dobra odpowiedź w trzech różnych terminach powtórek.</p>
       </section>

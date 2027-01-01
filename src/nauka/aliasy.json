@@ -158,6 +158,9 @@
  "gory": {
   "Góry Smocze": ["Drakensberg"]
  },
+ "wyzyny": {
+  "Wyżyna Krakowsko-Częstochowska": ["Jura Krakowska", "Jura Polska"]
+ },
  "niziny": {
   "Nizina Amazonki": ["Amazonia"],
   "Nizina Wschodnioeuropejska": ["Niż Wschodnioeuropejski"]

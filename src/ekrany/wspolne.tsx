@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { DZIALY, wczytajMape, type Mapa, type Obiekt, type Warstwa } from '../mapa/dane.ts'
 import { MIEJSCA_IDS } from '../miejsca/lista.ts'
 import { SKALY } from '../skaly/dane.ts'
@@ -13,8 +13,8 @@ export function useMapa(): { mapa: Mapa | null; blad: boolean; ponow: () => void
   }, [proba])
   return { mapa, blad, ponow: () => { setBlad(false); setProba((n) => n + 1) } }
 }
-export const Powrot = ({ cls = '' }: { cls?: string }) => (
-  <a href="#/" aria-label="Wróć na start" className={'kolo ciemne ' + cls}>
+export const Powrot = ({ doKonta }: { doKonta?: boolean }) => (
+  <a href={doKonta ? '#/konto' : '#/'} aria-label={doKonta ? 'Wróć do konta' : 'Wróć na start'} className="kolo ciemne">
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.5 4 6.5 10l6 6" /></svg>
   </a>
 )
@@ -34,4 +34,3 @@ export function policzDzialy(mapa: Mapa, p: Record<string, Wpis>): Dzial[] {
     zbuduj('Skały i minerały', SKALY.map((s) => 'skaly:' + s.id), '#/skaly'),
   ]
 }
-export const Wiersz = ({ children }: { children: ReactNode }) => <div className="wiersz">{children}</div>

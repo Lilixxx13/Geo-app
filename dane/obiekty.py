@@ -335,7 +335,7 @@ Peczora||SE|rzeka:Pechora
 Ren||SE|rzeka:Rhine,Rhein,Rhin,Vorderrhein,Alpenrhein,Bovenrijn
 Dwina|Północna Dwina|SE|rzeka[42,63]:Severnaya Dvina,Northern Dvina
 Łaba|Elba|SE|rzeka:Elbe,Labe
-Wisła||SEP|rzeka:Vistula,Wisła,Wisla
+Wisła||SEP|rzeka:Vistula
 Loara||SE|rzeka:Loire
 Tag|Tajo|SE|rzeka:Tajo,Tejo,Tagus
 Moza|Maas|SE|rzeka:Meuse,Maas

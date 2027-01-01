@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { sprawdzNazwe } from '../nauka/nazwy.ts'
-import { ulozKolejke } from '../nauka/powtorki.ts'
+import { doPowtorki, popraw, ulozKolejke } from '../nauka/powtorki.ts'
 import { postep, zapiszOdpowiedz } from '../nauka/zapis.ts'
 import { aiGotowa, ocenaAI, useAI, ustawZgode, type OcenaAI } from '../skaly/ai.ts'
 import { NAZWY_GRUP, POTRZEBA, SKALY, ZDJECIA, poId, wymagania, type Grupa, type Skala, type Tryb, type Zdjecie } from '../skaly/dane.ts'
@@ -9,7 +9,6 @@ import '../skaly/slownik.ts'
 import { Powrot } from './wspolne.tsx'
 
 const TRYBY: [Tryb, string][] = [['zdjecie', 'Rozpoznaj po wyglądzie'], ['cechy', 'Rozpoznaj po cechach'], ['geneza', 'Opisz powstanie']]
-const PO_ILU = 3
 const pasuje = (s: Skala, t: Tryb) => (t === 'zdjecie' ? !!ZDJECIA[s.id]?.length : t === 'geneza' ? s.gen.length > 0 : true)
 const trybStartowy = (): Tryb => (SKALY.some((s) => pasuje(s, 'zdjecie')) ? 'zdjecie' : 'cechy')
 let ostatni: Tryb | null = null
@@ -17,9 +16,12 @@ let ostatni: Tryb | null = null
 interface Wynik { nazwaOk: boolean; tytul: string; opis: string; pomylone?: string; bledy: string[]; zaznaczone: boolean[] }
 const losowe = (s: Skala): Zdjecie | undefined => { const z = ZDJECIA[s.id] ?? []; return z[Math.floor(Math.random() * z.length)] }
 
-export function EkranSkal() {
+/** W powtórce każda skała ma tryb, w którym da się o nią zapytać: najlepiej ten używany ostatnio. */
+const trybDla = (s: Skala): Tryb => (ostatni && pasuje(s, ostatni) ? ostatni : pasuje(s, 'zdjecie') ? 'zdjecie' : 'cechy')
+
+export function EkranSkal({ powtorka }: { powtorka: boolean }) {
   const [tryb, setTryb] = useState<Tryb>(ostatni ?? trybStartowy)
-  const kolejka = useRef<string[]>([]), [runda, setRunda] = useState({ ile: 0, zrobione: 0 })
+  const kolejka = useRef<string[]>([]), bledy = useRef<Record<string, number>>({}), [runda, setRunda] = useState({ ile: -1, zrobione: 0 })
   const [cel, setCel] = useState<{ s: Skala; foto?: Zdjecie } | null>(null)
   const [nazwa, setNazwa] = useState(''), [tekst, setTekst] = useState(''), [wynik, setWynik] = useState<Wynik | null>(null), [uwaga, setUwaga] = useState('')
   const [ai, setAi] = useState<OcenaAI | 'czekam' | 'limit' | 'klucz' | 'blad' | null>(null), stanAI = useAI()
@@ -33,14 +35,15 @@ export function EkranSkal() {
     const s = id ? poId.get(id) : undefined
     setNazwa(''); setTekst(''); setWynik(null); setUwaga(''); setAi(null)
     setCel(s ? { s, foto: losowe(s) } : null)
-  }, [])
+    if (s && powtorka) setTryb(trybDla(s))
+  }, [powtorka])
   const zacznij = useCallback((t: Tryb) => {
-    ostatni = t
+    if (!powtorka) ostatni = t
     doZapisu.current?.(); doZapisu.current = null
     const p = postep().p, stan = Object.fromEntries(Object.entries(p).filter(([k]) => k.startsWith('skaly:')).map(([k, w]) => [k.slice(6), w]))
-    kolejka.current = ulozKolejke(SKALY.filter((s) => pasuje(s, t)).map((s) => s.id), stan)
+    kolejka.current = ulozKolejke(SKALY.filter((s) => (powtorka ? doPowtorki(stan[s.id]) : pasuje(s, t))).map((s) => s.id), stan); bledy.current = {}
     setTryb(t); setRunda({ ile: kolejka.current.length, zrobione: 0 }); zadaj(kolejka.current[0])
-  }, [zadaj])
+  }, [powtorka, zadaj])
   useEffect(() => { zacznij(ostatni ?? trybStartowy()); return () => { doZapisu.current?.(); doZapisu.current = null; przerwij.current?.abort() } }, [zacznij])
 
   const s = cel?.s, wym = useMemo(() => (s ? wymagania(s, tryb) : null), [s, tryb])
@@ -73,8 +76,7 @@ export function EkranSkal() {
   useEffect(() => { doZapisu.current = s && wynik ? () => { zapiszOdpowiedz('skaly:' + s.id, zaliczone, wynik.pomylone) } : null })
   const dalej = () => {
     if (!s || !wynik) return
-    kolejka.current = kolejka.current.filter((x) => x !== s.id)
-    if (!zaliczone) kolejka.current.splice(PO_ILU, 0, s.id)
+    kolejka.current = popraw(kolejka.current, s.id, zaliczone, bledy.current)
     setRunda((r) => ({ ...r, zrobione: r.zrobione + (zaliczone ? 1 : 0) }))
     zadaj(kolejka.current[0])
     scrollTo(0, 0)
@@ -97,9 +99,9 @@ export function EkranSkal() {
         ) : mineral && cel ? <Mohs tw={cel.s.tw!} nazwy={!!wynik} /> : <Podzial g={wynik || tryb === 'geneza' ? s?.g : undefined} />}
       </aside>
       <div className="tresc" ref={gora}>
-        <div className="wybor" role="group" aria-label="Sposób nauki">{TRYBY.filter(([t]) => SKALY.some((x) => pasuje(x, t))).map(([t, n]) => <button key={t} type="button" aria-pressed={t === tryb} onClick={() => zacznij(t)}>{n}</button>)}</div>
-        {!s && runda.ile > 0 && (
-          <><h1>Koniec</h1><p>Wszystkie {runda.ile} za Tobą. Te, które sprawiły kłopot, wrócą w powtórce.</p><div className="wybor"><button className="guzik" type="button" onClick={() => zacznij(tryb)}>Jeszcze raz</button><a className="guzik pusty" href="#/">Start</a></div></>
+        {powtorka ? <p className="cicho">Powtórka na dziś</p> : <div className="wybor" role="group" aria-label="Sposób nauki">{TRYBY.filter(([t]) => SKALY.some((x) => pasuje(x, t))).map(([t, n]) => <button key={t} type="button" aria-pressed={t === tryb} onClick={() => zacznij(t)}>{n}</button>)}</div>}
+        {!s && runda.ile >= 0 && (
+          <><h1>{runda.ile ? 'Koniec' : 'Nic do powtórki'}</h1><p>{!runda.ile ? 'Na dziś wszystkie skały powtórzone.' : `${runda.ile === 1 ? 'Jedna rzecz za Tobą.' : `Wszystkie ${runda.ile} za Tobą.`} To, co sprawiło kłopot, wróci w powtórce.`}</p><div className="wybor">{powtorka ? <a className="guzik" href="#/skaly">Wszystkie skały</a> : <button className="guzik" type="button" onClick={() => zacznij(tryb)}>Jeszcze raz</button>}<a className="guzik pusty" href="#/">Start</a></div></>
         )}
         {s && wym && (
           <>

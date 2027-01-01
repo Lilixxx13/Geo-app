@@ -3,7 +3,7 @@ import { KRAINY_PARKOW, LEGENDY, NAZWY_WARSTW, PYTANIA, SKALNE, SUROWCE, ZAKRESY
 import { Globus } from '../mapa/globus.ts'
 import { sprawdzNazwe, uprosc } from '../nauka/nazwy.ts'
 import { ochrona, wstrzymaj, zaWczesnie } from './ochrona.ts'
-import { doPowtorki, kiedyWroci, numerDnia, ulozKolejke } from '../nauka/powtorki.ts'
+import { doPowtorki, kiedyWroci, numerDnia, popraw, ulozKolejke } from '../nauka/powtorki.ts'
 import { postep, zapiszOdpowiedz } from '../nauka/zapis.ts'
 import { BladMapy, Powrot, useMapa } from './wspolne.tsx'
 
@@ -17,7 +17,6 @@ const RODZAJ_PL: Record<string, string> = {
   masyw: 'masyw', pasmo: 'pasmo', lancuch: 'łańcuch', rzeka: 'rzeka', jezioro: 'jezioro', wyspa: 'wyspa', wyspy: 'wyspa', archipelag: 'archipelag', wyzyna: 'wyżyna', plaskowyz: 'płaskowyż', nizina: 'nizina', morze: 'morze', zatoka: 'zatoka',
   ciesnina: 'cieśnina', kanal: 'kanał', polwysep: 'półwysep', przyladek: 'przylądek', kotlina: 'kotlina', pustynia: 'pustynia', row: 'rów', pobrzeze: 'pobrzeże', pojezierze: 'pojezierze', wojewodztwo: 'województwo', prad: 'prąd', elektrownia: 'elektrownia', panstwo: 'państwo', kraj: 'kraj', republika: 'republika', miasto: 'miasto', stolica: 'stolica',
 }
-const PO_ILU = 3 // po tylu pytaniach wraca błędna odpowiedź
 let ostatniTryb: Tryb = 'nazwij'
 
 /** Zestaw, na którego tle pytamy o rzecz z powtórki: najmniejszy, w którym występuje. */
@@ -42,6 +41,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
   const [gotowy, setGotowy] = useState(false)
   const [tryb, setTryb] = useState<Tryb>(powtorka && ostatniTryb === 'ogladaj' ? 'nazwij' : ostatniTryb)
   const [cel, setCel] = useState<Obiekt | null>(null), [wynik, setWynik] = useState<Wynik | null>(null), [wpis, setWpis] = useState(''), [uwaga, setUwaga] = useState('')
+  const bledy = useRef<Record<string, number>>({})
   const [runda, setRunda] = useState<{ ile: number; pierwsze: Record<string, boolean>; zrobione: number }>({ ile: 0, pierwsze: {}, zrobione: 0 })
   const [koniec, setKoniec] = useState(false), [ogladane, setOgladane] = useState<Obiekt | null>(null)
   const lista = useMemo(() => (mapa ? zestaw(mapa, zakres, warstwa) : []), [mapa, zakres, warstwa])
@@ -105,7 +105,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
       ids = los.sort((a, b) => grupy.indexOf(grupa(a)) - grupy.indexOf(grupa(b))).slice(0, NA_RAZ)
       if (ids[0]) { const [z, w] = tloPowtorki(mapa.poId.get(ids[0])!); pokazTlo(z, w) }
     } else { ids = ulozKolejke(lista.map((o) => o.id), p); pokazTlo(zakres, warstwa) }
-    kolejka.current = ids
+    kolejka.current = ids; bledy.current = {}
     setRunda({ ile: ids.length, pierwsze: {}, zrobione: 0 })
     if (t === 'ogladaj') { gl.rysuj(); return }
     oddal.current = t === 'wskaz'
@@ -124,8 +124,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
   const ocen = (ok: boolean, tytul: string, opis: string, pomylono?: string) => {
     const gl = g.current!, o = cel!
     const w = zapiszOdpowiedz(o.id, ok, pomylono)
-    kolejka.current = kolejka.current.filter((x) => x !== o.id)
-    if (!ok) kolejka.current.splice(PO_ILU, 0, o.id)
+    kolejka.current = popraw(kolejka.current, o.id, ok, bledy.current)
     gl.stan = { ...gl.stan, [o.id]: ok ? 'ok' : 'zle' }
     gl.cel = ok ? null : o.id
     gl.podpis = { t: o.n, p: o.p }
@@ -181,7 +180,7 @@ export function EkranMapy({ zakres, warstwa, powtorka }: Props) {
   const z = ZAKRESY.find((x) => x.k === zakres)!, pierwsze = Object.values(runda.pierwsze), pytam = !!cel && !koniec
   const zblizenie = (k: number) => { const gl = g.current; if (gl) gl.dolec([...gl.rot], Math.max(0.9, Math.min(gl.maxZ, gl.z * k))) }
   return (
-    <div className="mapa" {...ochrona}>
+    <div className="mapa" data-powtorka={powtorka} {...ochrona}>
       <canvas ref={cv} role="img" aria-label="Mapa do klikania. Przeciągnij, żeby obrócić, rozsuń palce, żeby przybliżyć." />
       <header className="pasek" ref={pasek}>
         <Powrot />

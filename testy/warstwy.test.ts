@@ -65,6 +65,13 @@ describe('nowe warstwy mapy', () => {
     expect(prad('Prąd Wschodniogrenlandzki', 'Prąd Zachodniogrenlandzki')).toBe('zle'); expect(prad('Prąd Wschodniogrenlandzki', 'Prąd Wschodnogrenlandzki')).toBe('literowka')
     for (const x of ['grafit', 'granat']) expect(sprawdzNazwe(x, surowiecZloza(w('surowce').find((o) => o.n === 'Strzegom')!)!, SUROWCE).w, x).toBe('zle')
   })
+  it('literówka w słowie „przylądek” czy „wyspa” nie przekreśla krótkiej nazwy', () => {
+    const jak = (z: string, n: string, x: string) => { const l = mapa.obiekty.filter((o) => o.z === z), o = l.find((o) => o.n === n); if (!o) throw new Error('brak ' + n); return sprawdzNazwe(x, o, l).w }
+    for (const [z, n, x] of [['przyladki', 'Przylądek Horn', 'Przylądk Horn'], ['przyladki', 'Przylądek Roca', 'Pzylądek Roca'], ['polwyspy', 'Półwysep Jork', 'Półwysp Jork'], ['jeziora', 'Jezioro Eyre', 'Jezior Eyre'], ['elektrownie', 'Elektrownia jądrowa Lubiatowo-Kopalino', 'Eelktrownia jądrowa Lubiatowo-Kopalino'], ['zatoki', 'Zatoka Lwia', 'Zatok Lwia'], ['wyspy', 'Wyspa Man', 'Wypsa Man']]) expect(jak(z, n, x), x).toBe('literowka')
+    expect(jak('przyladki', 'Przylądek Horn', 'Przylądk Roca')).toBe('zle')
+    expect(jak('wyspy', 'Wyspa Man', 'Wypsa Mon')).toBe('zle')
+    expect(jak('panstwa', 'Macedonia Północna', 'Macedonia Pn.')).toBe('ok'); expect(jak('panstwa', 'Korea Południowa', 'Korea Pd')).toBe('ok'); expect(jak('panstwa', 'Korea Południowa', 'Korea Pn.')).toBe('zle')
+  })
   it('dwie nazwy jednego prądu, z drugą w nawiasie', () => {
     const prad = (n: string, x: string) => sprawdzNazwe(x, w('prady').find((o) => o.n === n)!, w('prady')).w
     for (const [n, x] of [['Prąd Zatokowy', 'Prąd Zatokowy (Golfsztrom)'], ['Prąd Zatokowy', 'Golfsztrom (Prąd Zatokowy)'], ['Kuro Siwo', 'Kuro Siwo (Prąd Japoński)'], ['Prąd Peruwiański', 'Peruwiański (Humboldta)']]) expect(prad(n, x), x).toBe('ok')

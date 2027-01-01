@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ZAKRESY, zestaw, type Mapa, type Obiekt } from '../mapa/dane.ts'
 import { Globus } from '../mapa/globus.ts'
-import { DZIEDZINY, LITERY, MIEJSCA, kandydaci, nazwyRodzaju, obiektMiejsca, poNazwie, type Miejsce } from '../miejsca/dane.ts'
+import { DZIEDZINY, LITERY, MIEJSCA, kandydaci, nazwyRodzaju, rozpietosc, obiektMiejsca, poNazwie, type Miejsce } from '../miejsca/dane.ts'
 import { idMiejsca, type RodzajMiejsca } from '../miejsca/lista.ts'
-import { UMIE, doPowtorki, kiedyWroci, numerDnia, ulozKolejke } from '../nauka/powtorki.ts'
+import { UMIE, doPowtorki, kiedyWroci, numerDnia, popraw, ulozKolejke } from '../nauka/powtorki.ts'
 import { postep, usePostep, zapiszOdpowiedz } from '../nauka/zapis.ts'
 import '../miejsca/miejsca.css'
 import { ochrona, wstrzymaj, zaWczesnie } from './ochrona.ts'
 import { BladMapy, Powrot, useMapa } from './wspolne.tsx'
 
 const RODZAJE: [RodzajMiejsca, string, string][] = [['panstwa', 'Państwa', 'Które to państwo?'], ['wojewodztwa', 'Województwa', 'Które to województwo?']]
-const PO_ILU = 3
 /** Wraca do widoku całego kraju, gdy ktoś przybliżył mapę palcami. */
 const calaPolska = (g: Globus, nagle = false) => g.dolec(ZAKRESY.find((x) => x.k === 'P')!.rot, 16, nagle)
 /** Jak w arkuszu: do wyboru są tylko litery na mapie, bez nazw. */
@@ -65,7 +64,7 @@ type Tap = { current: (o: Obiekt) => void }
 const doPowtorzenia = (r: RodzajMiejsca) => { const p = postep().p, dzis = numerDnia(); return nazwyRodzaju(r).filter((n) => poNazwie.has(n) && doPowtorki(p[idMiejsca(n)], dzis)) }
 
 function Quiz({ rodzaj, powtorka, mapa, g, tap }: { rodzaj: RodzajMiejsca; powtorka: boolean; mapa: Mapa; g: Globus; tap: Tap }) {
-  const kolejka = useRef<string[]>([]), [runda, setRunda] = useState({ ile: 0, zrobione: 0 })
+  const kolejka = useRef<string[]>([]), bledy = useRef<Record<string, number>>({}), [runda, setRunda] = useState({ ile: -1, zrobione: 0 })
   const [q, setQ] = useState<Pytanie | null>(null), [odp, setOdp] = useState<Obiekt | null | 'niewiem'>(null)
   const [pf, setPf] = useState<(boolean | null)[]>([]), [koniecPF, setKoniecPF] = useState(false), [litery, setLitery] = useState(tylkoLitery)
   const gora = useRef<HTMLHeadingElement>(null)
@@ -85,7 +84,7 @@ function Quiz({ rodzaj, powtorka, mapa, g, tap }: { rodzaj: RodzajMiejsca; powto
   const zacznij = useCallback(() => {
     const p = postep().p, nazwy = powtorka ? doPowtorzenia(rodzaj) : nazwyRodzaju(rodzaj).filter((n) => poNazwie.has(n))
     kolejka.current = ulozKolejke(nazwy, Object.fromEntries(nazwy.flatMap((n) => (p[idMiejsca(n)] ? [[n, p[idMiejsca(n)]]] : []))))
-    setRunda({ ile: kolejka.current.length, zrobione: 0 }); zadaj(kolejka.current[0])
+    bledy.current = {}; setRunda({ ile: kolejka.current.length, zrobione: 0 }); zadaj(kolejka.current[0])
   }, [rodzaj, powtorka, zadaj])
   useEffect(() => { zacznij() }, [zacznij])
 
@@ -110,12 +109,12 @@ function Quiz({ rodzaj, powtorka, mapa, g, tap }: { rodzaj: RodzajMiejsca; powto
   }
   const dalej = () => {
     if (!q) return
-    kolejka.current = kolejka.current.filter((x) => x !== q.m.id)
-    if (!zaliczone) kolejka.current.splice(PO_ILU, 0, q.m.id)
+    kolejka.current = popraw(kolejka.current, q.m.id, zaliczone, bledy.current)
     setRunda((r) => ({ ...r, zrobione: r.zrobione + (zaliczone ? 1 : 0) }))
     zadaj(kolejka.current[0]); scrollTo(0, 0)
   }
   const drugi: RodzajMiejsca = rodzaj === 'panstwa' ? 'wojewodztwa' : 'panstwa'
+  if (runda.ile < 0) return null // pierwsza kolejka dopiero się układa
   if (!q || !cel) {
     const tam = powtorka ? doPowtorzenia(drugi).length : 0
     return (
@@ -196,7 +195,7 @@ function Karta({ m, mapa, rodzaj, g, tap }: { m: Miejsce; mapa: Mapa; rodzaj: Ro
   useEffect(() => {
     const o = obiektMiejsca(mapa, rodzaj, m.id)!, inne = obiektMiejsca(mapa, rodzaj, m.nie_myl.z)
     g.litery = {}; g.stan = {}; g.cel = o.id; g.podpis = { t: o.n, p: o.p }
-    if (rodzaj === 'panstwa') { if (inne) g.obejmij([o, inne], false, 5); else g.lecDo(o, 1, 5) } else calaPolska(g)
+    if (rodzaj === 'panstwa') { if (inne && rozpietosc([o, inne]) < 0.95) g.obejmij([o, inne], false, 5); else g.lecDo(o, 1, 5) } else calaPolska(g)
     tap.current = (x) => { if (poNazwie.has(x.n)) location.hash = `#/miejsca/${rodzaj}/${encodeURIComponent(x.n)}` }
     scrollTo(0, 0)
     return () => { tap.current = () => {}; g.cel = null; g.podpis = null }

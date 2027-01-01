@@ -6,6 +6,7 @@ import { Start } from './ekrany/Start.tsx'
 import { Zrodla } from './ekrany/Zrodla.tsx'
 import { uruchomKonto } from './konto/konto.ts'
 import { ZAKRESY, type Warstwa, type Zakres } from './mapa/dane.ts'
+import { numerDnia } from './nauka/powtorki.ts'
 import { dzial } from './wersja.ts'
 
 const Niewczytane = () => (
@@ -25,9 +26,16 @@ const Wczytuje = () => <main className="kolumna"><p className="cicho">Wczytuję�
 const odkoduj = (s: string) => { try { return decodeURIComponent(s) } catch { return '' } }
 const adres = () => location.hash.replace(/^#\/?/, '')
 const naAdres = (f: () => void) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }
+const dzisiaj = () => numerDnia()
+const naDzien = (f: () => void) => {
+  const t = setInterval(f, 30_000)
+  document.addEventListener('visibilitychange', f); addEventListener('pageshow', f)
+  return () => { clearInterval(t); document.removeEventListener('visibilitychange', f); removeEventListener('pageshow', f) }
+}
 
 export function App() {
   const a = useSyncExternalStore(naAdres, adres), [ekran, b, c] = a.split('/')
+  useSyncExternalStore(naDzien, dzisiaj) // po północy i po powrocie do aplikacji ekrany liczą powtórki od nowa
   useEffect(() => uruchomKonto(), [])
   useEffect(() => { scrollTo(0, 0) }, [ekran])
   if (ekran === 'mapa') {
@@ -36,7 +44,7 @@ export function App() {
     return <EkranMapy zakres={z.k as Zakres} warstwa={w} />
   }
   if (ekran === 'powtorka') return <EkranMapy key="powtorka" powtorka={b === 'trudne' ? 'trudne' : 'dzis'} zakres="E" warstwa="panstwa" />
-  if (ekran === 'skaly') return <Suspense fallback={<Wczytuje />}><EkranSkal /></Suspense>
+  if (ekran === 'skaly') return <Suspense fallback={<Wczytuje />}><EkranSkal key={b} powtorka={b === 'powtorka'} /></Suspense>
   if (ekran === 'miejsca') return <Suspense fallback={<Wczytuje />}><EkranMiejsc rodzaj={b === 'wojewodztwa' ? 'wojewodztwa' : 'panstwa'} karta={c === undefined ? undefined : odkoduj(c)} /></Suspense>
   if (ekran === 'obliczenia') return <Suspense fallback={<Wczytuje />}><EkranObliczen dzial={b} /></Suspense>
   if (ekran === 'postep') return <EkranPostepu />
