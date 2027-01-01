@@ -6,12 +6,19 @@ import { Start } from './ekrany/Start.tsx'
 import { Zrodla } from './ekrany/Zrodla.tsx'
 import { uruchomKonto } from './konto/konto.ts'
 import { ZAKRESY, type Warstwa, type Zakres } from './mapa/dane.ts'
+import { dzial } from './wersja.ts'
 
-const Niewczytane = () => <main className="kolumna akapity"><p>Nie udało się wczytać tego działu. Sprawdź internet i odśwież stronę.</p><a className="guzik od-lewej" href="#/">Start</a></main>
+const Niewczytane = () => (
+  <main className="kolumna akapity">
+    <p>Nie udało się wczytać tego działu. Sprawdź internet i spróbuj jeszcze raz.</p>
+    <button type="button" className="guzik od-lewej" onClick={() => location.reload()}>Wczytaj ponownie</button>
+    <p><a href="#/">Start</a></p>
+  </main>
+)
 /** Osobne paczki: słownik do oceniania skał i treść kart są duże, a na mapie niepotrzebne. */
-const EkranSkal = lazy(() => import('./ekrany/EkranSkal.tsx').then((m) => ({ default: m.EkranSkal }), () => ({ default: Niewczytane })))
-const EkranMiejsc = lazy(() => import('./ekrany/EkranMiejsc.tsx').then((m) => ({ default: m.EkranMiejsc }), () => ({ default: Niewczytane as never })))
-const EkranObliczen = lazy(() => import('./ekrany/EkranObliczen.tsx').then((m) => ({ default: m.EkranObliczen }), () => ({ default: Niewczytane as never })))
+const EkranSkal = lazy(dzial(() => import('./ekrany/EkranSkal.tsx'), (m) => m.EkranSkal, Niewczytane))
+const EkranMiejsc = lazy(dzial(() => import('./ekrany/EkranMiejsc.tsx'), (m) => m.EkranMiejsc, Niewczytane))
+const EkranObliczen = lazy(dzial(() => import('./ekrany/EkranObliczen.tsx'), (m) => m.EkranObliczen, Niewczytane))
 const Wczytuje = () => <main className="kolumna"><p className="cicho">Wczytuję…</p></main>
 
 /** Nazwa z adresu; uszkodzony adres nie może zatrzymać aplikacji. */

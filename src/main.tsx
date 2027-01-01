@@ -12,5 +12,7 @@ import '@fontsource/instrument-sans/latin-600.css'
 import '@fontsource/instrument-sans/latin-ext-600.css'
 import './styl.css'
 import { App } from './App.tsx'
+import { pilnujWersji } from './wersja.ts'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+pilnujWersji()
